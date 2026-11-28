@@ -1532,9 +1532,22 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 </head>
 <body>
 
-<header class="heritage-header image-banner" id="siteHeritageHeader">
-  <img class="site-header-banner" src="20261123_142033.png" alt="SANGGAH GEDE PAN RENGEN">
+<header class="heritage-header image-banner family-brand-header" id="siteHeritageHeader">
+  <div class="family-brand-inner">
+    <img class="family-brand-logo" src="/logo-sanggah.svg?v=4" alt="Logo Sanggah Gede Pan Rengen">
+    <div class="family-brand-copy">
+      <h1>SANGGAH GEDE PAN RENGEN</h1>
+      <p>Sistem Informasi &amp; Manajemen Keluarga</p>
+    </div>
+  </div>
 </header>
+<section class="family-hero" aria-label="Satu Keluarga, Satu Tujuan">
+  <div class="family-hero-copy">
+    <span class="family-hero-eyebrow">FAMILY HERITAGE PORTAL</span>
+    <h2>Satu Keluarga,<br>Satu Tujuan</h2>
+    <p>“Menjaga tradisi, mempererat persaudaraan,<br>dan melanjutkan warisan leluhur”</p>
+  </div>
+</section>
 
 
 
@@ -4843,7 +4856,7 @@ async function renderMemberCardVerification(memberId) {
    MULAI APLIKASI
 ===================================== */
 
-async function initializeApp() {
+async async function initializeApp() {
   const params = new URLSearchParams(location.search);
   const activationToken = params.get('aktivasi_notifikasi');
   if (activationToken) { await renderFamilyPushActivation(activationToken); return; }
