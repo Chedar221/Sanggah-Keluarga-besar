@@ -1041,3 +1041,122 @@ html.sgpr-android-app .admin-page-modal-body #view{
     padding:6px 6px!important;font-size:11px!important;border-radius:10px!important;
   }
 }
+
+
+/* GRAND FAMILY PORTAL — tema baru burgundy, emas, dan krem */
+:root{
+ --sgpr-wine:#65091d;--sgpr-wine-dark:#480713;--sgpr-wine-mid:#780d22;
+ --sgpr-gold:#e7c36d;--sgpr-cream:#f8efdf;--sgpr-paper:#fffaf2;
+ --sgpr-ink:#302326;--sgpr-muted:#78685e;--sgpr-line:#ead8bd;
+}
+html,body{background:#f8efdf!important;color:var(--sgpr-ink)!important}
+body{background:linear-gradient(180deg,#f8efdf 0,#fbf5e9 100%)!important}
+body,body *{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1400px!important;margin:0 auto!important;padding:16px 22px 30px!important;background:transparent!important}
+.family-brand-header{
+ position:relative!important;inset:auto!important;top:auto!important;z-index:2!important;
+ padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#4a0713 0%,#780d22 100%)!important;
+ box-shadow:none!important;color:#fff!important;
+}
+.family-brand-inner{max-width:1440px;min-height:78px;margin:auto;padding:7px 26px;display:flex;align-items:center;gap:16px}
+.family-brand-logo{width:66px;height:60px;object-fit:contain;flex:0 0 auto}
+.family-brand-copy{border-left:2px solid #d6b56e;padding-left:16px;min-width:0}
+.family-brand-copy h1{margin:0;color:#fff8ec!important;font:700 clamp(15px,2.2vw,21px)/1.12 Georgia,serif!important;letter-spacing:.015em;white-space:nowrap}
+.family-brand-copy p{margin:4px 0 0;color:#f2dba3!important;font:italic 13px Georgia,serif!important}
+.family-brand-header:after{display:none!important}
+.family-hero{
+ max-width:1440px;min-height:300px;margin:0 auto;position:relative;overflow:hidden;
+ display:flex;align-items:center;background-color:#450916;
+ background-image:linear-gradient(90deg,#4a0714 0%,#570a1cdd 36%,#4d0a1b18 82%),linear-gradient(180deg,#780d2240,transparent 55%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png");
+ background-position:center,center,50% 40%;background-size:cover;background-repeat:no-repeat;
+}
+.family-hero-copy{position:relative;z-index:1;padding:38px 5.5%;max-width:700px;color:#fff}
+.family-hero-eyebrow{font:700 11px Georgia,serif;letter-spacing:.28em;color:#f2d38b}
+.family-hero-copy h2{margin:11px 0 8px;color:#fff8ec!important;font:500 clamp(38px,5vw,62px)/.92 Georgia,serif!important;letter-spacing:-.025em}
+.family-hero-copy p{margin:0;color:#f6e7d7!important;font:italic 16px/1.35 Georgia,serif}
+#publicPage{max-width:100%;color:var(--sgpr-ink)!important}
+#publicPage .card,#publicPage details.card{
+ background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;
+ border:1px solid #e5cfad!important;border-radius:16px!important;
+ box-shadow:0 5px 17px #61371718!important;color:var(--sgpr-ink)!important;
+}
+#publicPage .card *,#publicPage details.card *{color:var(--sgpr-ink)!important;-webkit-text-fill-color:var(--sgpr-ink)!important}
+#publicPage .card h2,#publicPage .card h2 *,#publicPage details>summary{
+ color:var(--sgpr-wine)!important;-webkit-text-fill-color:var(--sgpr-wine)!important;
+}
+#publicPage .muted,#publicPage .card .muted{color:var(--sgpr-muted)!important;-webkit-text-fill-color:var(--sgpr-muted)!important}
+#publicPage .committee-card{background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;border-color:#e5cfad!important;color:var(--sgpr-ink)!important}
+#publicPage .committee-card h2{color:var(--sgpr-wine)!important}
+#publicPage .committee-row{background:#fffdf8!important;border-color:#ead8bd!important}
+#publicPage .committee-row span{color:#8a6822!important}
+#publicPage .committee-row strong{color:#302326!important}
+#publicPage .homepage-banner-shell{border:1px solid #d8b66e!important;border-radius:16px!important;overflow:hidden;box-shadow:0 7px 20px #50101d22}
+#publicPage .welcome-card{border-top:3px solid #d6aa59!important}
+#publicPage .welcome-kicker{color:#8a6822!important;letter-spacing:.18em;font-weight:800}
+#publicPage .welcome-description{color:var(--sgpr-ink)!important}
+#publicPage .homepage-action-buttons{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important}
+#publicPage .chat-entry-button{
+ min-height:54px;border:1px solid #e4c77e!important;border-radius:13px!important;
+ background:linear-gradient(120deg,#5b0819,#800f28)!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;box-shadow:0 4px 12px #50101d24!important;
+}
+#publicPage .chat-entry-button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#publicPage .quick-access{
+ background:linear-gradient(100deg,#530817,#7b1025,#520817)!important;
+ border:1px solid #d8ac58!important;border-radius:16px!important;
+ box-shadow:0 7px 20px #50101d25!important;padding:12px!important;
+}
+#publicPage .quick-access button{
+ background:transparent!important;border:1px solid #efdcae!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:12px!important;
+}
+#publicPage .quick-access button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#publicPage .gold-heading-icon{color:#9b7020!important}
+#publicPage #publicAnnouncementsCard .row h2{color:var(--sgpr-wine)!important}
+#publicPage #publicAnnouncementsCard .row button.secondary{
+ background:#fff!important;color:#302326!important;-webkit-text-fill-color:#302326!important;
+ border:1px solid #d8bd86!important;border-radius:11px!important;
+}
+#publicPage #pipilRotationPublic,#publicPage #budaCemengRotationPublic{
+ background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;border-color:#e5cfad!important;
+}
+#publicPage #pipilRotationPublic .pipil-number-button{
+ background:#760e28!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d8b66e!important;border-radius:10px!important;
+}
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row{
+ background:#fffdf8!important;border:1px solid #ead8bd!important;color:#302326!important;
+}
+#publicPage #budaCemengRotationPublic .buda-cemeng-next *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row *{
+ color:#302326!important;-webkit-text-fill-color:#302326!important;
+}
+#publicPage #publicFinanceCard .grid>div{
+ border-radius:13px!important;padding:15px!important;min-width:0;
+}
+#publicPage #publicFinanceCard .grid>div:nth-child(1){background:#dcebdc!important;border:1px solid #bfd8c0!important}
+#publicPage #publicFinanceCard .grid>div:nth-child(2){background:#f5edcf!important;border:1px solid #e7dcae!important}
+#publicPage #publicFinanceCard .grid>div:nth-child(3){background:#f0dada!important;border:1px solid #e2bebe!important}
+#publicPage #publicFinanceCard .grid>div *{color:#262626!important;-webkit-text-fill-color:#262626!important}
+#publicPage .listitem{border-bottom:1px solid #ead8bd!important}
+#publicPage input,#publicPage select,#publicPage textarea{background:#fff!important;color:#302326!important;border:1px solid #ddcdb4!important}
+.site-footer{background:linear-gradient(100deg,#4a0713,#760d22,#4a0713)!important;border-top:4px solid #d6aa59!important;color:#f4d990!important}
+.site-footer *{color:#f4d990!important;-webkit-text-fill-color:#f4d990!important}
+@media(max-width:650px){
+ main{padding:12px 11px 22px!important}
+ .family-brand-inner{min-height:66px;padding:6px 14px;gap:11px}
+ .family-brand-logo{width:50px;height:48px}
+ .family-brand-copy{padding-left:11px}
+ .family-brand-copy h1{font-size:clamp(11px,3.2vw,15px)!important;letter-spacing:0!important}
+ .family-brand-copy p{font-size:10px!important;margin-top:3px}
+ .family-hero{min-height:0;aspect-ratio:16/7.5;background-position:center,center,50% 40%}
+ .family-hero-copy{padding:clamp(18px,5vw,30px) 22px;max-width:76%}
+ .family-hero-eyebrow{font-size:8px;letter-spacing:.18em}
+ .family-hero-copy h2{font-size:clamp(26px,7vw,37px)!important;margin:7px 0 5px}
+ .family-hero-copy p{font-size:clamp(10px,2.8vw,13px)}
+ #publicPage .homepage-action-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%;margin:10px auto!important}
+ #publicPage .chat-entry-button{min-height:48px;font-size:11px}
+ #publicPage .card{padding:14px!important}
+}
