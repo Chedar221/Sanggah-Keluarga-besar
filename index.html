@@ -4856,7 +4856,7 @@ async function renderMemberCardVerification(memberId) {
    MULAI APLIKASI
 ===================================== */
 
-async async function initializeApp() {
+async function initializeApp() {
   const params = new URLSearchParams(location.search);
   const activationToken = params.get('aktivasi_notifikasi');
   if (activationToken) { await renderFamilyPushActivation(activationToken); return; }
