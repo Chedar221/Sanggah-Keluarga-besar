@@ -1383,3 +1383,12 @@ main,#app{background:transparent!important}
 
 /* HIDE THE EMPTY BANNER SLOT UNDER THE HERO; KEEP THE HERO PHOTO ABOVE */
 #homepageBannerArea{display:none!important;}
+
+
+/* SAMAKAN WARNA JUDUL GILIRAN NGERAININ BUDA CEMENG DENGAN GILIRAN PIPIL */
+#publicPage #budaCemengRotationPublic > h2,
+#publicPage #budaCemengRotationPublic > h2 *{
+  color:#741b35!important;
+  -webkit-text-fill-color:#741b35!important;
+  text-shadow:none!important;
+}
