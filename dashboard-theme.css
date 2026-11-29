@@ -1335,3 +1335,45 @@ main,#app{background:transparent!important}
  .family-hero{background-position:center!important}
 }
 
+
+
+/* MOBILE READABILITY + RESTORE THE REAL PURA BUKIT BULUH HERO PHOTO */
+#pipilRotationPublic #pipilPublicContent > div:last-child > div{
+ background:#171717!important;
+ border:1px solid rgba(210,173,108,.72)!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div > span{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+ opacity:1!important;
+ text-shadow:0 1px 2px #000!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div > button{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:first-child,
+#pipilRotationPublic #pipilPublicContent > div:first-child *{
+ color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;
+}
+.family-hero{
+ background-color:#3a0b18!important;
+ background-image:
+  linear-gradient(90deg,rgba(42,5,16,.84),rgba(72,13,31,.56) 52%,rgba(42,5,16,.12)),
+  url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-position:center 48%!important;
+}
+.family-hero-copy,.family-hero-copy p{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+}
+.family-hero-eyebrow,.family-hero-copy h2{
+ color:#f0d39b!important;
+ -webkit-text-fill-color:#f0d39b!important;
+}
+@media(max-width:650px){
+ .family-hero{background-position:center 48%!important}
+}
