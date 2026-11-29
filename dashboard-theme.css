@@ -1749,3 +1749,12 @@ main,#app{background:transparent!important}
   border:1.5px solid #d5b36a!important;
   border-radius:13px!important;
 }
+
+
+/* NOTIFICATION SUBMENU TITLES — burgundy heading color */
+.admin-page-modal-body #view .card:has(.notification-form) h2,
+.admin-page-modal-body #view .card:has(#familyNotificationRows) h2{
+  color:#741b35!important;
+  -webkit-text-fill-color:#741b35!important;
+  text-shadow:none!important;
+}
