@@ -1455,3 +1455,91 @@ main,#app{background:transparent!important}
   -webkit-text-fill-color:#fff7ed!important;
   border:1px solid #d5b36a!important;
 }
+
+
+/* ONE SHARED BURGUNDY + GOLD SKIN FOR EVERY ADMIN SUBMENU POPUP */
+.admin-page-modal .admin-page-modal-card,
+.admin-page-modal .admin-page-modal-body,
+.admin-page-modal .admin-page-modal-body #view{
+  background-color:#3f0d20!important;
+  color:#fff7ed!important;
+}
+.admin-page-modal .admin-page-modal-head{
+  background:linear-gradient(110deg,#641a35,#350817)!important;
+  color:#fff7ed!important;
+  border-bottom:1px solid #d5b36a!important;
+}
+.admin-page-modal .admin-page-modal-head h1,
+.admin-page-modal .admin-page-modal-head h2,
+.admin-page-modal .admin-page-modal-head h3,
+.admin-page-modal .admin-page-modal-body h1,
+.admin-page-modal .admin-page-modal-body h2,
+.admin-page-modal .admin-page-modal-body h3,
+.admin-page-modal .admin-page-modal-body h4{
+  color:#f0d58d!important;
+}
+.admin-page-modal .admin-page-modal-body .card,
+.admin-page-modal .admin-page-modal-body .panel,
+.admin-page-modal .admin-page-modal-body .section,
+.admin-page-modal .admin-page-modal-body .form-card,
+.admin-page-modal .admin-page-modal-body .data-card,
+.admin-page-modal .admin-page-modal-body .table-wrap,
+.admin-page-modal .admin-page-modal-body .table-container,
+.admin-page-modal .admin-page-modal-body .listitem,
+.admin-page-modal .admin-page-modal-body .record-item,
+.admin-page-modal .admin-page-modal-body .cash-history-item,
+.admin-page-modal .admin-page-modal-body .tile,
+.admin-page-modal .admin-page-modal-body .notification-card,
+.admin-page-modal .admin-page-modal-body table,
+.admin-page-modal .admin-page-modal-body thead,
+.admin-page-modal .admin-page-modal-body tbody,
+.admin-page-modal .admin-page-modal-body tr,
+.admin-page-modal .admin-page-modal-body th,
+.admin-page-modal .admin-page-modal-body td{
+  background-color:#56152d!important;
+  color:#fff7ed!important;
+  border-color:rgba(213,179,106,.65)!important;
+}
+.admin-page-modal .admin-page-modal-body input,
+.admin-page-modal .admin-page-modal-body select,
+.admin-page-modal .admin-page-modal-body textarea,
+.admin-page-modal .admin-page-modal-body [contenteditable="true"]{
+  box-sizing:border-box!important;
+  background:#4b1025!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+  box-shadow:0 0 0 1px rgba(213,179,106,.16) inset!important;
+  outline:none!important;
+}
+.admin-page-modal .admin-page-modal-body input::placeholder,
+.admin-page-modal .admin-page-modal-body textarea::placeholder{
+  color:#e1c7c9!important;
+  -webkit-text-fill-color:#e1c7c9!important;
+  opacity:.9!important;
+}
+.admin-page-modal .admin-page-modal-body input:focus,
+.admin-page-modal .admin-page-modal-body select:focus,
+.admin-page-modal .admin-page-modal-body textarea:focus,
+.admin-page-modal .admin-page-modal-body [contenteditable="true"]:focus{
+  border-color:#f0d58d!important;
+  box-shadow:0 0 0 2px rgba(213,179,106,.3)!important;
+}
+.admin-page-modal .admin-page-modal-body label,
+.admin-page-modal .admin-page-modal-body .muted,
+.admin-page-modal .admin-page-modal-body p{
+  color:#f6e9e4!important;
+}
+.admin-page-modal .admin-page-modal-body button{
+  background:linear-gradient(135deg,#681a37,#4b1025)!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+  border-radius:12px!important;
+}
+.admin-page-modal .admin-page-modal-close{
+  background:#681a37!important;
+  color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+}
