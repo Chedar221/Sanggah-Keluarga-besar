@@ -1556,6 +1556,17 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 #siteHeritageHeader .family-brand-inner{position:relative!important;z-index:5!important}
 #siteHeritageHeader .family-brand-logo,#siteHeritageHeader .family-brand-copy{position:relative!important;z-index:6!important}
 #siteHeritageHeader .family-brand-copy h1,#siteHeritageHeader .family-brand-copy p{position:relative!important;z-index:6!important;visibility:visible!important;opacity:1!important}
+
+/* Definitive header visibility fix: header sits above hero and its overlays */
+#siteHeritageHeader{position:relative!important;z-index:50!important;isolation:isolate!important;overflow:visible!important;padding-bottom:30px!important}
+#siteHeritageHeader:after{z-index:-1!important;pointer-events:none!important}
+#siteHeritageHeader .family-brand-inner{position:relative!important;z-index:60!important;display:flex!important;visibility:visible!important;opacity:1!important}
+#siteHeritageHeader .family-brand-logo{display:block!important;visibility:visible!important;opacity:1!important;flex-shrink:0!important}
+#siteHeritageHeader .family-brand-copy{display:block!important;visibility:visible!important;opacity:1!important}
+#siteHeritageHeader .family-brand-copy h1,#siteHeritageHeader .family-brand-copy p{display:block!important;visibility:visible!important;opacity:1!important;color:#fff!important}
+.family-hero{z-index:1!important;margin-top:-30px!important;padding-top:45px!important}
+.family-hero:before{z-index:0!important}
+.family-hero-copy{z-index:2!important}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=27">
 </head>
