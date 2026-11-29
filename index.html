@@ -2814,19 +2814,27 @@ function downloadReceiptImage(url,filename) {
 
 async function shareReceiptWhatsApp() {
   const blob = window.currentReceiptBlob;
-  const message = window.currentReceiptMessage || 'Bukti pembayaran Dana Punia SANGGAH GEDE PAN RENGEN.';
-  if (blob && navigator.share && navigator.canShare) {
-    const file = new File([blob], 'Nota-Dana-Punia.png', {type:'image/png'});
-    if (navigator.canShare({files:[file]})) {
-      try {
-        await navigator.share({files:[file], title:'Nota Dana Punia', text:message});
-        return;
-      } catch (error) {
-        if (error?.name === 'AbortError') return;
-      }
+  if (!blob) {
+    toast('Gambar nota belum tersedia. Buka ulang pratinjau nota.');
+    return;
+  }
+
+  const file = new File([blob], 'Nota-Dana-Punia.png', {type:'image/png'});
+  if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+    try {
+      // Bagikan file gambar saja: tanpa judul atau teks/caption tambahan.
+      await navigator.share({files:[file]});
+      return;
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
     }
   }
-  window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
+
+  // Browser yang tidak mendukung berbagi file: unduh gambar untuk dilampirkan manual.
+  const imageUrl = URL.createObjectURL(blob);
+  downloadReceiptImage(imageUrl, file.name);
+  window.open('https://wa.me/', '_blank', 'noopener');
+  toast('Gambar nota sudah diunduh. Lampirkan gambar tersebut di WhatsApp tanpa menambahkan pesan.');
 }
 async function editMemberDue(id) {
   if (!canFinance()) { toast('Akses mengedit kewajiban ditolak.'); return; }
