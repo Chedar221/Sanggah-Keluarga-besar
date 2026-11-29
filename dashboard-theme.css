@@ -1379,5 +1379,7 @@ main,#app{background:transparent!important}
 }
 
 
-/* HIDE ONLY THE EMPTY HOMEPAGE BANNER PLACEHOLDER; KEEP REAL BANNERS VISIBLE */
-#homepageBannerArea > .homepage-banner-empty{display:none!important;}
+
+
+/* HIDE THE EMPTY BANNER SLOT UNDER THE HERO; KEEP THE HERO PHOTO ABOVE */
+#homepageBannerArea{display:none!important;}
