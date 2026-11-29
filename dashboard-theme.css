@@ -1392,3 +1392,66 @@ main,#app{background:transparent!important}
   -webkit-text-fill-color:#741b35!important;
   text-shadow:none!important;
 }
+
+
+/* ADMIN SUBMENU POPUPS — burgundy surfaces with rounded champagne-gold field outlines */
+.admin-page-modal-card{
+  background:#3f0d20!important;
+  border:1px solid #d5b36a!important;
+}
+.admin-page-modal-head{
+  background:linear-gradient(110deg,#4b1025,#310817)!important;
+  border-bottom:1px solid #c9a45b!important;
+}
+.admin-page-modal-body{
+  background:#3f0d20!important;
+  color:#fff7ed!important;
+}
+.admin-page-modal-body #view .card,
+.admin-page-modal-body #view .listitem,
+.admin-page-modal-body #view .record-item,
+.admin-page-modal-body #view .cash-history-item,
+.admin-page-modal-body #view .tile,
+.admin-page-modal-body #view .notification-card{
+  background:#56152d!important;
+  color:#fff7ed!important;
+  border:1px solid #9c6b47!important;
+}
+.admin-page-modal-body #view input,
+.admin-page-modal-body #view select,
+.admin-page-modal-body #view textarea,
+.admin-page-modal-body #app input,
+.admin-page-modal-body #app select,
+.admin-page-modal-body #app textarea{
+  background:#4b1025!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+  box-shadow:0 0 0 1px rgba(213,179,106,.16) inset!important;
+  outline:none!important;
+}
+.admin-page-modal-body #view input::placeholder,
+.admin-page-modal-body #view textarea::placeholder,
+.admin-page-modal-body #app input::placeholder,
+.admin-page-modal-body #app textarea::placeholder{
+  color:#e1c7c9!important;
+  -webkit-text-fill-color:#e1c7c9!important;
+  opacity:.85!important;
+}
+.admin-page-modal-body #view input:focus,
+.admin-page-modal-body #view select:focus,
+.admin-page-modal-body #view textarea:focus,
+.admin-page-modal-body #app input:focus,
+.admin-page-modal-body #app select:focus,
+.admin-page-modal-body #app textarea:focus{
+  border-color:#f0d58d!important;
+  box-shadow:0 0 0 2px rgba(213,179,106,.28)!important;
+}
+.admin-page-modal-body #view button:not(.danger),
+.admin-page-modal-body #app button:not(.danger){
+  background:linear-gradient(135deg,#681a37,#4b1025)!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+}
