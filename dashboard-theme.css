@@ -1160,3 +1160,160 @@ main{max-width:1400px!important;margin:0 auto!important;padding:16px 22px 30px!i
  #publicPage .chat-entry-button{min-height:48px;font-size:11px}
  #publicPage .card{padding:14px!important}
 }
+
+
+/* FINAL UNIFIED THEME — black, metallic gold and white; overrides legacy green/teal/burgundy layers */
+:root{
+ --sgpr-bg:#080808!important;
+ --sgpr-panel:#111111!important;
+ --sgpr-panel-2:#181818!important;
+ --sgpr-line:#b58b32!important;
+ --sgpr-text:#ffffff!important;
+ --sgpr-muted:#d0c6ae!important;
+ --sgpr-gold:#d9b45b!important;
+ --sgpr-wine:initial;
+}
+html,body{
+ background:
+  radial-gradient(ellipse at 16% 4%,rgba(255,239,170,.94) 0%,rgba(236,197,91,.58) 24%,transparent 48%),
+  linear-gradient(128deg,#f7e39a 0%,#d7a33d 32%,#f2d77c 54%,#b87922 78%,#e9c76b 100%)!important;
+ background-attachment:fixed!important;
+ color:#171717!important;
+}
+body,body *{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{background:transparent!important}
+.family-brand-header,.site-footer{
+ background:linear-gradient(110deg,#080808,#17130a 55%,#080808)!important;
+ border-color:#c9a64b!important;
+ color:#fff!important;
+}
+.family-brand-copy{border-color:#c9a64b!important}
+.family-brand-copy h1,.family-brand-copy p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.family-hero{
+ background-color:#090909!important;
+ background-image:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.65) 48%,rgba(0,0,0,.12) 100%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+ border-bottom:2px solid #c9a64b!important;
+}
+.family-hero-copy,.family-hero-copy p{color:#fff!important}
+.family-hero-eyebrow,.family-hero-copy h2{color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important}
+#publicPage{color:#fff!important}
+#publicPage .card,#publicPage details.card,
+#publicPage #pipilRotationPublic,#publicPage #budaCemengRotationPublic,
+#publicPage .welcome-card,#publicPage .public-chat-card{
+ background:linear-gradient(145deg,#171717,#090909)!important;
+ border:1px solid rgba(201,166,75,.72)!important;
+ border-radius:15px!important;
+ box-shadow:0 7px 22px rgba(0,0,0,.24)!important;
+ color:#fff!important;
+}
+#publicPage .card * ,#publicPage details.card *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#publicPage .card h2,#publicPage .card h2 *,
+#publicPage details>summary,#publicPage .welcome-kicker,
+#publicPage .gold-heading-icon{
+ color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important;
+}
+#publicPage .muted,#publicPage .card .muted{
+ color:#ded6c4!important;-webkit-text-fill-color:#ded6c4!important;
+}
+#publicPage .committee-card,#publicPage .committee-row{
+ background:#fff!important;border:1px solid #c9a64b!important;
+ color:#171717!important;
+}
+#publicPage .committee-card *,
+#publicPage .committee-row *{
+ color:#171717!important;-webkit-text-fill-color:#171717!important;
+}
+#publicPage .committee-card h2,
+#publicPage .committee-card h2 *,
+#publicPage .committee-row .position{
+ color:#9a711e!important;-webkit-text-fill-color:#9a711e!important;
+}
+#publicPage .committee-person strong{
+ background:#fff!important;color:#171717!important;
+ border:1px solid #c9a64b!important;
+}
+#publicPage .homepage-action-buttons .chat-entry-button,
+#publicPage .quick-access{
+ background:#101010!important;border:1px solid #c9a64b!important;
+}
+#publicPage .chat-entry-button,
+#publicPage .quick-access button{
+ background:linear-gradient(145deg,#242016,#0c0c0c)!important;
+ border:1px solid #c9a64b!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+}
+#publicPage .listitem,#publicPage #publicAnnouncements .listitem,
+#publicPage .buda-cemeng-next,#publicPage .buda-cemeng-row,
+#publicPage #pipilPublicContent>div:last-child>div{
+ background:#111!important;border:1px solid rgba(201,166,75,.4)!important;color:#fff!important;
+}
+#publicPage .buda-cemeng-next *,#publicPage .buda-cemeng-row *,
+#publicPage #pipilPublicContent>div:last-child>div *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#publicPage input,#publicPage select,#publicPage textarea,
+#view input,#view select,#view textarea,
+#app input,#app select,#app textarea{
+ background:#fff!important;color:#171717!important;
+ border:1px solid #c9a64b!important;
+}
+#publicPage input::placeholder,#publicPage textarea::placeholder,
+#view input::placeholder,#view textarea::placeholder{
+ color:#625b4d!important;-webkit-text-fill-color:#625b4d!important;
+}
+#app .card,#view .card{
+ background:linear-gradient(145deg,#171717,#090909)!important;
+ border:1px solid rgba(201,166,75,.72)!important;
+ color:#fff!important;
+}
+#app .card *,#view .card *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#app .card h2,#view .card h2,
+#app .card h3,#view .card h3{
+ color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important;
+}
+#app .nav{
+ background:linear-gradient(180deg,#080808,#17130a)!important;
+ border:1px solid #c9a64b!important;
+}
+#app .nav-brand-copy strong,#app .nav-brand-copy small{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#app .nav button,#view button,#app button{
+ background:linear-gradient(145deg,#282116,#0c0c0c)!important;
+ border:1px solid #b58b32!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+}
+#app .nav button.active,#view button.active{
+ background:linear-gradient(145deg,#a47b2c,#6f5017)!important;
+ border-color:#f0d78b!important;color:#fff!important;
+}
+#app button.secondary,#view button.secondary{
+ background:#fff!important;color:#171717!important;
+ -webkit-text-fill-color:#171717!important;border:1px solid #c9a64b!important;
+}
+#app button.danger,#view button.danger{
+ background:#562323!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border-color:#a34d4d!important;
+}
+#app .pill,#view .pill{
+ background:#3a2d12!important;color:#f1d98e!important;border:1px solid #b58b32!important;
+}
+#publicFinanceCard .grid>div:nth-child(1),
+#view .grid>div:has(#totalIn),#cashHistorySummary>div:nth-child(1){background:#dcebdc!important;border:1px solid #bfd8c0!important}
+#publicFinanceCard .grid>div:nth-child(2),
+#view .grid>div:has(#totalOut),#cashHistorySummary>div:nth-child(2){background:#f5edcf!important;border:1px solid #e7dcae!important}
+#publicFinanceCard .grid>div:nth-child(3),
+#view .grid>div:has(#totalBalance),#cashHistorySummary>div:nth-child(3){background:#f0dada!important;border:1px solid #e2bebe!important}
+#publicFinanceCard .grid>div *,
+#view .grid>div:has(#totalIn) *,#view .grid>div:has(#totalOut) *,
+#view .grid>div:has(#totalBalance) *,#cashHistorySummary>div *{
+ color:#262626!important;-webkit-text-fill-color:#262626!important;
+}
+#toast{background:#111!important;color:#fff!important;border:1px solid #c9a64b!important}
+.site-footer *{color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important}
+@media(max-width:650px){
+ .family-hero{background-position:center,50% 40%!important}
+ #publicPage .card{background:linear-gradient(145deg,#171717,#090909)!important}
+}
