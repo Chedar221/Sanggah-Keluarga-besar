@@ -2830,11 +2830,11 @@ async function shareReceiptWhatsApp() {
     }
   }
 
-  // Browser yang tidak mendukung berbagi file: unduh gambar untuk dilampirkan manual.
+  // Fallback: browser/WebView tidak mendukung berbagi file secara langsung.
+  // Jangan membuka wa.me tanpa nomor tujuan; tautan itu tidak dapat melampirkan gambar.
   const imageUrl = URL.createObjectURL(blob);
   downloadReceiptImage(imageUrl, file.name);
-  window.open('https://wa.me/', '_blank', 'noopener');
-  toast('Gambar nota sudah diunduh. Lampirkan gambar tersebut di WhatsApp tanpa menambahkan pesan.');
+  toast('Gambar nota sudah diunduh. Buka aplikasi WhatsApp, pilih kontak tujuan, lalu lampirkan gambar nota dari folder Unduhan.');
 }
 async function editMemberDue(id) {
   if (!canFinance()) { toast('Akses mengedit kewajiban ditolak.'); return; }
