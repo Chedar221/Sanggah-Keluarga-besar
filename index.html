@@ -1543,6 +1543,13 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .family-hero{position:relative;isolation:isolate;overflow:hidden}
 .family-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,#3b0d1c 0%,rgba(59,13,28,.52) 9%,rgba(59,13,28,0) 30%,rgba(59,13,28,0) 72%,#3b0d1c 100%)}
 .family-hero-copy{position:relative;z-index:1}
+
+/* Stronger seamless header-to-temple blend: eliminate visible seam */
+#siteHeritageHeader{background:#541426!important;position:relative;z-index:4;overflow:visible!important}
+#siteHeritageHeader:after{height:76px!important;bottom:-1px!important;background:linear-gradient(to bottom,#541426 0%,rgba(84,20,38,.94) 24%,rgba(84,20,38,.66) 55%,rgba(84,20,38,0) 100%)!important}
+.family-hero{margin-top:-28px!important;padding-top:28px!important;position:relative;isolation:isolate;overflow:hidden}
+.family-hero:before{inset:0!important;background:linear-gradient(to bottom,#541426 0%,rgba(84,20,38,.96) 8%,rgba(84,20,38,.72) 24%,rgba(84,20,38,.25) 45%,transparent 62%,transparent 76%,#541426 100%)!important;z-index:2!important}
+.family-hero-copy{z-index:3!important}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=27">
 </head>
