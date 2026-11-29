@@ -1761,3 +1761,52 @@ main,#app{background:transparent!important}
 
 /* Beranda: sembunyikan ruang banner jika tidak ada banner aktif */
 #publicPage>#homepageBannerArea:has(.homepage-banner-empty){display:none!important}
+
+
+/* SEAMLESS HEADER TO PURA HERO — keep the brand clear and blend only into the photo */
+#siteHeritageHeader,
+body>header#siteHeritageHeader{
+  position:relative!important;
+  z-index:2!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding-bottom:18px!important;
+  background:#3a0b18!important;
+}
+#siteHeritageHeader:before,
+#siteHeritageHeader:after{
+  content:none!important;
+  display:none!important;
+}
+#siteHeritageHeader .family-brand-inner,
+#siteHeritageHeader .family-brand-logo,
+#siteHeritageHeader .family-brand-copy,
+#siteHeritageHeader .family-brand-copy h1,
+#siteHeritageHeader .family-brand-copy p{
+  position:relative!important;
+  z-index:3!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.family-hero{
+  position:relative!important;
+  z-index:1!important;
+  isolation:isolate!important;
+  margin-top:0!important;
+  padding-top:48px!important;
+  background-color:#3a0b18!important;
+  background-image:
+    linear-gradient(to bottom,#3a0b18 0%,rgba(58,11,24,.94) 5%,rgba(58,11,24,.58) 24%,rgba(58,11,24,0) 53%),
+    linear-gradient(90deg,rgba(42,5,16,.72),rgba(72,13,31,.38) 52%,rgba(42,5,16,.08)),
+    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+}
+.family-hero:before,
+.family-hero:after{content:none!important;display:none!important}
+.family-hero-copy{position:relative!important;z-index:1!important}
+@media(max-width:650px){
+  .family-hero{padding-top:42px!important;background-position:center 48%!important}
+}
