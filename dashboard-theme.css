@@ -1162,143 +1162,161 @@ main{max-width:1400px!important;margin:0 auto!important;padding:16px 22px 30px!i
 }
 
 
-/* FINAL UNIFIED THEME — black, metallic gold and white; overrides legacy green/teal/burgundy layers */
+
+/* FINAL THEME — BURGUNDY LUXURY with warm ivory and restrained champagne gold */
 :root{
- --sgpr-bg:#080808!important;
- --sgpr-panel:#111111!important;
- --sgpr-panel-2:#181818!important;
- --sgpr-line:#b58b32!important;
- --sgpr-text:#ffffff!important;
- --sgpr-muted:#d0c6ae!important;
- --sgpr-gold:#d9b45b!important;
- --sgpr-wine:initial;
+ --sgpr-bg:#300813!important;
+ --sgpr-panel:#4b1020!important;
+ --sgpr-panel-2:#60162a!important;
+ --sgpr-line:#bd9858!important;
+ --sgpr-text:#fffaf4!important;
+ --sgpr-muted:#ead9d2!important;
+ --sgpr-gold:#dfbd78!important;
+ --sgpr-wine:#741b35!important;
+ --sgpr-ink:#2b1720!important;
 }
 html,body{
- background:
-  radial-gradient(ellipse at 16% 4%,rgba(255,239,170,.94) 0%,rgba(236,197,91,.58) 24%,transparent 48%),
-  linear-gradient(128deg,#f7e39a 0%,#d7a33d 32%,#f2d77c 54%,#b87922 78%,#e9c76b 100%)!important;
+ background:radial-gradient(ellipse at 18% 0%,#7b263d 0%,#4b1020 38%,#260710 100%)!important;
  background-attachment:fixed!important;
- color:#171717!important;
+ color:#fffaf4!important;
 }
 body,body *{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{background:transparent!important}
-.family-brand-header,.site-footer{
- background:linear-gradient(110deg,#080808,#17130a 55%,#080808)!important;
- border-color:#c9a64b!important;
- color:#fff!important;
+main,#app{background:transparent!important}
+.family-brand-header,header,.site-footer{
+ background:linear-gradient(110deg,#310812,#68182e 52%,#310812)!important;
+ border-color:#d2ad6c!important;
+ color:#fffaf4!important;
 }
-.family-brand-copy{border-color:#c9a64b!important}
-.family-brand-copy h1,.family-brand-copy p{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.family-brand-copy h1,.family-brand-copy p,header,header *{
+ color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
+}
+.family-brand-copy{border-color:#d2ad6c!important}
 .family-hero{
- background-color:#090909!important;
- background-image:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.65) 48%,rgba(0,0,0,.12) 100%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
- border-bottom:2px solid #c9a64b!important;
+ background-color:#3a0b18!important;
+ background-image:linear-gradient(90deg,rgba(42,5,16,.93),rgba(72,13,31,.72) 52%,rgba(42,5,16,.22))!important;
+ border-bottom:2px solid #d2ad6c!important;
 }
-.family-hero-copy,.family-hero-copy p{color:#fff!important}
-.family-hero-eyebrow,.family-hero-copy h2{color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important}
-#publicPage{color:#fff!important}
+.family-hero-copy,.family-hero-copy p{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+.family-hero-eyebrow,.family-hero-copy h2{color:#e5c98f!important;-webkit-text-fill-color:#e5c98f!important}
+#app .nav{
+ background:linear-gradient(180deg,#310812,#4d1021)!important;
+ border:1px solid #bd9858!important;
+ box-shadow:0 12px 35px #16030a88!important;
+}
+#app .nav:before{color:#e5c98f!important;border-color:#bd9858!important}
+#app .nav button{
+ color:#f8e9e6!important;-webkit-text-fill-color:#f8e9e6!important;
+ background:transparent!important;border:1px solid transparent!important;
+}
+#app .nav button:hover{background:#76213a!important;border-color:#d2ad6c!important}
+#app .nav button.active{
+ background:linear-gradient(100deg,#8b2945,#5b1429)!important;
+ border:1px solid #e0c184!important;color:#fff!important;
+}
+#app>.card:first-child,#app .card,#view .card{
+ background:linear-gradient(145deg,#5b172b,#3c0d1b)!important;
+ border:1px solid rgba(210,173,108,.8)!important;
+ color:#fffaf4!important;
+ box-shadow:0 8px 24px #16030a55!important;
+}
+#app .card *,#view .card *{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+#app .card h2,#app .card h3,#view .card h2,#view .card h3,
+#view .card h4,#view .card strong,#view .card b{
+ color:#e8c98d!important;-webkit-text-fill-color:#e8c98d!important;
+}
+#view .muted,#app .muted{color:#ead9d2!important;-webkit-text-fill-color:#ead9d2!important}
+#app .quick-access,.quick-access{
+ background:linear-gradient(110deg,#4a0e20,#751c37,#4a0e20)!important;
+ border:1px solid #d2ad6c!important;border-radius:15px!important;
+}
+#app .quick-access button,.quick-access button,
+#app button:not(.secondary):not(.danger),#view button:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#8b2945,#5c142b)!important;
+ color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
+ border:1px solid #d2ad6c!important;border-radius:11px!important;
+}
+#app button.secondary,#view button.secondary{
+ background:#fff7ed!important;color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;border:1px solid #d2ad6c!important;
+}
+#app button.danger,#view button.danger{
+ background:#641b2c!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;border:1px solid #b95b68!important;
+}
+#view .pill,#app .pill{
+ background:#7b233b!important;color:#ffe6b8!important;
+ border:1px solid #d2ad6c!important;
+}
+#view .listitem,#view .record-item,#view .cash-history-item{
+ background:#4a1122!important;border:1px solid #8e4b5b!important;color:#fffaf4!important;
+}
+#view input,#view select,#view textarea,#app input,#app select,#app textarea,
+#publicPage input,#publicPage select,#publicPage textarea{
+ background:#fffaf4!important;color:#32131e!important;
+ border:1px solid #d2ad6c!important;
+}
+#view input::placeholder,#view textarea::placeholder,
+#app input::placeholder,#app textarea::placeholder,
+#publicPage input::placeholder,#publicPage textarea::placeholder{
+ color:#80636a!important;-webkit-text-fill-color:#80636a!important;
+}
 #publicPage .card,#publicPage details.card,
 #publicPage #pipilRotationPublic,#publicPage #budaCemengRotationPublic,
 #publicPage .welcome-card,#publicPage .public-chat-card{
- background:linear-gradient(145deg,#171717,#090909)!important;
- border:1px solid rgba(201,166,75,.72)!important;
- border-radius:15px!important;
- box-shadow:0 7px 22px rgba(0,0,0,.24)!important;
- color:#fff!important;
+ background:linear-gradient(145deg,#fffaf4,#f4e8df)!important;
+ border:1px solid #d2ad6c!important;border-radius:15px!important;
+ color:#32131e!important;box-shadow:0 7px 22px #16030a22!important;
 }
-#publicPage .card * ,#publicPage details.card *{
- color:#fff!important;-webkit-text-fill-color:#fff!important;
+#publicPage .card *,#publicPage details.card *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
 }
 #publicPage .card h2,#publicPage .card h2 *,
 #publicPage details>summary,#publicPage .welcome-kicker,
 #publicPage .gold-heading-icon{
- color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important;
+ color:#741b35!important;-webkit-text-fill-color:#741b35!important;
 }
 #publicPage .muted,#publicPage .card .muted{
- color:#ded6c4!important;-webkit-text-fill-color:#ded6c4!important;
+ color:#72535c!important;-webkit-text-fill-color:#72535c!important;
 }
-#publicPage .committee-card,#publicPage .committee-row{
- background:#fff!important;border:1px solid #c9a64b!important;
- color:#171717!important;
+#publicPage .committee-card,#publicPage .committee-row,
+#publicPage .committee-person{
+ background:#fffaf4!important;border:1px solid #d2ad6c!important;color:#32131e!important;
 }
-#publicPage .committee-card *,
-#publicPage .committee-row *{
- color:#171717!important;-webkit-text-fill-color:#171717!important;
+#publicPage .committee-card *,#publicPage .committee-row *,
+#publicPage .committee-person *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
 }
-#publicPage .committee-card h2,
-#publicPage .committee-card h2 *,
-#publicPage .committee-row .position{
- color:#9a711e!important;-webkit-text-fill-color:#9a711e!important;
+#publicPage .committee-card h2,#publicPage .committee-card h2 *,
+#publicPage .committee-row .position,#publicPage .committee-person .position{
+ color:#741b35!important;-webkit-text-fill-color:#741b35!important;
 }
 #publicPage .committee-person strong{
- background:#fff!important;color:#171717!important;
- border:1px solid #c9a64b!important;
+ background:#fff!important;color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;border:1px solid #d2ad6c!important;
 }
-#publicPage .homepage-action-buttons .chat-entry-button,
-#publicPage .quick-access{
- background:#101010!important;border:1px solid #c9a64b!important;
+#publicPage .chat-entry-button{
+ background:linear-gradient(135deg,#8b2945,#5c142b)!important;
+ border:1px solid #d2ad6c!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
 }
-#publicPage .chat-entry-button,
+#publicPage .chat-entry-button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #publicPage .quick-access button{
- background:linear-gradient(145deg,#242016,#0c0c0c)!important;
- border:1px solid #c9a64b!important;color:#fff!important;
- -webkit-text-fill-color:#fff!important;
+ background:#68182e!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
 }
-#publicPage .listitem,#publicPage #publicAnnouncements .listitem,
-#publicPage .buda-cemeng-next,#publicPage .buda-cemeng-row,
-#publicPage #pipilPublicContent>div:last-child>div{
- background:#111!important;border:1px solid rgba(201,166,75,.4)!important;color:#fff!important;
+#publicPage .listitem,#publicPage .buda-cemeng-next,#publicPage .buda-cemeng-row{
+ background:#fff!important;border:1px solid #e4d1c2!important;color:#32131e!important;
 }
-#publicPage .buda-cemeng-next *,#publicPage .buda-cemeng-row *,
-#publicPage #pipilPublicContent>div:last-child>div *{
- color:#fff!important;-webkit-text-fill-color:#fff!important;
+#publicPage .buda-cemeng-next *,#publicPage .buda-cemeng-row *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
 }
-#publicPage input,#publicPage select,#publicPage textarea,
-#view input,#view select,#view textarea,
-#app input,#app select,#app textarea{
- background:#fff!important;color:#171717!important;
- border:1px solid #c9a64b!important;
+#publicPage #pipilRotationPublic .pipil-number-button{
+ background:#741b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
 }
-#publicPage input::placeholder,#publicPage textarea::placeholder,
-#view input::placeholder,#view textarea::placeholder{
- color:#625b4d!important;-webkit-text-fill-color:#625b4d!important;
-}
-#app .card,#view .card{
- background:linear-gradient(145deg,#171717,#090909)!important;
- border:1px solid rgba(201,166,75,.72)!important;
- color:#fff!important;
-}
-#app .card *,#view .card *{
- color:#fff!important;-webkit-text-fill-color:#fff!important;
-}
-#app .card h2,#view .card h2,
-#app .card h3,#view .card h3{
- color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important;
-}
-#app .nav{
- background:linear-gradient(180deg,#080808,#17130a)!important;
- border:1px solid #c9a64b!important;
-}
-#app .nav-brand-copy strong,#app .nav-brand-copy small{color:#fff!important;-webkit-text-fill-color:#fff!important}
-#app .nav button,#view button,#app button{
- background:linear-gradient(145deg,#282116,#0c0c0c)!important;
- border:1px solid #b58b32!important;color:#fff!important;
- -webkit-text-fill-color:#fff!important;
-}
-#app .nav button.active,#view button.active{
- background:linear-gradient(145deg,#a47b2c,#6f5017)!important;
- border-color:#f0d78b!important;color:#fff!important;
-}
-#app button.secondary,#view button.secondary{
- background:#fff!important;color:#171717!important;
- -webkit-text-fill-color:#171717!important;border:1px solid #c9a64b!important;
-}
-#app button.danger,#view button.danger{
- background:#562323!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
- border-color:#a34d4d!important;
-}
-#app .pill,#view .pill{
- background:#3a2d12!important;color:#f1d98e!important;border:1px solid #b58b32!important;
+#publicPage #publicAnnouncementsCard .row button.secondary{
+ background:#741b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
 }
 #publicFinanceCard .grid>div:nth-child(1),
 #view .grid>div:has(#totalIn),#cashHistorySummary>div:nth-child(1){background:#dcebdc!important;border:1px solid #bfd8c0!important}
@@ -1306,14 +1324,14 @@ main{background:transparent!important}
 #view .grid>div:has(#totalOut),#cashHistorySummary>div:nth-child(2){background:#f5edcf!important;border:1px solid #e7dcae!important}
 #publicFinanceCard .grid>div:nth-child(3),
 #view .grid>div:has(#totalBalance),#cashHistorySummary>div:nth-child(3){background:#f0dada!important;border:1px solid #e2bebe!important}
-#publicFinanceCard .grid>div *,
-#view .grid>div:has(#totalIn) *,#view .grid>div:has(#totalOut) *,
-#view .grid>div:has(#totalBalance) *,#cashHistorySummary>div *{
- color:#262626!important;-webkit-text-fill-color:#262626!important;
-}
-#toast{background:#111!important;color:#fff!important;border:1px solid #c9a64b!important}
-.site-footer *{color:#e2c36e!important;-webkit-text-fill-color:#e2c36e!important}
+#publicFinanceCard .grid>div *,#view .grid>div:has(#totalIn) *,
+#view .grid>div:has(#totalOut) *,#view .grid>div:has(#totalBalance) *,
+#cashHistorySummary>div *{color:#262626!important;-webkit-text-fill-color:#262626!important}
+#toast{background:#4b1020!important;color:#fffaf4!important;border:1px solid #d2ad6c!important}
+.site-footer *{color:#f2d9a4!important;-webkit-text-fill-color:#f2d9a4!important}
 @media(max-width:650px){
- .family-hero{background-position:center,50% 40%!important}
- #publicPage .card{background:linear-gradient(145deg,#171717,#090909)!important}
+ main{padding:12px 11px 22px!important}
+ #publicPage .card{padding:14px!important}
+ .family-hero{background-position:center!important}
 }
+
