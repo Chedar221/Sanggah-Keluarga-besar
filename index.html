@@ -2641,11 +2641,11 @@ async function openPaymentReceipt(kind,id) {
       note = p.note || '';
     } else if (kind === 'punia') {
       const {data:p,error:pe} = await sb.from('transactions')
-        .select('id,type,description,amount,transaction_date').eq('id',id).single();
+        .select('id,type,description,amount,transaction_date,receipt_number').eq('id',id).single();
       if (pe || !p) throw new Error(pe?.message || 'Transaksi Dana Punia tidak ditemukan.');
       if (p.type !== 'pemasukan') throw new Error('Nota hanya tersedia untuk penerimaan Dana Punia.');
       title = 'BUKTI PENERIMAAN DANA PUNIA';
-      receiptNo = 'PN-' + String(p.id).slice(0,8).toUpperCase();
+      receiptNo = 'SGPR ' + String(p.receipt_number || 0).padStart(4,'0');
       date = p.transaction_date;
       const detail = String(p.description || '').replace(/^Dana Punia:\\s*/i,'');
       const parts = detail.split(' — ');
@@ -2761,6 +2761,8 @@ async function openPaymentReceipt(kind,id) {
     ctx.fillText('*** SIMPAN NOTA INI SEBAGAI BUKTI ***',width/2,y);
 
     const blob = await new Promise((resolve,reject)=>canvas.toBlob(file=>file?resolve(file):reject(new Error('Gambar nota gagal dibuat.')),'image/png'));
+    window.currentReceiptBlob = blob;
+    window.currentReceiptMessage = message;
     const imageUrl = URL.createObjectURL(blob);
     document.getElementById('receiptPreviewModal')?.remove();
     const modal = document.createElement('div');
@@ -2776,8 +2778,9 @@ async function openPaymentReceipt(kind,id) {
         <div class="actions" style="justify-content:center">
           <button type="button" onclick="printReceiptImage('${imageUrl}','Nota-${receiptNo}.png')">Cetak / Simpan Nota</button>
           <button type="button" class="secondary" onclick="downloadReceiptImage('${imageUrl}','Nota-${receiptNo}.png')">Unduh Gambar</button>
+          <button type="button" onclick="shareReceiptWhatsApp()">Kirim WhatsApp</button>
         </div>
-        <p class="muted" style="margin:10px 0 0">Nota hanya ditampilkan di sini. Tidak ada pengiriman otomatis ke WhatsApp.</p>
+        <p class="muted" style="margin:10px 0 0">Pilih kontak WhatsApp untuk mengirim nota. Pengiriman tetap dikonfirmasi oleh bendahara.</p>
       </div>`;
     document.body.appendChild(modal);
   } catch (error) {
@@ -2807,6 +2810,23 @@ function downloadReceiptImage(url,filename) {
   document.body.appendChild(link);
   link.click();
   link.remove();
+}
+
+async function shareReceiptWhatsApp() {
+  const blob = window.currentReceiptBlob;
+  const message = window.currentReceiptMessage || 'Bukti pembayaran Dana Punia SANGGAH GEDE PAN RENGEN.';
+  if (blob && navigator.share && navigator.canShare) {
+    const file = new File([blob], 'Nota-Dana-Punia.png', {type:'image/png'});
+    if (navigator.canShare({files:[file]})) {
+      try {
+        await navigator.share({files:[file], title:'Nota Dana Punia', text:message});
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
 }
 async function editMemberDue(id) {
   if (!canFinance()) { toast('Akses mengedit kewajiban ditolak.'); return; }
@@ -3929,9 +3949,9 @@ async function addPunia(event) {
     amount,
     created_by: session.user.id
   };
-  const {error} = await sb.from('transactions').insert(obj);
-  if (error) {
-    toast('Gagal menyimpan Dana Punia: ' + error.message);
+  const {data:saved,error} = await sb.from('transactions').insert(obj).select('id,receipt_number').single();
+  if (error || !saved) {
+    toast('Gagal menyimpan Dana Punia: ' + (error?.message || 'Nomor nota tidak berhasil dibuat.'));
     return;
   }
   toast('Dana Punia berhasil disimpan dan saldo kas diperbarui.');
@@ -3940,13 +3960,14 @@ async function addPunia(event) {
   loadPuniaRows();
   loadFinanceSummary();
   loadStats();
+  await openPaymentReceipt('punia', saved.id);
 }
 
 async function loadPuniaRows() {
   const target = $('puniaRows');
   if (!target) return;
   const {data,error} = await sb.from('transactions')
-    .select('id,type,description,amount,transaction_date')
+    .select('id,type,description,amount,transaction_date,receipt_number')
     .ilike('description','Dana Punia:%')
     .order('transaction_date',{ascending:false});
   if (error) {
@@ -3960,7 +3981,7 @@ async function loadPuniaRows() {
   target.innerHTML = data.map(row => `
     <div class="listitem">
       <b>${esc(row.description.replace(/^Dana Punia:\s*/,''))}</b>
-      <div class="muted">${row.type === 'pemasukan' ? 'Pemasukan' : 'Pengeluaran'} · ${esc(row.transaction_date || '')}</div>
+      <div class="muted">${row.type === 'pemasukan' ? 'Pemasukan' : 'Pengeluaran'} · ${esc(row.transaction_date || '')}${row.type === 'pemasukan' && row.receipt_number ? ' · SGPR ' + String(row.receipt_number).padStart(4,'0') : ''}</div>
       <strong>${rupiah(row.amount)}</strong>
       ${row.type === 'pemasukan' ? '<div style="margin-top:8px"><button type="button" class="secondary" onclick="openPaymentReceipt(\'punia\',\'' + esc(row.id) + '\')">Buat / Cetak Nota</button></div>' : ''}
     </div>
