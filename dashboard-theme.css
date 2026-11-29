@@ -1758,3 +1758,6 @@ main,#app{background:transparent!important}
   -webkit-text-fill-color:#741b35!important;
   text-shadow:none!important;
 }
+
+/* Beranda: sembunyikan ruang banner jika tidak ada banner aktif */
+#publicPage>#homepageBannerArea:has(.homepage-banner-empty){display:none!important}
