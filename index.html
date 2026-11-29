@@ -1530,6 +1530,12 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 
 /* Beranda: hilangkan kartu sambutan kosong yang menyisakan kapsul */
 #publicPage>.welcome-card{display:none!important}
+
+/* Enam tombol akses cepat seragam: dua kolom, tiga baris */
+#publicPage .homepage-action-buttons{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:calc(100% - 40px);max-width:1160px;margin:14px auto 18px;padding:0}
+#publicPage .homepage-action-buttons .chat-entry-button{min-height:88px;border:1px solid #c5a05a!important;border-radius:22px!important;background:linear-gradient(115deg,#751f3c,#541426)!important;color:#fff!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:clamp(13px,2.6vw,18px);font-weight:800;letter-spacing:.02em;padding:12px 8px}
+#publicPage .homepage-action-buttons .chat-entry-button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:480px){#publicPage .homepage-action-buttons{gap:9px;width:calc(100% - 24px)}#publicPage .homepage-action-buttons .chat-entry-button{min-height:76px;border-radius:17px!important;font-size:13px}}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=27">
 </head>
@@ -1570,12 +1576,11 @@ input::placeholder,textarea::placeholder{color:#888888!important}
     <button class="chat-entry-button" onclick="openFamilyWhatsApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 4.5l1.2-1.2 2 1c-.2 1.5-1.2 2.2-2.5 2.1-3.8-.5-6.5-3.2-7-7-.1-1.3.6-2.3 2.1-2.5l1 2L9 8.5Z"/></svg> WHATSAPP</button>
     <button class="chat-entry-button" onclick="showLogin()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> MASUK</button>
     <button class="chat-entry-button" onclick="showRegister()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20M19 8v6M16 11h6"/></svg> DAFTAR</button>
+    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('members')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20"/></svg> DATA ANGGOTA</button>
+    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('cash')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7 9h10M7 12h10M7 15h10"/></svg> RIWAYAT KAS</button>
   </div>
 
-  <div class="quick-access" aria-label="Akses cepat data keluarga dan kas">
-    <button type="button" onclick="openPublicDataModal('members')">♙ DATA ANGGOTA</button>
-    <button type="button" onclick="openPublicDataModal('cash')">▤ RIWAYAT KAS</button>
-  </div>
+
 
   <div class="card committee-card" id="publicCommitteeCard">
     <h2><span class="committee-title-main">PENGURUS</span><span class="committee-title-sub">Sanggah Gede Pan Rengen</span></h2>
