@@ -1725,3 +1725,27 @@ main,#app{background:transparent!important}
   #adminPageModalBody select,
   #adminPageModalBody textarea{font-size:13px!important;padding:10px!important}
 }
+
+
+/* GILIRAN PIPIL — burgundy rows with champagne-gold outlines */
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div{
+  background:linear-gradient(135deg,#701d39,#4b1025)!important;
+  background-color:#57152d!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:18px!important;
+  color:#fff8f0!important;
+  box-shadow:0 3px 10px rgba(35,5,15,.16)!important;
+}
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div span,
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div strong{
+  color:#fff8f0!important;
+  -webkit-text-fill-color:#fff8f0!important;
+}
+#publicPage #pipilRotationPublic .pipil-number-button,
+#publicPage #pipilRotationPublic button.pipil-number-button{
+  background:linear-gradient(135deg,#7a203e,#57152d)!important;
+  color:#fff8f0!important;
+  -webkit-text-fill-color:#fff8f0!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+}
