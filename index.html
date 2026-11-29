@@ -3359,11 +3359,13 @@ async function loadRows(table) {
 async function loadHomepageBanners() {
   const area = $('homepageBannerArea');
   if (!area) return;
+  // Jangan tampilkan placeholder kosong ketika banner sedang dimuat atau belum tersedia.
+  area.hidden = true;
+  area.innerHTML = '';
   if (!sb) {
-    area.innerHTML='<div class="homepage-banner-empty">Layanan data belum tersambung. Periksa koneksi lalu muat ulang halaman.</div>';
+    area.hidden = true;
     return;
   }
-  area.innerHTML='<div class="homepage-banner-empty">Memuat banner keluarga...</div>';
   try {
     const request = sb.from('homepage_banners').select('id,title,subtitle,image_url,is_active,sort_order').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
     const result = await Promise.race([
@@ -3371,7 +3373,7 @@ async function loadHomepageBanners() {
       new Promise(function(resolve){setTimeout(function(){resolve({error:{message:'Koneksi terlalu lama'}});},12000);})
     ]);
     if (result.error) {
-      area.innerHTML='<div class="homepage-banner-empty">Banner belum dapat dimuat. <button type="button" class="secondary" onclick="loadHomepageBanners()">Coba lagi</button></div>';
+      area.hidden=true; area.innerHTML='';
       console.warn('Homepage banner load:',result.error.message);
       return;
     }
@@ -3382,13 +3384,14 @@ async function loadHomepageBanners() {
     homepageBannerTimer = homepageBannerItems.length > 1 ? setInterval(function(){changeHomepageBanner(1);},5000) : null;
   } catch (error) {
     console.error('Homepage banner error:',error);
-    area.innerHTML='<div class="homepage-banner-empty">Banner gagal dimuat. <button type="button" class="secondary" onclick="loadHomepageBanners()">Coba lagi</button></div>';
+    area.hidden=true; area.innerHTML='';
   }
 }
 function renderHomepageBanner() {
   const area=$('homepageBannerArea');
   if(!area)return;
-  if(!homepageBannerItems.length){area.innerHTML='';return;}
+  if(!homepageBannerItems.length){area.innerHTML='';area.hidden=true;return;}
+  area.hidden=false;
   const item=homepageBannerItems[homepageBannerIndex];
   let html='<div class="homepage-banner-shell"><img class="homepage-banner-image" src="'+esc(item.image_url)+'" alt="'+esc(item.title||'Banner keluarga')+'" loading="eager" fetchpriority="high" onerror="this.parentElement.innerHTML=\'<div class=&quot;homepage-banner-empty&quot;>Gambar banner tidak bisa dibuka. Periksa file gambar di penyimpanan.</div>\'">';
   if(item.title||item.subtitle) html+='<div class="homepage-banner-caption">'+(item.title?'<strong>'+esc(item.title)+'</strong>':'')+(item.subtitle?'<span>'+esc(item.subtitle)+'</span>':'')+'</div>';
