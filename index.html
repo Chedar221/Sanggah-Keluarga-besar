@@ -1536,6 +1536,13 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 #publicPage .homepage-action-buttons .chat-entry-button{min-height:88px;border:1px solid #c5a05a!important;border-radius:22px!important;background:linear-gradient(115deg,#751f3c,#541426)!important;color:#fff!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:clamp(13px,2.6vw,18px);font-weight:800;letter-spacing:.02em;padding:12px 8px}
 #publicPage .homepage-action-buttons .chat-entry-button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:480px){#publicPage .homepage-action-buttons{gap:9px;width:calc(100% - 24px)}#publicPage .homepage-action-buttons .chat-entry-button{min-height:76px;border-radius:17px!important;font-size:13px}}
+
+/* Blending header into temple hero: soft burgundy transition */
+#siteHeritageHeader{background:linear-gradient(110deg,#651b36 0%,#551426 55%,#3b0d1c 100%)!important;position:relative;z-index:2}
+#siteHeritageHeader:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;pointer-events:none;background:linear-gradient(to bottom,rgba(59,13,28,0),rgba(59,13,28,.7))}
+.family-hero{position:relative;isolation:isolate;overflow:hidden}
+.family-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,#3b0d1c 0%,rgba(59,13,28,.52) 9%,rgba(59,13,28,0) 30%,rgba(59,13,28,0) 72%,#3b0d1c 100%)}
+.family-hero-copy{position:relative;z-index:1}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=27">
 </head>
