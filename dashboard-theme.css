@@ -2210,3 +2210,29 @@ body>header#siteHeritageHeader{
     flex-basis: 17px !important;
   }
 }
+
+
+/* ADMIN PAGE TYPOGRAPHY — white titles and supporting descriptions only. */
+#appAdminPage h1,
+#appAdminPage h2,
+#appAdminPage h3,
+#appAdminPage h4,
+#appAdminPage .page-title,
+#appAdminPage .section-title,
+#appAdminPage .admin-title,
+#appAdminPage .admin-subtitle,
+#appAdminPage .description,
+#appAdminPage .muted,
+#appAdminPage p,
+.admin-page-modal .admin-page-modal-head h2,
+.admin-page-modal .admin-page-modal-kicker,
+#adminPageModalBody h1,
+#adminPageModalBody h2,
+#adminPageModalBody h3,
+#adminPageModalBody h4,
+#adminPageModalBody p,
+#adminPageModalBody .muted,
+#adminPageModalBody small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
