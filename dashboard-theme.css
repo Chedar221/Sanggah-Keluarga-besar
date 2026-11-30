@@ -2118,3 +2118,35 @@ body>header#siteHeritageHeader{
     padding-inline: 10px !important;
   }
 }
+
+
+/* FIX VERIFIED SELECTOR: homepage shortcut container is .actions.homepage-action-buttons */
+@media (min-width: 1100px) {
+  #publicPage > div.actions.homepage-action-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    gap: 14px !important;
+    margin: 8px 0 18px !important;
+    padding: 0 !important;
+  }
+  #publicPage > div.actions.homepage-action-buttons > button.chat-entry-button {
+    display: inline-flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 12px 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex: initial !important;
+    font-size: 13px !important;
+  }
+}
