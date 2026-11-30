@@ -1,0 +1,1812 @@
+/* SANGGAH GEDE PAN RENGEN — dashboard visual layer only.
+   Intentionally CSS-only: no database, auth, data, or application handlers changed. */
+:root{
+  --sgpr-bg:#000000;--sgpr-panel:#101010;--sgpr-panel-2:#181818;
+  --sgpr-line:#26354d;--sgpr-text:#eef4ff;--sgpr-muted:#9aa9c0;
+  --sgpr-teal:#18d8ca;--sgpr-purple:#9257f5;--sgpr-gold:#e0b84f;
+}
+body{background:radial-gradient(ellipse at 72% 0%,#14213a 0%,#000000 48%,#000000 100%)!important;color:var(--sgpr-text)!important}
+main{max-width:none!important;width:100%!important;margin:0!important;padding:18px!important}
+#app{max-width:1600px!important;margin:0 auto!important;display:grid;grid-template-columns:258px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:14px;align-items:start}
+#app>.card:first-child{grid-column:2;grid-row:1;background:linear-gradient(135deg,#101010,#090909)!important;border:1px solid var(--sgpr-line)!important;border-left:1px solid var(--sgpr-line)!important;border-radius:16px!important;padding:18px 22px!important;box-shadow:0 10px 30px #0005!important;color:var(--sgpr-text)!important}
+#app>.card:first-child .muted,#app>.card:first-child b{color:var(--sgpr-text)!important}
+#app .quick-access{grid-column:2;grid-row:2;position:static!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;backdrop-filter:none!important;grid-template-columns:repeat(2,minmax(0,180px));justify-content:start}
+#app .quick-access button{background:linear-gradient(145deg,#202020,#101010)!important;border:1px solid var(--sgpr-line)!important;color:var(--sgpr-text)!important;border-radius:13px!important;min-height:48px;box-shadow:0 5px 15px #0003!important}
+#app .nav{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:stretch;gap:7px!important;overflow:visible!important;min-width:0;padding:14px!important;background:linear-gradient(180deg,#050505,#090909)!important;border:1px solid #1d2b42;border-radius:19px;box-shadow:0 12px 35px #0006;min-height:calc(100vh - 36px)}
+#app .nav:before{content:"SANGGAH GEDE\A PAN RENGEN";white-space:pre;display:block;min-height:66px;padding:7px 0 10px 65px;background-image:url('/logo-sanggah.svg?v=3');background-repeat:no-repeat;background-position:left center;background-size:54px 54px;color:var(--sgpr-gold);font-size:14px;font-weight:800;line-height:1.35;letter-spacing:.04em;border-bottom:1px solid var(--sgpr-line);margin-bottom:8px}
+#app .nav button{width:100%;text-align:left;white-space:normal!important;min-height:44px;padding:11px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#b9c5d8!important;font-size:13px!important;font-weight:600;box-shadow:none!important}
+#app .nav button:hover{background:#202020!important;border-color:#2b405b!important;color:#fff!important}
+#app .nav button.active{background:linear-gradient(100deg,#0b555a,#202020)!important;border:1px solid #13bcb4!important;color:#f5ffff!important;box-shadow:0 0 16px #16cfc433!important}
+#view{grid-column:2;grid-row:3;min-width:0;color:var(--sgpr-text)}
+#view .card,#app .card{background:linear-gradient(145deg,#121212,#0c0c0c)!important;border:1px solid var(--sgpr-line)!important;color:var(--sgpr-text)!important;box-shadow:0 8px 24px #0003!important}
+#view h2,#view h3,#view h4,#view b,#view strong{color:#f1f5ff}
+#view .muted,#app .muted{color:var(--sgpr-muted)!important}
+#view .pill{background:#123b42!important;color:#6ff5e7!important;border:1px solid #176b70}
+#view .listitem,#view .record-item,#view .cash-history-item{background:#151515!important;border-color:#293951!important;color:var(--sgpr-text)!important}
+#view input,#view select,#view textarea,#app input,#app select,#app textarea{background:#080808!important;color:#edf4ff!important;border:1px solid #34445e!important}
+#view input::placeholder,#view textarea::placeholder{color:#8190a8}
+#app button,#view button{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+#view button:not(.secondary):not(.danger),#app button:not(.secondary):not(.danger){background:linear-gradient(135deg,#087f80,#125e70)!important;color:#fff!important;border:1px solid #1b999b!important}
+#view button.secondary,#app button.secondary{background:#242424!important;color:#dce8f8!important;border:1px solid #34445e!important}
+#view button.danger{background:#56232d!important;color:#ffe8eb!important;border:1px solid #8e3949!important}
+#toast{background:#102b3a!important;color:#fff!important;border:1px solid #1c7778;box-shadow:0 8px 24px #0008}
+#publicPage .card{background:#101010!important;border-color:var(--sgpr-line)!important;color:var(--sgpr-text)!important}
+#publicPage .muted{color:var(--sgpr-muted)!important}
+@media(max-width:900px){
+ main{padding:12px!important}
+ #app{grid-template-columns:210px minmax(0,1fr);gap:10px}
+ #app .nav{padding:10px!important}
+ #app .nav:before{font-size:12px;padding-left:58px;background-size:48px 48px}
+}
+@media(max-width:680px){
+ main{padding:10px!important}
+ #app{display:flex!important;flex-direction:column!important;gap:10px!important}
+ #app>.card:first-child{order:0;width:100%;padding:14px!important}
+ #app .nav{order:1;width:100%;min-height:0;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;padding:10px!important}
+ #app .nav:before{grid-column:1/-1;min-height:56px;background-size:44px 44px;padding-left:54px}
+ #app .nav button{min-height:42px!important;padding:9px 8px!important;font-size:11px!important;text-align:left}
+ #app .quick-access{order:2;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #view{order:3;width:100%}
+ #view .card{padding:14px!important}
+}
+@media(max-width:360px){
+ #app .nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app .nav button{font-size:10px!important}
+}
+/* Rich metallic-gold canvas based on the user's gold-bar reference; cards remain dark. */
+body{
+ background:
+  radial-gradient(ellipse at 18% 8%,rgba(255,246,190,.92) 0%,rgba(255,226,125,.42) 24%,transparent 48%),
+  radial-gradient(ellipse at 88% 92%,rgba(151,70,12,.18) 0%,transparent 42%),
+  linear-gradient(128deg,#fff0a6 0%,#f5d46a 17%,#d99828 36%,#fbe78c 52%,#c27a1b 69%,#f7dc79 84%,#a95f12 100%)!important;
+ background-attachment:fixed!important;
+}
+main{background:transparent!important}
+#app{background:transparent!important}
+#app>.card:first-child{background:linear-gradient(145deg,#111111,#090909)!important}
+#app .nav{background:linear-gradient(180deg,#080808,#111111)!important}
+#view .card,#app .card{background:linear-gradient(145deg,#141414,#0b0b0b)!important}
+
+/* User-requested typography override: all interface text white. */
+body,body *,#app,#app *,#view,#view *,#publicPage,#publicPage *{
+ color:#ffffff!important;
+}
+#view input::placeholder,#view textarea::placeholder,
+#app input::placeholder,#app textarea::placeholder{
+ color:#ffffff!important;opacity:.72!important;
+}
+#view svg,#app svg{color:#ffffff}
+
+/* Black text on light/white surfaces; dark dashboard panels keep white text. */
+.notification-card,.notification-card *,
+.committee-card,.committee-card *,
+.committee-row,.committee-row *,
+.tile,.tile *,
+.modal-card,.modal-card *,
+.pipil-modal-card,.pipil-modal-card *,
+.public-data-modal-card,.public-data-modal-card *,
+.public-chat-card,.public-chat-card *,
+.welcome-card,.welcome-card *,
+.buda-cemeng-next,.buda-cemeng-next *,
+.buda-cemeng-row,.buda-cemeng-row *,
+#publicAnnouncementsCard,#publicAnnouncementsCard *,
+#publicFinanceCard,#publicFinanceCard *,
+#publicMembersCard,#publicMembersCard *,
+#publicTransactionsCard,#publicTransactionsCard *,
+#pipilRotationPublic,#pipilRotationPublic *,
+#budaCemengRotationPublic,#budaCemengRotationPublic *{
+ color:#171717!important;
+}
+input,select,textarea,
+.public-chat-compose input,.public-chat-compose textarea{
+ color:#171717!important;
+}
+input::placeholder,textarea::placeholder,
+.public-chat-compose input::placeholder,
+.public-chat-compose textarea::placeholder{
+ color:#555555!important;opacity:.75!important;
+}
+
+/* Screenshot refinements: readable committee names and gold quick-access surround. */
+#publicCommitteeCard .committee-person strong{
+ color:#171717!important;
+ -webkit-text-fill-color:#171717!important;
+ background:#ffffff!important;
+ border:1px solid #c9a64d!important;
+ border-radius:5px!important;
+}
+#publicCommitteeCard .committee-person .position{
+ color:#ffffff!important;
+ -webkit-text-fill-color:#ffffff!important;
+ background:linear-gradient(90deg,#b88724,#e4c45e,#b88724)!important;
+}
+#app .quick-access,.quick-access{
+ background:linear-gradient(120deg,#fff0a6 0%,#f5d46a 28%,#d99828 55%,#fbe78c 76%,#c27a1b 100%)!important;
+ border:1px solid #e3c66c!important;
+}
+#app .quick-access button,.quick-access button{
+ background:#101010!important;color:#ffffff!important;
+ border:1px solid #cba64b!important;
+}
+
+/* Highlight the Buda Cemeng rotation heading in metallic gold. */
+#publicPage #budaCemengRotationPublic h2,
+#publicPage #budaCemengRotationPublic h2 *,
+#budaCemengRotationPublic > h2{
+ color:#e1bd43!important;
+ -webkit-text-fill-color:#e1bd43!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.45);
+}
+
+/* Unified metallic-gold style for all main section titles. */
+#publicPage > .card > h2,
+#publicPage > details > summary,
+#publicPage .committee-card > h2,
+#pipilRotationPublic > h2,
+#budaCemengRotationPublic > h2,
+#publicFinanceCard > h2,
+#publicAnnouncementsCard > h2,
+#publicMembersCard > h2,
+#publicTransactionsCard > h2,
+#publicPage > .card > h2 *,
+#publicPage .committee-card > h2 *{
+ color:#e1bd43!important;
+ -webkit-text-fill-color:#e1bd43!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.48);
+}
+
+/* Financial summary cards: muted income/expense/balance backgrounds. */
+#publicFinanceCard .grid>div:nth-child(1),
+#view .grid>div:has(#totalIn),
+#cashHistorySummary>div:nth-child(1){
+ background:#dcebdc!important;
+ border:1px solid #bfd8c0!important;
+}
+#publicFinanceCard .grid>div:nth-child(2),
+#view .grid>div:has(#totalOut),
+#cashHistorySummary>div:nth-child(2){
+ background:#f5edcf!important;
+ border:1px solid #e7dcae!important;
+}
+#publicFinanceCard .grid>div:nth-child(3),
+#view .grid>div:has(#totalBalance),
+#cashHistorySummary>div:nth-child(3){
+ background:#f0dada!important;
+ border:1px solid #e2bebe!important;
+}
+#publicFinanceCard .grid>div:nth-child(1) *,
+#publicFinanceCard .grid>div:nth-child(2) *,
+#publicFinanceCard .grid>div:nth-child(3) *,
+#view .grid>div:has(#totalIn) *,
+#view .grid>div:has(#totalOut) *,
+#view .grid>div:has(#totalBalance) *,
+#cashHistorySummary>div *{
+ color:#262626!important;
+ -webkit-text-fill-color:#262626!important;
+}
+
+/* Header banner must scroll naturally with the document, never stay pinned. */
+body>header.heritage-header.image-banner,
+header.heritage-header.image-banner{
+ position:static!important;
+ top:auto!important;
+ bottom:auto!important;
+ inset:auto!important;
+ transform:none!important;
+ z-index:auto!important;
+}
+
+
+/* Contrast correction: dark announcement and Pipil panels use white typography. */
+#publicAnnouncementsCard,
+#publicAnnouncementsCard *,
+#pipilRotationPublic,
+#pipilRotationPublic *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicAnnouncementsCard .listitem,
+#pipilRotationPublic #pipilPublicContent>div:last-child>div{
+  background:#151515!important;
+  border:1px solid #4a4028!important;
+  color:#ffffff!important;
+}
+#publicAnnouncementsCard .muted,
+#publicAnnouncementsCard .listitem .muted,
+#pipilRotationPublic .muted{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+#pipilRotationPublic .pipil-number-button,
+#pipilRotationPublic button.pipil-number-button{
+  background:#242424!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border:1px solid #c9a64d!important;
+}
+
+
+/* Match Giliran Buda Cemeng panel to the black-and-white Giliran Pipil theme. */
+#budaCemengRotationPublic,
+#budaCemengRotationPublic .buda-cemeng-next,
+#budaCemengRotationPublic .buda-cemeng-row,
+#budaCemengAdminContent .buda-cemeng-next,
+#budaCemengAdminContent .buda-cemeng-row{
+  background:#111111!important;
+  border:1px solid #4a4028!important;
+  color:#ffffff!important;
+  box-shadow:none!important;
+}
+#budaCemengRotationPublic,
+#budaCemengRotationPublic *,
+#budaCemengAdminContent,
+#budaCemengAdminContent *,
+#budaCemengRotationPublic .buda-cemeng-next *,
+#budaCemengRotationPublic .buda-cemeng-row *,
+#budaCemengAdminContent .buda-cemeng-next *,
+#budaCemengAdminContent .buda-cemeng-row *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#budaCemengRotationPublic h2,
+#budaCemengRotationPublic > h2{
+  color:#e1bd43!important;
+  -webkit-text-fill-color:#e1bd43!important;
+}
+#budaCemengRotationPublic .buda-cemeng-next strong,
+#budaCemengAdminContent .buda-cemeng-next strong{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#budaCemengRotationPublic input,
+#budaCemengAdminContent input{
+  background:#ffffff!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+
+
+/* TYPOGRAPHY REFINEMENT — clean, elegant and minimal rotation panels */
+#pipilRotationPublic,
+#pipilRotationDashboard,
+#budaCemengRotationPublic,
+#budaCemengAdminContent{
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  letter-spacing:.01em;
+}
+#pipilRotationPublic #pipilPublicContent,
+#pipilDashboardContent{
+  font-size:14px;
+  line-height:1.5;
+}
+#pipilRotationPublic #pipilPublicContent > div:first-child,
+#pipilDashboardContent > div:first-child{
+  color:#d9c58b!important;
+  font-size:12px!important;
+  font-weight:500!important;
+  letter-spacing:.035em;
+  margin-bottom:12px!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div,
+#pipilDashboardContent > div[style*="display:grid"] > div{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-height:54px;
+  padding:11px 14px!important;
+  border:1px solid rgba(201,166,77,.28)!important;
+  border-radius:13px!important;
+  background:#151515!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div span,
+#pipilDashboardContent > div[style*="display:grid"] > div span{
+  font-size:13px!important;
+  line-height:1.4!important;
+  font-weight:600!important;
+  letter-spacing:.015em;
+}
+#pipilRotationPublic .pipil-number-button,
+#pipilDashboardContent .pipil-number-button{
+  min-width:112px;
+  padding:9px 12px!important;
+  border-radius:10px!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+#budaCemengRotationPublic .buda-cemeng-next,
+#budaCemengAdminContent .buda-cemeng-next{
+  padding:17px 18px!important;
+  border-radius:16px!important;
+  line-height:1.5!important;
+}
+#budaCemengRotationPublic .buda-cemeng-next .muted,
+#budaCemengAdminContent .buda-cemeng-next .muted{
+  color:#d7c28a!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+#budaCemengRotationPublic .buda-cemeng-next strong,
+#budaCemengAdminContent .buda-cemeng-next strong{
+  display:block;
+  font-size:20px!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  letter-spacing:-.02em;
+}
+#budaCemengRotationPublic .buda-cemeng-next > div:last-child,
+#budaCemengAdminContent .buda-cemeng-next > div:last-child{
+  margin-top:8px!important;
+  font-size:13px!important;
+  color:#dedede!important;
+}
+#budaCemengRotationPublic > #budaCemengPublicContent > div[style*="font-weight:800"],
+#budaCemengAdminContent > div[style*="font-weight:800"]{
+  color:#d7c28a!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.1em!important;
+}
+#budaCemengRotationPublic .buda-cemeng-row,
+#budaCemengAdminContent .buda-cemeng-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(112px,34%)!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:12px 14px!important;
+  margin-bottom:8px!important;
+  border-radius:13px!important;
+  line-height:1.4!important;
+}
+#budaCemengRotationPublic .buda-cemeng-row span,
+#budaCemengAdminContent .buda-cemeng-row span{
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  color:#e6e6e6!important;
+}
+#budaCemengRotationPublic .buda-cemeng-row b,
+#budaCemengAdminContent .buda-cemeng-row b{
+  font-size:12px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  text-align:right;
+  letter-spacing:.015em;
+}
+#budaCemengRotationPublic p.muted,
+#budaCemengAdminContent p.muted{
+  color:#bdbdbd!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+  margin-top:12px!important;
+}
+@media(max-width:480px){
+  #budaCemengRotationPublic .buda-cemeng-row,
+  #budaCemengAdminContent .buda-cemeng-row{
+    grid-template-columns:minmax(0,1fr) minmax(104px,38%)!important;
+    gap:8px!important;
+    padding:11px 12px!important;
+  }
+  #budaCemengRotationPublic .buda-cemeng-row span,
+  #budaCemengAdminContent .buda-cemeng-row span{font-size:12px!important}
+  #budaCemengRotationPublic .buda-cemeng-row b,
+  #budaCemengAdminContent .buda-cemeng-row b{font-size:11px!important}
+  #budaCemengRotationPublic .buda-cemeng-next strong,
+  #budaCemengAdminContent .buda-cemeng-next strong{font-size:18px!important}
+}
+
+
+/* Pengumuman publik: tipografi rapi dan tombol refresh kontras */
+#publicAnnouncementsCard .row{
+  align-items:center!important;
+  gap:14px!important;
+  margin-bottom:14px!important;
+}
+#publicAnnouncementsCard .row h2{
+  font-size:clamp(16px,2.4vw,20px)!important;
+  line-height:1.25!important;
+  letter-spacing:.025em!important;
+  margin:0!important;
+}
+#publicAnnouncementsCard .row button.secondary{
+  flex:0 0 auto!important;
+  min-height:42px!important;
+  padding:9px 16px!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+  border:1px solid #c9ad68!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:.02em!important;
+  box-shadow:none!important;
+}
+#publicAnnouncementsCard .row button.secondary *{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+#publicAnnouncements{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-size:14px!important;
+  line-height:1.55!important;
+}
+#publicAnnouncements .listitem{
+  padding:15px 16px!important;
+  border:1px solid rgba(201,173,104,.32)!important;
+  border-radius:13px!important;
+  background:#151515!important;
+  color:#f5f5f5!important;
+}
+#publicAnnouncements .listitem > b{
+  display:block;
+  margin:0 0 7px!important;
+  color:#e4c477!important;
+  -webkit-text-fill-color:#e4c477!important;
+  font-size:15px!important;
+  line-height:1.35!important;
+  font-weight:700!important;
+  letter-spacing:.015em!important;
+}
+#publicAnnouncements .listitem .muted{
+  color:#eeeeee!important;
+  -webkit-text-fill-color:#eeeeee!important;
+  font-size:14px!important;
+  line-height:1.65!important;
+  font-weight:400!important;
+  overflow-wrap:anywhere;
+}
+#publicAnnouncements .listitem .muted:last-child{
+  margin-top:10px!important;
+  color:#c8ad70!important;
+  -webkit-text-fill-color:#c8ad70!important;
+  font-size:11px!important;
+  line-height:1.4!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:480px){
+  #publicAnnouncementsCard .row{gap:8px!important}
+  #publicAnnouncementsCard .row h2{font-size:15px!important}
+  #publicAnnouncementsCard .row button.secondary{
+    min-height:38px!important;
+    padding:8px 11px!important;
+    font-size:11px!important;
+    white-space:nowrap;
+  }
+  #publicAnnouncements .listitem{padding:13px!important}
+  #publicAnnouncements .listitem .muted{font-size:13px!important;line-height:1.6!important}
+}
+
+
+/* ADMIN MENU POPUPS — responsive black & gold modal workspace */
+body.admin-modal-open{overflow:hidden!important}
+.admin-page-modal{
+  position:fixed;
+  inset:0;
+  z-index:12000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(8px,2.5vw,24px);
+  background:rgba(0,0,0,.78);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+}
+.admin-page-modal.open{display:flex}
+.admin-page-modal-card{
+  width:min(100%,980px);
+  max-height:calc(100dvh - 32px);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#101010;
+  color:#f7f7f7;
+  border:1px solid rgba(211,177,91,.72);
+  border-radius:20px;
+  box-shadow:0 24px 80px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.035) inset;
+}
+.admin-page-modal-head{
+  position:relative;
+  z-index:2;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  flex:0 0 auto;
+  padding:17px 20px!important;
+  margin:0!important;
+  color:#fff!important;
+  background:linear-gradient(110deg,#171717,#090909)!important;
+  border-bottom:1px solid rgba(211,177,91,.38);
+  border-radius:0!important;
+}
+.admin-page-modal-kicker{
+  color:#c9aa60;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.16em;
+  line-height:1.4;
+}
+.admin-page-modal-head h2{
+  margin:4px 0 0!important;
+  color:#f3d17c!important;
+  font-size:16px!important;
+  line-height:1.3!important;
+  letter-spacing:.055em;
+}
+.admin-page-modal-close{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 38px;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px;
+  padding:0!important;
+  border:1px solid rgba(211,177,91,.5)!important;
+  border-radius:50%!important;
+  background:#242018!important;
+  color:#fff!important;
+  font-size:25px!important;
+  line-height:1!important;
+}
+.admin-page-modal-close:active{transform:scale(.96)}
+.admin-page-modal-body{
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:17px clamp(12px,2vw,22px) 24px;
+  -webkit-overflow-scrolling:touch;
+}
+.admin-page-modal-body #view{width:100%;margin:0 auto}
+.admin-page-modal-body #view > .card:first-child{margin-top:0}
+.admin-page-modal-body #view .card:last-child{margin-bottom:0}
+@media(max-width:600px){
+  .admin-page-modal{padding:7px;align-items:center}
+  .admin-page-modal-card{
+    width:100%;
+    max-height:calc(100dvh - 14px);
+    border-radius:16px;
+  }
+  .admin-page-modal-head{padding:13px 14px!important}
+  .admin-page-modal-head h2{font-size:14px!important}
+  .admin-page-modal-body{padding:12px 10px 18px}
+}
+@media(max-height:560px){
+  .admin-page-modal{align-items:flex-start}
+  .admin-page-modal-card{max-height:calc(100dvh - 12px)}
+}
+
+
+/* ADMIN MOBILE MENU — three square tiles per row */
+@media(max-width:680px){
+  #app .nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    padding:11px!important;
+  }
+  #app .nav:before{
+    grid-column:1/-1!important;
+  }
+  #app .nav button{
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    aspect-ratio:1 / 1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    padding:8px 5px!important;
+    border:1px solid rgba(211,177,91,.48)!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,#1b1b1b,#090909)!important;
+    color:#f5f5f5!important;
+    font-size:clamp(10px,2.8vw,12px)!important;
+    font-weight:700!important;
+    line-height:1.3!important;
+    letter-spacing:.01em!important;
+    box-shadow:0 5px 13px rgba(0,0,0,.28)!important;
+  }
+  #app .nav button.active{
+    background:linear-gradient(145deg,#4a3b1b,#17130b)!important;
+    border-color:#e0bd69!important;
+    color:#ffe6a1!important;
+    box-shadow:0 0 0 1px rgba(224,189,105,.18),0 7px 17px rgba(0,0,0,.35)!important;
+  }
+}
+@media(max-width:360px){
+  #app .nav{gap:7px!important;padding:8px!important}
+  #app .nav button{padding:6px 3px!important;font-size:10px!important;border-radius:11px!important}
+}
+
+
+/* Compact admin navigation: home first, smaller tiles, clear spacing below quick links */
+@media(max-width:680px){
+  #app .quick-access{
+    margin-bottom:0!important;
+  }
+  #app .nav{
+    margin-top:14px!important;
+    padding:10px 0 12px!important;
+    gap:7px!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  #app .nav button{
+    aspect-ratio:auto!important;
+    height:64px!important;
+    min-height:64px!important;
+    max-height:64px!important;
+    padding:6px 4px!important;
+    border-radius:11px!important;
+    font-size:clamp(9px,2.55vw,11px)!important;
+    line-height:1.18!important;
+    letter-spacing:0!important;
+    overflow-wrap:break-word!important;
+  }
+  #app .nav button:first-child{
+    border-color:#e0bd69!important;
+    background:linear-gradient(145deg,#4a3b1b,#17130b)!important;
+    color:#ffe6a1!important;
+  }
+}
+@media(max-width:360px){
+  #app .nav{gap:6px!important;margin-top:12px!important;padding-left:0!important;padding-right:0!important}
+  #app .nav button{height:58px!important;min-height:58px!important;max-height:58px!important;font-size:9px!important}
+}
+
+
+
+
+
+/* Only the dark Home tile is transparent; all teal menu tiles stay unchanged */
+@media (max-width: 680px) {
+  html body #app #nav > button:first-child {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(224,189,105,.72) !important;
+    color: #ffe6a1 !important;
+  }
+}
+
+
+/* Make only the admin navigation panel canvas transparent.
+   Keep all menu button fills (including teal) exactly as they are. */
+@media (max-width: 680px) {
+  html body #app #nav {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* Refined admin brand header: one-line title with a smaller subtitle */
+#app .nav:before{content:none!important;display:none!important}
+#app .nav-brand{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:5px 4px 14px!important;
+  margin:0 0 8px!important;
+  border-bottom:1px solid rgba(224,184,79,.28)!important;
+  grid-column:1/-1!important;
+}
+#app .nav-brand img{
+  display:block!important;
+  width:54px!important;
+  height:54px!important;
+  flex:0 0 54px!important;
+  object-fit:contain!important;
+}
+#app .nav-brand-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  min-width:0!important;
+  gap:4px!important;
+}
+#app .nav-brand-copy strong{
+  display:block!important;
+  color:#e6c66f!important;
+  font-size:clamp(13px,2.6vw,18px)!important;
+  line-height:1.15!important;
+  letter-spacing:.035em!important;
+  white-space:nowrap!important;
+}
+#app .nav-brand-copy small{
+  display:block!important;
+  color:#b9b09a!important;
+  font-size:clamp(9px,1.8vw,11px)!important;
+  line-height:1.2!important;
+  letter-spacing:.06em!important;
+  white-space:nowrap!important;
+}
+@media(max-width:680px){
+  #app .nav-brand{gap:10px!important;padding:3px 2px 11px!important;margin-bottom:7px!important}
+  #app .nav-brand img{width:48px!important;height:48px!important;flex-basis:48px!important}
+  #app .nav-brand-copy strong{font-size:clamp(12px,3.2vw,16px)!important}
+  #app .nav-brand-copy small{font-size:clamp(9px,2.2vw,10px)!important;letter-spacing:.035em!important}
+}
+@media(max-width:360px){
+  #app .nav-brand{gap:7px!important}
+  #app .nav-brand img{width:43px!important;height:43px!important;flex-basis:43px!important}
+  #app .nav-brand-copy strong{font-size:11px!important;letter-spacing:.01em!important}
+  #app .nav-brand-copy small{font-size:8px!important}
+}
+
+
+/* Brand typography: black title and subtitle for contrast on the gold background */
+#app .nav-brand-copy strong,
+#app .nav-brand-copy small{
+  color:#111111!important;
+}
+
+/* Transparent quick-access buttons for Data Anggota and Riwayat Kas */
+html body .quick-access{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:rgba(185,148,62,.62)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+html body .quick-access button{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  color:#111111!important;
+  border:1px solid rgba(185,148,62,.82)!important;
+  box-shadow:none!important;
+}
+
+
+/* ANDROID APK ONLY — precision layout for every authenticated admin screen.
+   Activated only by the app=android URL flag; normal browser layout is unchanged. */
+html.sgpr-android-app,
+html.sgpr-android-app body{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:hidden!important;
+}
+html.sgpr-android-app body main{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:10px!important;
+}
+html.sgpr-android-app #app{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+html.sgpr-android-app #adminWorkspace{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:11px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+html.sgpr-android-app #adminWorkspace > *,
+html.sgpr-android-app #view,
+html.sgpr-android-app #view > *{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+html.sgpr-android-app #appAdminWelcome{
+  padding:13px!important;
+  margin:0!important;
+}
+html.sgpr-android-app #appAdminWelcome > .row{
+  align-items:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+}
+html.sgpr-android-app #appAdminWelcome .app-header-actions{
+  width:100%!important;
+  justify-content:flex-start!important;
+}
+html.sgpr-android-app #appAdminWelcome .app-header-actions button{
+  flex:1 1 120px!important;
+  min-height:42px!important;
+}
+html.sgpr-android-app #app .quick-access{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:8px!important;
+  margin:0!important;
+  padding:0!important;
+}
+html.sgpr-android-app #app .quick-access button{
+  min-width:0!important;
+  min-height:46px!important;
+  padding:9px 7px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  font-size:12px!important;
+}
+html.sgpr-android-app #app .nav{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:9px!important;
+  align-items:stretch!important;
+}
+html.sgpr-android-app #app .nav .nav-brand{
+  grid-column:1/-1!important;
+  width:100%!important;
+  min-width:0!important;
+  padding:3px 2px 10px!important;
+  margin:0 0 3px!important;
+}
+html.sgpr-android-app #app .nav .nav-brand-copy{
+  min-width:0!important;
+}
+html.sgpr-android-app #app .nav .nav-brand-copy strong,
+html.sgpr-android-app #app .nav .nav-brand-copy small{
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+html.sgpr-android-app #app .nav button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  padding:8px 5px!important;
+  text-align:center!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  font-size:clamp(10px,2.8vw,12px)!important;
+  line-height:1.25!important;
+}
+html.sgpr-android-app #view{
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html.sgpr-android-app #view .card{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0 0 11px!important;
+  padding:13px!important;
+  overflow-wrap:anywhere!important;
+}
+html.sgpr-android-app #view .row,
+html.sgpr-android-app #view .actions{
+  flex-wrap:wrap!important;
+  min-width:0!important;
+  gap:8px!important;
+}
+html.sgpr-android-app #view .row > *,
+html.sgpr-android-app #view .actions > *{
+  min-width:0!important;
+  max-width:100%!important;
+}
+html.sgpr-android-app #view .grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;
+  gap:8px!important;
+}
+html.sgpr-android-app #view input,
+html.sgpr-android-app #view select,
+html.sgpr-android-app #view textarea{
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  font-size:16px!important;
+}
+html.sgpr-android-app #view button{
+  min-height:42px!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+html.sgpr-android-app #view table{
+  width:100%!important;
+  max-width:100%!important;
+  border-collapse:collapse!important;
+}
+html.sgpr-android-app #view :is(.table-wrap,.table-responsive,.overflow-x-auto){
+  max-width:100%!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+html.sgpr-android-app #view img,
+html.sgpr-android-app #view video,
+html.sgpr-android-app #view canvas{
+  max-width:100%!important;
+  height:auto;
+}
+html.sgpr-android-app .admin-page-modal{
+  padding:6px!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+}
+html.sgpr-android-app .admin-page-modal-card{
+  width:100%!important;
+  max-width:100%!important;
+  max-height:calc(100dvh - 12px)!important;
+  min-height:0!important;
+  border-radius:13px!important;
+}
+html.sgpr-android-app .admin-page-modal-head{
+  gap:8px!important;
+  padding:11px 12px!important;
+}
+html.sgpr-android-app .admin-page-modal-head h2{
+  font-size:14px!important;
+  overflow-wrap:anywhere!important;
+}
+html.sgpr-android-app .admin-page-modal-body{
+  min-width:0!important;
+  padding:10px 9px 16px!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+html.sgpr-android-app .admin-page-modal-body #view{
+  width:100%!important;
+  max-width:100%!important;
+}
+@media(max-width:380px){
+  html.sgpr-android-app body main{padding:7px!important}
+  html.sgpr-android-app #app .nav{gap:5px!important;padding:7px!important}
+  html.sgpr-android-app #app .nav button{font-size:10px!important;padding:7px 3px!important}
+  html.sgpr-android-app #view .card{padding:10px!important}
+}
+
+
+/* ANDROID APK ONLY — align primary admin menu buttons; popup submenus untouched */
+@media (max-width:680px){
+  html.sgpr-android-app body #app #nav{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    padding:10px!important;
+    margin:0!important;
+  }
+  html.sgpr-android-app body #app #nav > button{
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:52px!important;
+    height:52px!important;
+    max-height:52px!important;
+    padding:7px 9px!important;
+    margin:0!important;
+    border-radius:11px!important;
+    text-align:center!important;
+    white-space:normal!important;
+    overflow-wrap:break-word!important;
+    word-break:normal!important;
+    font-size:12px!important;
+    font-weight:700!important;
+    line-height:1.2!important;
+    letter-spacing:0!important;
+  }
+  html.sgpr-android-app body #app #nav > button.active{
+    border-color:#e0bd69!important;
+    background:linear-gradient(145deg,#4a3b1b,#17130b)!important;
+    color:#ffe6a1!important;
+    box-shadow:0 0 0 1px rgba(224,189,105,.2),0 5px 12px rgba(0,0,0,.28)!important;
+  }
+}
+@media(max-width:380px){
+  html.sgpr-android-app body #app #nav{gap:7px!important;padding:8px!important}
+  html.sgpr-android-app body #app #nav > button{
+    min-height:48px!important;height:48px!important;max-height:48px!important;
+    padding:6px 6px!important;font-size:11px!important;border-radius:10px!important;
+  }
+}
+
+
+/* GRAND FAMILY PORTAL — tema baru burgundy, emas, dan krem */
+:root{
+ --sgpr-wine:#65091d;--sgpr-wine-dark:#480713;--sgpr-wine-mid:#780d22;
+ --sgpr-gold:#e7c36d;--sgpr-cream:#f8efdf;--sgpr-paper:#fffaf2;
+ --sgpr-ink:#302326;--sgpr-muted:#78685e;--sgpr-line:#ead8bd;
+}
+html,body{background:#f8efdf!important;color:var(--sgpr-ink)!important}
+body{background:linear-gradient(180deg,#f8efdf 0,#fbf5e9 100%)!important}
+body,body *{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1400px!important;margin:0 auto!important;padding:16px 22px 30px!important;background:transparent!important}
+.family-brand-header{
+ position:relative!important;inset:auto!important;top:auto!important;z-index:2!important;
+ padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#4a0713 0%,#780d22 100%)!important;
+ box-shadow:none!important;color:#fff!important;
+}
+.family-brand-inner{max-width:1440px;min-height:78px;margin:auto;padding:7px 26px;display:flex;align-items:center;gap:16px}
+.family-brand-logo{width:66px;height:60px;object-fit:contain;flex:0 0 auto}
+.family-brand-copy{border-left:2px solid #d6b56e;padding-left:16px;min-width:0}
+.family-brand-copy h1{margin:0;color:#fff8ec!important;font:700 clamp(15px,2.2vw,21px)/1.12 Georgia,serif!important;letter-spacing:.015em;white-space:nowrap}
+.family-brand-copy p{margin:4px 0 0;color:#f2dba3!important;font:italic 13px Georgia,serif!important}
+.family-brand-header:after{display:none!important}
+.family-hero{
+ max-width:1440px;min-height:300px;margin:0 auto;position:relative;overflow:hidden;
+ display:flex;align-items:center;background-color:#450916;
+ background-image:linear-gradient(90deg,#4a0714 0%,#570a1cdd 36%,#4d0a1b18 82%),linear-gradient(180deg,#780d2240,transparent 55%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png");
+ background-position:center,center,50% 40%;background-size:cover;background-repeat:no-repeat;
+}
+.family-hero-copy{position:relative;z-index:1;padding:38px 5.5%;max-width:700px;color:#fff}
+.family-hero-eyebrow{font:700 11px Georgia,serif;letter-spacing:.28em;color:#f2d38b}
+.family-hero-copy h2{margin:11px 0 8px;color:#fff8ec!important;font:500 clamp(38px,5vw,62px)/.92 Georgia,serif!important;letter-spacing:-.025em}
+.family-hero-copy p{margin:0;color:#f6e7d7!important;font:italic 16px/1.35 Georgia,serif}
+#publicPage{max-width:100%;color:var(--sgpr-ink)!important}
+#publicPage .card,#publicPage details.card{
+ background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;
+ border:1px solid #e5cfad!important;border-radius:16px!important;
+ box-shadow:0 5px 17px #61371718!important;color:var(--sgpr-ink)!important;
+}
+#publicPage .card *,#publicPage details.card *{color:var(--sgpr-ink)!important;-webkit-text-fill-color:var(--sgpr-ink)!important}
+#publicPage .card h2,#publicPage .card h2 *,#publicPage details>summary{
+ color:var(--sgpr-wine)!important;-webkit-text-fill-color:var(--sgpr-wine)!important;
+}
+#publicPage .muted,#publicPage .card .muted{color:var(--sgpr-muted)!important;-webkit-text-fill-color:var(--sgpr-muted)!important}
+#publicPage .committee-card{background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;border-color:#e5cfad!important;color:var(--sgpr-ink)!important}
+#publicPage .committee-card h2{color:var(--sgpr-wine)!important}
+#publicPage .committee-row{background:#fffdf8!important;border-color:#ead8bd!important}
+#publicPage .committee-row span{color:#8a6822!important}
+#publicPage .committee-row strong{color:#302326!important}
+#publicPage .homepage-banner-shell{border:1px solid #d8b66e!important;border-radius:16px!important;overflow:hidden;box-shadow:0 7px 20px #50101d22}
+#publicPage .welcome-card{border-top:3px solid #d6aa59!important}
+#publicPage .welcome-kicker{color:#8a6822!important;letter-spacing:.18em;font-weight:800}
+#publicPage .welcome-description{color:var(--sgpr-ink)!important}
+#publicPage .homepage-action-buttons{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px!important}
+#publicPage .chat-entry-button{
+ min-height:54px;border:1px solid #e4c77e!important;border-radius:13px!important;
+ background:linear-gradient(120deg,#5b0819,#800f28)!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;box-shadow:0 4px 12px #50101d24!important;
+}
+#publicPage .chat-entry-button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#publicPage .quick-access{
+ background:linear-gradient(100deg,#530817,#7b1025,#520817)!important;
+ border:1px solid #d8ac58!important;border-radius:16px!important;
+ box-shadow:0 7px 20px #50101d25!important;padding:12px!important;
+}
+#publicPage .quick-access button{
+ background:transparent!important;border:1px solid #efdcae!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:12px!important;
+}
+#publicPage .quick-access button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#publicPage .gold-heading-icon{color:#9b7020!important}
+#publicPage #publicAnnouncementsCard .row h2{color:var(--sgpr-wine)!important}
+#publicPage #publicAnnouncementsCard .row button.secondary{
+ background:#fff!important;color:#302326!important;-webkit-text-fill-color:#302326!important;
+ border:1px solid #d8bd86!important;border-radius:11px!important;
+}
+#publicPage #pipilRotationPublic,#publicPage #budaCemengRotationPublic{
+ background:linear-gradient(145deg,#fffaf2,#f6e8d6)!important;border-color:#e5cfad!important;
+}
+#publicPage #pipilRotationPublic .pipil-number-button{
+ background:#760e28!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d8b66e!important;border-radius:10px!important;
+}
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row{
+ background:#fffdf8!important;border:1px solid #ead8bd!important;color:#302326!important;
+}
+#publicPage #budaCemengRotationPublic .buda-cemeng-next *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row *{
+ color:#302326!important;-webkit-text-fill-color:#302326!important;
+}
+#publicPage #publicFinanceCard .grid>div{
+ border-radius:13px!important;padding:15px!important;min-width:0;
+}
+#publicPage #publicFinanceCard .grid>div:nth-child(1){background:#dcebdc!important;border:1px solid #bfd8c0!important}
+#publicPage #publicFinanceCard .grid>div:nth-child(2){background:#f5edcf!important;border:1px solid #e7dcae!important}
+#publicPage #publicFinanceCard .grid>div:nth-child(3){background:#f0dada!important;border:1px solid #e2bebe!important}
+#publicPage #publicFinanceCard .grid>div *{color:#262626!important;-webkit-text-fill-color:#262626!important}
+#publicPage .listitem{border-bottom:1px solid #ead8bd!important}
+#publicPage input,#publicPage select,#publicPage textarea{background:#fff!important;color:#302326!important;border:1px solid #ddcdb4!important}
+.site-footer{background:linear-gradient(100deg,#4a0713,#760d22,#4a0713)!important;border-top:4px solid #d6aa59!important;color:#f4d990!important}
+.site-footer *{color:#f4d990!important;-webkit-text-fill-color:#f4d990!important}
+@media(max-width:650px){
+ main{padding:12px 11px 22px!important}
+ .family-brand-inner{min-height:66px;padding:6px 14px;gap:11px}
+ .family-brand-logo{width:50px;height:48px}
+ .family-brand-copy{padding-left:11px}
+ .family-brand-copy h1{font-size:clamp(11px,3.2vw,15px)!important;letter-spacing:0!important}
+ .family-brand-copy p{font-size:10px!important;margin-top:3px}
+ .family-hero{min-height:0;aspect-ratio:16/7.5;background-position:center,center,50% 40%}
+ .family-hero-copy{padding:clamp(18px,5vw,30px) 22px;max-width:76%}
+ .family-hero-eyebrow{font-size:8px;letter-spacing:.18em}
+ .family-hero-copy h2{font-size:clamp(26px,7vw,37px)!important;margin:7px 0 5px}
+ .family-hero-copy p{font-size:clamp(10px,2.8vw,13px)}
+ #publicPage .homepage-action-buttons{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%;margin:10px auto!important}
+ #publicPage .chat-entry-button{min-height:48px;font-size:11px}
+ #publicPage .card{padding:14px!important}
+}
+
+
+
+/* FINAL THEME — BURGUNDY LUXURY with warm ivory and restrained champagne gold */
+:root{
+ --sgpr-bg:#300813!important;
+ --sgpr-panel:#4b1020!important;
+ --sgpr-panel-2:#60162a!important;
+ --sgpr-line:#bd9858!important;
+ --sgpr-text:#fffaf4!important;
+ --sgpr-muted:#ead9d2!important;
+ --sgpr-gold:#dfbd78!important;
+ --sgpr-wine:#741b35!important;
+ --sgpr-ink:#2b1720!important;
+}
+html,body{
+ background:radial-gradient(ellipse at 18% 0%,#7b263d 0%,#4b1020 38%,#260710 100%)!important;
+ background-attachment:fixed!important;
+ color:#fffaf4!important;
+}
+body,body *{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main,#app{background:transparent!important}
+.family-brand-header,header,.site-footer{
+ background:linear-gradient(110deg,#310812,#68182e 52%,#310812)!important;
+ border-color:#d2ad6c!important;
+ color:#fffaf4!important;
+}
+.family-brand-copy h1,.family-brand-copy p,header,header *{
+ color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
+}
+.family-brand-copy{border-color:#d2ad6c!important}
+.family-hero{
+ background-color:#3a0b18!important;
+ background-image:linear-gradient(90deg,rgba(42,5,16,.93),rgba(72,13,31,.72) 52%,rgba(42,5,16,.22))!important;
+ border-bottom:2px solid #d2ad6c!important;
+}
+.family-hero-copy,.family-hero-copy p{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+.family-hero-eyebrow,.family-hero-copy h2{color:#e5c98f!important;-webkit-text-fill-color:#e5c98f!important}
+#app .nav{
+ background:linear-gradient(180deg,#310812,#4d1021)!important;
+ border:1px solid #bd9858!important;
+ box-shadow:0 12px 35px #16030a88!important;
+}
+#app .nav:before{color:#e5c98f!important;border-color:#bd9858!important}
+#app .nav button{
+ color:#f8e9e6!important;-webkit-text-fill-color:#f8e9e6!important;
+ background:transparent!important;border:1px solid transparent!important;
+}
+#app .nav button:hover{background:#76213a!important;border-color:#d2ad6c!important}
+#app .nav button.active{
+ background:linear-gradient(100deg,#8b2945,#5b1429)!important;
+ border:1px solid #e0c184!important;color:#fff!important;
+}
+#app>.card:first-child,#app .card,#view .card{
+ background:linear-gradient(145deg,#5b172b,#3c0d1b)!important;
+ border:1px solid rgba(210,173,108,.8)!important;
+ color:#fffaf4!important;
+ box-shadow:0 8px 24px #16030a55!important;
+}
+#app .card *,#view .card *{color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important}
+#app .card h2,#app .card h3,#view .card h2,#view .card h3,
+#view .card h4,#view .card strong,#view .card b{
+ color:#e8c98d!important;-webkit-text-fill-color:#e8c98d!important;
+}
+#view .muted,#app .muted{color:#ead9d2!important;-webkit-text-fill-color:#ead9d2!important}
+#app .quick-access,.quick-access{
+ background:linear-gradient(110deg,#4a0e20,#751c37,#4a0e20)!important;
+ border:1px solid #d2ad6c!important;border-radius:15px!important;
+}
+#app .quick-access button,.quick-access button,
+#app button:not(.secondary):not(.danger),#view button:not(.secondary):not(.danger){
+ background:linear-gradient(135deg,#8b2945,#5c142b)!important;
+ color:#fffaf4!important;-webkit-text-fill-color:#fffaf4!important;
+ border:1px solid #d2ad6c!important;border-radius:11px!important;
+}
+#app button.secondary,#view button.secondary{
+ background:#fff7ed!important;color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;border:1px solid #d2ad6c!important;
+}
+#app button.danger,#view button.danger{
+ background:#641b2c!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;border:1px solid #b95b68!important;
+}
+#view .pill,#app .pill{
+ background:#7b233b!important;color:#ffe6b8!important;
+ border:1px solid #d2ad6c!important;
+}
+#view .listitem,#view .record-item,#view .cash-history-item{
+ background:#4a1122!important;border:1px solid #8e4b5b!important;color:#fffaf4!important;
+}
+#view input,#view select,#view textarea,#app input,#app select,#app textarea,
+#publicPage input,#publicPage select,#publicPage textarea{
+ background:#fffaf4!important;color:#32131e!important;
+ border:1px solid #d2ad6c!important;
+}
+#view input::placeholder,#view textarea::placeholder,
+#app input::placeholder,#app textarea::placeholder,
+#publicPage input::placeholder,#publicPage textarea::placeholder{
+ color:#80636a!important;-webkit-text-fill-color:#80636a!important;
+}
+#publicPage .card,#publicPage details.card,
+#publicPage #pipilRotationPublic,#publicPage #budaCemengRotationPublic,
+#publicPage .welcome-card,#publicPage .public-chat-card{
+ background:linear-gradient(145deg,#fffaf4,#f4e8df)!important;
+ border:1px solid #d2ad6c!important;border-radius:15px!important;
+ color:#32131e!important;box-shadow:0 7px 22px #16030a22!important;
+}
+#publicPage .card *,#publicPage details.card *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
+}
+#publicPage .card h2,#publicPage .card h2 *,
+#publicPage details>summary,#publicPage .welcome-kicker,
+#publicPage .gold-heading-icon{
+ color:#741b35!important;-webkit-text-fill-color:#741b35!important;
+}
+#publicPage .muted,#publicPage .card .muted{
+ color:#72535c!important;-webkit-text-fill-color:#72535c!important;
+}
+#publicPage .committee-card,#publicPage .committee-row,
+#publicPage .committee-person{
+ background:#fffaf4!important;border:1px solid #d2ad6c!important;color:#32131e!important;
+}
+#publicPage .committee-card *,#publicPage .committee-row *,
+#publicPage .committee-person *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
+}
+#publicPage .committee-card h2,#publicPage .committee-card h2 *,
+#publicPage .committee-row .position,#publicPage .committee-person .position{
+ color:#741b35!important;-webkit-text-fill-color:#741b35!important;
+}
+#publicPage .committee-person strong{
+ background:#fff!important;color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;border:1px solid #d2ad6c!important;
+}
+#publicPage .chat-entry-button{
+ background:linear-gradient(135deg,#8b2945,#5c142b)!important;
+ border:1px solid #d2ad6c!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+}
+#publicPage .chat-entry-button *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#publicPage .quick-access button{
+ background:#68182e!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
+}
+#publicPage .listitem,#publicPage .buda-cemeng-next,#publicPage .buda-cemeng-row{
+ background:#fff!important;border:1px solid #e4d1c2!important;color:#32131e!important;
+}
+#publicPage .buda-cemeng-next *,#publicPage .buda-cemeng-row *{
+ color:#32131e!important;-webkit-text-fill-color:#32131e!important;
+}
+#publicPage #pipilRotationPublic .pipil-number-button{
+ background:#741b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
+}
+#publicPage #publicAnnouncementsCard .row button.secondary{
+ background:#741b35!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border:1px solid #d2ad6c!important;
+}
+#publicFinanceCard .grid>div:nth-child(1),
+#view .grid>div:has(#totalIn),#cashHistorySummary>div:nth-child(1){background:#dcebdc!important;border:1px solid #bfd8c0!important}
+#publicFinanceCard .grid>div:nth-child(2),
+#view .grid>div:has(#totalOut),#cashHistorySummary>div:nth-child(2){background:#f5edcf!important;border:1px solid #e7dcae!important}
+#publicFinanceCard .grid>div:nth-child(3),
+#view .grid>div:has(#totalBalance),#cashHistorySummary>div:nth-child(3){background:#f0dada!important;border:1px solid #e2bebe!important}
+#publicFinanceCard .grid>div *,#view .grid>div:has(#totalIn) *,
+#view .grid>div:has(#totalOut) *,#view .grid>div:has(#totalBalance) *,
+#cashHistorySummary>div *{color:#262626!important;-webkit-text-fill-color:#262626!important}
+#toast{background:#4b1020!important;color:#fffaf4!important;border:1px solid #d2ad6c!important}
+.site-footer *{color:#f2d9a4!important;-webkit-text-fill-color:#f2d9a4!important}
+@media(max-width:650px){
+ main{padding:12px 11px 22px!important}
+ #publicPage .card{padding:14px!important}
+ .family-hero{background-position:center!important}
+}
+
+
+
+/* MOBILE READABILITY + RESTORE THE REAL PURA BUKIT BULUH HERO PHOTO */
+#pipilRotationPublic #pipilPublicContent > div:last-child > div{
+ background:#171717!important;
+ border:1px solid rgba(210,173,108,.72)!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div > span{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+ opacity:1!important;
+ text-shadow:0 1px 2px #000!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:last-child > div > button{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+}
+#pipilRotationPublic #pipilPublicContent > div:first-child,
+#pipilRotationPublic #pipilPublicContent > div:first-child *{
+ color:#4b1020!important;
+ -webkit-text-fill-color:#4b1020!important;
+}
+.family-hero{
+ background-color:#3a0b18!important;
+ background-image:
+  linear-gradient(90deg,rgba(42,5,16,.84),rgba(72,13,31,.56) 52%,rgba(42,5,16,.12)),
+  url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+ background-position:center 48%!important;
+}
+.family-hero-copy,.family-hero-copy p{
+ color:#fffaf4!important;
+ -webkit-text-fill-color:#fffaf4!important;
+}
+.family-hero-eyebrow,.family-hero-copy h2{
+ color:#f0d39b!important;
+ -webkit-text-fill-color:#f0d39b!important;
+}
+@media(max-width:650px){
+ .family-hero{background-position:center 48%!important}
+}
+
+
+
+
+/* HIDE THE EMPTY BANNER SLOT UNDER THE HERO; KEEP THE HERO PHOTO ABOVE */
+#homepageBannerArea{display:none!important;}
+
+
+/* SAMAKAN WARNA JUDUL GILIRAN NGERAININ BUDA CEMENG DENGAN GILIRAN PIPIL */
+#publicPage #budaCemengRotationPublic > h2,
+#publicPage #budaCemengRotationPublic > h2 *{
+  color:#741b35!important;
+  -webkit-text-fill-color:#741b35!important;
+  text-shadow:none!important;
+}
+
+
+/* ADMIN SUBMENU POPUPS — burgundy surfaces with rounded champagne-gold field outlines */
+.admin-page-modal-card{
+  background:#3f0d20!important;
+  border:1px solid #d5b36a!important;
+}
+.admin-page-modal-head{
+  background:linear-gradient(110deg,#4b1025,#310817)!important;
+  border-bottom:1px solid #c9a45b!important;
+}
+.admin-page-modal-body{
+  background:#3f0d20!important;
+  color:#fff7ed!important;
+}
+.admin-page-modal-body #view .card,
+.admin-page-modal-body #view .listitem,
+.admin-page-modal-body #view .record-item,
+.admin-page-modal-body #view .cash-history-item,
+.admin-page-modal-body #view .tile,
+.admin-page-modal-body #view .notification-card{
+  background:#56152d!important;
+  color:#fff7ed!important;
+  border:1px solid #9c6b47!important;
+}
+.admin-page-modal-body #view input,
+.admin-page-modal-body #view select,
+.admin-page-modal-body #view textarea,
+.admin-page-modal-body #app input,
+.admin-page-modal-body #app select,
+.admin-page-modal-body #app textarea{
+  background:#4b1025!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+  box-shadow:0 0 0 1px rgba(213,179,106,.16) inset!important;
+  outline:none!important;
+}
+.admin-page-modal-body #view input::placeholder,
+.admin-page-modal-body #view textarea::placeholder,
+.admin-page-modal-body #app input::placeholder,
+.admin-page-modal-body #app textarea::placeholder{
+  color:#e1c7c9!important;
+  -webkit-text-fill-color:#e1c7c9!important;
+  opacity:.85!important;
+}
+.admin-page-modal-body #view input:focus,
+.admin-page-modal-body #view select:focus,
+.admin-page-modal-body #view textarea:focus,
+.admin-page-modal-body #app input:focus,
+.admin-page-modal-body #app select:focus,
+.admin-page-modal-body #app textarea:focus{
+  border-color:#f0d58d!important;
+  box-shadow:0 0 0 2px rgba(213,179,106,.28)!important;
+}
+.admin-page-modal-body #view button:not(.danger),
+.admin-page-modal-body #app button:not(.danger){
+  background:linear-gradient(135deg,#681a37,#4b1025)!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+}
+
+
+/* ONE SHARED BURGUNDY + GOLD SKIN FOR EVERY ADMIN SUBMENU POPUP */
+.admin-page-modal .admin-page-modal-card,
+.admin-page-modal .admin-page-modal-body,
+.admin-page-modal .admin-page-modal-body #view{
+  background-color:#3f0d20!important;
+  color:#fff7ed!important;
+}
+.admin-page-modal .admin-page-modal-head{
+  background:linear-gradient(110deg,#641a35,#350817)!important;
+  color:#fff7ed!important;
+  border-bottom:1px solid #d5b36a!important;
+}
+.admin-page-modal .admin-page-modal-head h1,
+.admin-page-modal .admin-page-modal-head h2,
+.admin-page-modal .admin-page-modal-head h3,
+.admin-page-modal .admin-page-modal-body h1,
+.admin-page-modal .admin-page-modal-body h2,
+.admin-page-modal .admin-page-modal-body h3,
+.admin-page-modal .admin-page-modal-body h4{
+  color:#f0d58d!important;
+}
+.admin-page-modal .admin-page-modal-body .card,
+.admin-page-modal .admin-page-modal-body .panel,
+.admin-page-modal .admin-page-modal-body .section,
+.admin-page-modal .admin-page-modal-body .form-card,
+.admin-page-modal .admin-page-modal-body .data-card,
+.admin-page-modal .admin-page-modal-body .table-wrap,
+.admin-page-modal .admin-page-modal-body .table-container,
+.admin-page-modal .admin-page-modal-body .listitem,
+.admin-page-modal .admin-page-modal-body .record-item,
+.admin-page-modal .admin-page-modal-body .cash-history-item,
+.admin-page-modal .admin-page-modal-body .tile,
+.admin-page-modal .admin-page-modal-body .notification-card,
+.admin-page-modal .admin-page-modal-body table,
+.admin-page-modal .admin-page-modal-body thead,
+.admin-page-modal .admin-page-modal-body tbody,
+.admin-page-modal .admin-page-modal-body tr,
+.admin-page-modal .admin-page-modal-body th,
+.admin-page-modal .admin-page-modal-body td{
+  background-color:#56152d!important;
+  color:#fff7ed!important;
+  border-color:rgba(213,179,106,.65)!important;
+}
+.admin-page-modal .admin-page-modal-body input,
+.admin-page-modal .admin-page-modal-body select,
+.admin-page-modal .admin-page-modal-body textarea,
+.admin-page-modal .admin-page-modal-body [contenteditable="true"]{
+  box-sizing:border-box!important;
+  background:#4b1025!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+  box-shadow:0 0 0 1px rgba(213,179,106,.16) inset!important;
+  outline:none!important;
+}
+.admin-page-modal .admin-page-modal-body input::placeholder,
+.admin-page-modal .admin-page-modal-body textarea::placeholder{
+  color:#e1c7c9!important;
+  -webkit-text-fill-color:#e1c7c9!important;
+  opacity:.9!important;
+}
+.admin-page-modal .admin-page-modal-body input:focus,
+.admin-page-modal .admin-page-modal-body select:focus,
+.admin-page-modal .admin-page-modal-body textarea:focus,
+.admin-page-modal .admin-page-modal-body [contenteditable="true"]:focus{
+  border-color:#f0d58d!important;
+  box-shadow:0 0 0 2px rgba(213,179,106,.3)!important;
+}
+.admin-page-modal .admin-page-modal-body label,
+.admin-page-modal .admin-page-modal-body .muted,
+.admin-page-modal .admin-page-modal-body p{
+  color:#f6e9e4!important;
+}
+.admin-page-modal .admin-page-modal-body button{
+  background:linear-gradient(135deg,#681a37,#4b1025)!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+  border-radius:12px!important;
+}
+.admin-page-modal .admin-page-modal-close{
+  background:#681a37!important;
+  color:#fff7ed!important;
+  border:1px solid #d5b36a!important;
+}
+
+
+/* ADMIN SUBMENU LAYOUT POLISH — consistent spacing, readable type, mobile-safe controls */
+#adminPageModalBody{
+  box-sizing:border-box!important;
+  width:100%!important;
+  color:#fff7ed!important;
+  font-size:14px!important;
+  line-height:1.55!important;
+  overflow-x:hidden!important;
+}
+#adminPageModalBody *{box-sizing:border-box}
+#adminPageModalBody h1,
+#adminPageModalBody h2,
+#adminPageModalBody h3,
+#adminPageModalBody h4{
+  line-height:1.3!important;
+  letter-spacing:.01em!important;
+  overflow-wrap:anywhere!important;
+  margin-top:0!important;
+  margin-bottom:12px!important;
+}
+#adminPageModalBody p,
+#adminPageModalBody .muted,
+#adminPageModalBody small{
+  line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+#adminPageModalBody label{
+  display:block!important;
+  margin:0 0 7px!important;
+  color:#fff1e8!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  line-height:1.4!important;
+}
+#adminPageModalBody input:not([type="checkbox"]):not([type="radio"]),
+#adminPageModalBody select,
+#adminPageModalBody textarea{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:46px!important;
+  padding:11px 13px!important;
+  margin:0 0 14px!important;
+  font:inherit!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:12px!important;
+  background:#4b1025!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+}
+#adminPageModalBody textarea{min-height:92px!important;resize:vertical!important}
+#adminPageModalBody input::placeholder,
+#adminPageModalBody textarea::placeholder{
+  color:#d9bdc2!important;
+  -webkit-text-fill-color:#d9bdc2!important;
+  opacity:1!important;
+}
+#adminPageModalBody input:focus,
+#adminPageModalBody select:focus,
+#adminPageModalBody textarea:focus{
+  outline:none!important;
+  border-color:#f3d990!important;
+  box-shadow:0 0 0 3px rgba(213,179,106,.2)!important;
+}
+#adminPageModalBody input[type="checkbox"],
+#adminPageModalBody input[type="radio"]{
+  accent-color:#d5b36a!important;
+  width:18px!important;height:18px!important;
+  vertical-align:middle!important;
+}
+#adminPageModalBody button{
+  min-height:42px!important;
+  max-width:100%!important;
+  padding:10px 15px!important;
+  border:1px solid #d5b36a!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,#681a37,#4b1025)!important;
+  color:#fff7ed!important;
+  -webkit-text-fill-color:#fff7ed!important;
+  font:inherit!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  line-height:1.35!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+#adminPageModalBody .card,
+#adminPageModalBody .panel,
+#adminPageModalBody .section,
+#adminPageModalBody .form-card,
+#adminPageModalBody .data-card,
+#adminPageModalBody .listitem,
+#adminPageModalBody .record-item,
+#adminPageModalBody .cash-history-item,
+#adminPageModalBody .tile,
+#adminPageModalBody .notification-card{
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0 0 14px!important;
+  padding:clamp(12px,2.5vw,20px)!important;
+  border:1px solid rgba(213,179,106,.62)!important;
+  border-radius:15px!important;
+  background:#56152d!important;
+  color:#fff7ed!important;
+}
+#adminPageModalBody .grid,
+#adminPageModalBody .row{
+  min-width:0!important;
+  max-width:100%!important;
+  gap:12px!important;
+}
+#adminPageModalBody .grid > *,
+#adminPageModalBody .row > *{
+  min-width:0!important;
+  max-width:100%!important;
+}
+#adminPageModalBody table{
+  width:100%!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  color:#fff7ed!important;
+  font-size:13px!important;
+}
+#adminPageModalBody th,
+#adminPageModalBody td{
+  padding:10px 11px!important;
+  border-color:rgba(213,179,106,.48)!important;
+  vertical-align:middle!important;
+  overflow-wrap:anywhere!important;
+}
+#adminPageModalBody th{
+  color:#f0d58d!important;
+  font-weight:700!important;
+}
+#adminPageModalBody img{
+  max-width:100%!important;
+  height:auto;
+}
+#adminPageModalBody .table-wrap,
+#adminPageModalBody .table-container,
+#adminPageModalBody .overflow-x-auto{
+  max-width:100%!important;
+  overflow-x:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+@media(max-width:600px){
+  .admin-page-modal{padding:6px!important}
+  .admin-page-modal-card{
+    width:100%!important;
+    max-height:calc(100dvh - 12px)!important;
+    border-radius:15px!important;
+  }
+  .admin-page-modal-head{padding:12px 13px!important}
+  .admin-page-modal-kicker{font-size:8px!important;letter-spacing:.12em!important}
+  .admin-page-modal-head h2{font-size:15px!important}
+  #adminPageModalBody{padding:11px 9px 16px!important;font-size:13px!important}
+  #adminPageModalBody .grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+  }
+  #adminPageModalBody .row{
+    flex-wrap:wrap!important;
+    align-items:stretch!important;
+  }
+  #adminPageModalBody .row > *{flex:1 1 100%!important}
+  #adminPageModalBody button{min-height:44px!important}
+  #adminPageModalBody th,
+  #adminPageModalBody td{padding:8px!important;font-size:12px!important}
+}
+@media(max-width:380px){
+  #adminPageModalBody .card,
+  #adminPageModalBody .panel,
+  #adminPageModalBody .section{padding:11px!important}
+  #adminPageModalBody input:not([type="checkbox"]):not([type="radio"]),
+  #adminPageModalBody select,
+  #adminPageModalBody textarea{font-size:13px!important;padding:10px!important}
+}
+
+
+/* GILIRAN PIPIL — burgundy rows with champagne-gold outlines */
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div{
+  background:linear-gradient(135deg,#701d39,#4b1025)!important;
+  background-color:#57152d!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:18px!important;
+  color:#fff8f0!important;
+  box-shadow:0 3px 10px rgba(35,5,15,.16)!important;
+}
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div span,
+#publicPage #pipilRotationPublic #pipilPublicContent>div:last-child>div strong{
+  color:#fff8f0!important;
+  -webkit-text-fill-color:#fff8f0!important;
+}
+#publicPage #pipilRotationPublic .pipil-number-button,
+#publicPage #pipilRotationPublic button.pipil-number-button{
+  background:linear-gradient(135deg,#7a203e,#57152d)!important;
+  color:#fff8f0!important;
+  -webkit-text-fill-color:#fff8f0!important;
+  border:1.5px solid #d5b36a!important;
+  border-radius:13px!important;
+}
+
+
+/* NOTIFICATION SUBMENU TITLES — burgundy heading color */
+.admin-page-modal-body #view .card:has(.notification-form) h2,
+.admin-page-modal-body #view .card:has(#familyNotificationRows) h2{
+  color:#741b35!important;
+  -webkit-text-fill-color:#741b35!important;
+  text-shadow:none!important;
+}
+
+/* Beranda: sembunyikan ruang banner jika tidak ada banner aktif */
+#publicPage>#homepageBannerArea:has(.homepage-banner-empty){display:none!important}
+
+
+/* SEAMLESS HEADER TO PURA HERO — keep the brand clear and blend only into the photo */
+#siteHeritageHeader,
+body>header#siteHeritageHeader{
+  position:relative!important;
+  z-index:2!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  margin:0!important;
+  padding-bottom:18px!important;
+  background:#3a0b18!important;
+}
+#siteHeritageHeader:before,
+#siteHeritageHeader:after{
+  content:none!important;
+  display:none!important;
+}
+#siteHeritageHeader .family-brand-inner,
+#siteHeritageHeader .family-brand-logo,
+#siteHeritageHeader .family-brand-copy,
+#siteHeritageHeader .family-brand-copy h1,
+#siteHeritageHeader .family-brand-copy p{
+  position:relative!important;
+  z-index:3!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.family-hero{
+  position:relative!important;
+  z-index:1!important;
+  isolation:isolate!important;
+  margin-top:0!important;
+  padding-top:48px!important;
+  background-color:#3a0b18!important;
+  background-image:
+    linear-gradient(to bottom,#3a0b18 0%,rgba(58,11,24,.94) 5%,rgba(58,11,24,.58) 24%,rgba(58,11,24,0) 53%),
+    linear-gradient(90deg,rgba(42,5,16,.72),rgba(72,13,31,.38) 52%,rgba(42,5,16,.08)),
+    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+}
+.family-hero:before,
+.family-hero:after{content:none!important;display:none!important}
+.family-hero-copy{position:relative!important;z-index:1!important}
+@media(max-width:650px){
+  .family-hero{padding-top:42px!important;background-position:center 48%!important}
+}
