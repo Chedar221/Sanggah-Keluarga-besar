@@ -2236,3 +2236,35 @@ body>header#siteHeritageHeader{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* ADMIN CONTENT ROOT — actual admin views render inside #view (not #appAdminPage). */
+#view h1,
+#view h2,
+#view h3,
+#view h4,
+#view .page-title,
+#view .section-title,
+#view .admin-title,
+#view .admin-subtitle,
+#view .description,
+#view .muted,
+#view p,
+#view small,
+#view label,
+#view .row > div > strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Keep headings/descriptions white inside admin cards and generated panels. */
+#view .card h1,
+#view .card h2,
+#view .card h3,
+#view .card h4,
+#view .card p,
+#view .card .muted,
+#view .card small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
