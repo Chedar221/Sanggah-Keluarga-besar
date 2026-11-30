@@ -1961,3 +1961,134 @@ body>header#siteHeritageHeader{
   #publicPage > #publicMembersCard { grid-column: 1 / span 6 !important; }
   #publicPage > #publicTransactionsCard { grid-column: 7 / span 6 !important; }
 }
+
+
+/* DESKTOP PREVIEW REFINEMENT v2 — balanced two-column content grid. */
+@media (min-width: 1100px) {
+  body:has(#publicPage:not(.hidden)) > main {
+    width: min(calc(100% - 72px), 1480px) !important;
+    max-width: 1480px !important;
+    margin-inline: auto !important;
+    padding: 28px 0 56px !important;
+  }
+  #publicPage {
+    direction: ltr !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 22px !important;
+    align-items: start !important;
+  }
+  #publicPage > #homepageBannerArea,
+  #publicPage > .welcome-card,
+  #publicPage > .homepage-action-buttons,
+  #publicPage > #publicCommitteeCard {
+    grid-column: 1 / -1 !important;
+  }
+  #publicPage > #publicAnnouncementsCard,
+  #publicPage > #pipilRotationPublic,
+  #publicPage > #budaCemengRotationPublic,
+  #publicPage > #publicFinanceCard,
+  #publicPage > #publicMembersCard,
+  #publicPage > #publicTransactionsCard {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 26px 28px !important;
+  }
+  #publicPage > #publicAnnouncementsCard,
+  #publicPage > #pipilRotationPublic {
+    min-height: 310px !important;
+  }
+  #publicPage > #budaCemengRotationPublic,
+  #publicPage > #publicFinanceCard {
+    min-height: 330px !important;
+  }
+  #publicPage > #publicMembersCard,
+  #publicPage > #publicTransactionsCard {
+    min-height: 220px !important;
+  }
+  #publicPage > #publicAnnouncementsCard .row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+  }
+  #publicPage > #publicAnnouncementsCard .row h2 {
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #publicPage > #publicAnnouncementsCard .row button {
+    flex: 0 0 auto !important;
+  }
+  #publicPage > #publicFinanceCard .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  #publicPage > #publicFinanceCard .grid > div {
+    min-width: 0 !important;
+    min-height: 105px !important;
+    padding: 18px !important;
+  }
+  #publicPage > #publicFinanceCard .grid > div:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    min-height: 112px !important;
+  }
+  #publicPage .committee-structure {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  #publicPage .committee-structure > * {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #publicPage > #publicCommitteeCard {
+    min-height: 0 !important;
+    padding: 24px 28px !important;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1280px) {
+  body:has(#publicPage:not(.hidden)) > main {
+    width: min(calc(100% - 44px), 1220px) !important;
+  }
+  #publicPage { gap: 16px !important; }
+  #publicPage > .homepage-action-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1099px) {
+  #publicPage {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    direction: ltr !important;
+  }
+  #publicPage > #homepageBannerArea,
+  #publicPage > .welcome-card,
+  #publicPage > .homepage-action-buttons,
+  #publicPage > #publicCommitteeCard {
+    grid-column: 1 / -1 !important;
+  }
+  #publicPage > #publicAnnouncementsCard,
+  #publicPage > #pipilRotationPublic,
+  #publicPage > #budaCemengRotationPublic,
+  #publicPage > #publicFinanceCard,
+  #publicPage > #publicMembersCard,
+  #publicPage > #publicTransactionsCard {
+    grid-column: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+  }
+}
