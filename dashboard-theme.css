@@ -2150,3 +2150,63 @@ body>header#siteHeritageHeader{
     font-size: 13px !important;
   }
 }
+
+
+/* SIX SHORTCUTS IN ONE ROW — applies to phone, tablet and desktop preview. */
+#publicPage > div.actions.homepage-action-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 8px 0 18px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+#publicPage > div.actions.homepage-action-buttons > button.chat-entry-button {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 66px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 8px 3px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.15 !important;
+  font-size: clamp(8px, .85vw, 12px) !important;
+  flex: initial !important;
+}
+#publicPage > div.actions.homepage-action-buttons > button.chat-entry-button svg {
+  display: block !important;
+  flex: 0 0 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 520px) {
+  #publicPage > div.actions.homepage-action-buttons {
+    gap: 5px !important;
+  }
+  #publicPage > div.actions.homepage-action-buttons > button.chat-entry-button {
+    min-height: 62px !important;
+    padding: 7px 2px !important;
+    font-size: 8px !important;
+    letter-spacing: -.02em !important;
+    overflow-wrap: anywhere !important;
+  }
+  #publicPage > div.actions.homepage-action-buttons > button.chat-entry-button svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex-basis: 17px !important;
+  }
+}
