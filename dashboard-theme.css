@@ -2268,3 +2268,11 @@ body>header#siteHeritageHeader{
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* ADMIN BRAND HEADER — force the exact site title and tagline to white. */
+#app .nav-brand-copy strong,
+#app .nav-brand-copy small{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
