@@ -2092,3 +2092,29 @@ body>header#siteHeritageHeader{
     align-self: stretch !important;
   }
 }
+
+
+/* DESKTOP QUICK ACTIONS — keep all six shortcuts on one horizontal row. */
+@media (min-width: 1100px) {
+  #publicPage > .homepage-action-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: none !important;
+    gap: 12px !important;
+    padding: 14px 18px !important;
+    margin: 0 !important;
+  }
+  #publicPage > .homepage-action-buttons > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  #publicPage > .homepage-action-buttons button {
+    width: 100% !important;
+    min-height: 54px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    padding-inline: 10px !important;
+  }
+}
