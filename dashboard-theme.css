@@ -1810,3 +1810,154 @@ body>header#siteHeritageHeader{
 @media(max-width:650px){
   .family-hero{padding-top:42px!important;background-position:center 48%!important}
 }
+
+
+/* DESKTOP LAYOUT POLISH — isolated to wide screens; mobile/tablet rules remain untouched. */
+@media (min-width: 1100px) {
+  body:has(#publicPage:not(.hidden)) > main {
+    width: min(100% - 64px, 1560px) !important;
+    max-width: 1560px !important;
+    margin-inline: auto !important;
+    padding: 26px 0 48px !important;
+  }
+  #publicPage {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+  }
+  #publicPage > #homepageBannerArea { grid-column: 1 / -1 !important; }
+  #publicPage > .welcome-card {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    min-height: 142px !important;
+    padding: 28px 34px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  #publicPage > .homepage-action-buttons {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 14px 18px !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    justify-content: stretch !important;
+  }
+  #publicPage > .homepage-action-buttons button {
+    min-height: 54px !important;
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    letter-spacing: .035em !important;
+  }
+  #publicPage > #publicCommitteeCard {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    padding: 26px 30px !important;
+  }
+  #publicPage > #publicCommitteeCard .committee-structure {
+    width: 100% !important;
+  }
+  #publicPage > #publicAnnouncementsCard {
+    grid-column: 1 / span 7 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 280px !important;
+    padding: 25px 27px !important;
+  }
+  #publicPage > #pipilRotationPublic {
+    grid-column: 8 / span 5 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 280px !important;
+    padding: 25px 27px !important;
+  }
+  #publicPage > #budaCemengRotationPublic {
+    grid-column: 1 / span 5 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 300px !important;
+    padding: 25px 27px !important;
+  }
+  #publicPage > #publicFinanceCard {
+    grid-column: 6 / span 7 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    min-height: 300px !important;
+    padding: 25px 27px !important;
+  }
+  #publicPage > #publicMembersCard {
+    grid-column: 1 / span 6 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    padding: 22px 25px !important;
+  }
+  #publicPage > #publicTransactionsCard {
+    grid-column: 7 / span 6 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    padding: 22px 25px !important;
+  }
+  #publicPage > .card h2 {
+    font-size: 19px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 17px !important;
+  }
+  #publicPage > #publicAnnouncementsCard .row h2 { margin: 0 !important; }
+  #publicPage > #publicFinanceCard .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  #publicPage > #publicFinanceCard .grid > div {
+    min-height: 112px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 18px !important;
+    border-radius: 14px !important;
+  }
+  #publicPage > #publicFinanceCard .stat {
+    font-size: clamp(20px, 1.8vw, 30px) !important;
+  }
+  #publicPage > #publicAnnouncementsCard,
+  #publicPage > #pipilRotationPublic,
+  #publicPage > #budaCemengRotationPublic,
+  #publicPage > #publicFinanceCard,
+  #publicPage > #publicMembersCard,
+  #publicPage > #publicTransactionsCard {
+    height: 100% !important;
+  }
+  #publicPage > .card {
+    border-radius: 20px !important;
+    box-shadow: 0 14px 34px rgba(25, 5, 12, .14) !important;
+  }
+  #publicPage > .card:not(.welcome-card) {
+    border-color: rgba(213,179,106,.72) !important;
+  }
+  #publicPage .welcome-description { max-width: 920px !important; }
+  #publicPage .committee-card > h2 { margin-bottom: 20px !important; }
+  #publicPage .committee-structure {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    align-items: stretch !important;
+  }
+  #publicPage .committee-structure > * {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1280px) {
+  #publicPage { gap: 16px !important; }
+  #publicPage > .homepage-action-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #publicPage > #publicAnnouncementsCard { grid-column: 1 / span 6 !important; }
+  #publicPage > #pipilRotationPublic { grid-column: 7 / span 6 !important; }
+  #publicPage > #budaCemengRotationPublic { grid-column: 1 / span 6 !important; }
+  #publicPage > #publicFinanceCard { grid-column: 7 / span 6 !important; }
+  #publicPage > #publicMembersCard { grid-column: 1 / span 6 !important; }
+  #publicPage > #publicTransactionsCard { grid-column: 7 / span 6 !important; }
+}
