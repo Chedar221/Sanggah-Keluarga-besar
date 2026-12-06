@@ -4834,7 +4834,7 @@ async function renderMemberCardCanvas() {
 }
 
 async function downloadMemberCardPdf() {
-  const button = Array.from(document.querySelectorAll('#memberCardDisplay button'))
+  const button = Array.from(document.querySelectorAll('#memberCardDisplay button, #publicMemberCardDisplay button'))
     .find(el => el.textContent.includes('Cetak / Simpan PDF'));
   if (button) { button.disabled = true; button.textContent = 'Membuat PDF...'; }
   try {
@@ -4857,7 +4857,7 @@ async function downloadMemberCardPdf() {
 }
 
 async function shareMemberCardImage() {
-  const button = Array.from(document.querySelectorAll('#memberCardDisplay button'))
+  const button = Array.from(document.querySelectorAll('#memberCardDisplay button, #publicMemberCardDisplay button'))
     .find(el => el.textContent.includes('Kirim Kartu'));
   if (button) { button.disabled = true; button.textContent = 'Menyiapkan gambar...'; }
   try {
