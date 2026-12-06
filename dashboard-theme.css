@@ -2381,3 +2381,43 @@ body>header#siteHeritageHeader{
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* PUSAT INFORMASI + KALENDER — replace remaining green surfaces with the site's burgundy palette. */
+#publicPage #familyInfoHub.card{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 100%)!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item{
+  background:#741b35!important;
+  border-color:#9b5968!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item:active{
+  background:#5b142a!important;
+}
+#publicPage #familyInfoHub .family-info-hub-icon{
+  background:#4b1020!important;
+}
+
+/* Calendar date cells and event panels use burgundy instead of green. */
+#publicPage #familyEventsCalendar .family-calendar-day:not(.empty){
+  background:#4b1025!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-day.has-event{
+  background:#741b35!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error{
+  background:#4b1025!important;
+  border-color:#8b4055!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date,
+#publicPage #familyEventsCalendar .family-calendar-toolbar button{
+  background:#741b35!important;
+  border-color:#9b5968!important;
+}
+/* Replace the teal/green ngayah marker with the site's gold accent. */
+#publicPage #familyEventsCalendar .family-calendar-legend .ngayah-dot,
+#publicPage #familyEventsCalendar .ngayah-dot{
+  background:#d2ad6c!important;
+}
