@@ -1586,6 +1586,16 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .member-id-card .member-card-qr,
 .member-id-card .member-card-qr * { color:#171717 !important; -webkit-text-fill-color:#171717 !important; }
 .member-id-card .member-card-qr { background:#fff !important; }
+
+/* PEMBESAR FOTO PENGURUS */
+.committee-photo-zoom{cursor:zoom-in;transition:transform .18s ease,filter .18s ease}
+.committee-photo-zoom:hover{transform:scale(1.045);filter:brightness(1.04)}
+.committee-photo-viewer{position:fixed;inset:0;z-index:1400;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(3,12,9,.91);backdrop-filter:blur(7px)}
+.committee-photo-viewer.open{display:flex}
+.committee-photo-viewer img{display:block;max-width:min(92vw,760px);max-height:82dvh;width:auto;height:auto;object-fit:contain;border-radius:18px;border:3px solid #d7bd72;box-shadow:0 22px 80px #0009;animation:pipilPop .2s ease-out}
+.committee-photo-viewer-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;padding:0;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:29px;line-height:1}
+.committee-photo-viewer-caption{position:absolute;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#f7edcf;font-size:13px;font-weight:700;letter-spacing:.08em}
+@media(max-width:480px){.committee-photo-viewer{padding:12px}.committee-photo-viewer img{max-width:94vw;max-height:78dvh;border-radius:14px}}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -5341,9 +5351,45 @@ function committeePhotoUrl(path){
   if(!path || !sb) return '';
   return sb.storage.from('committee-portraits').getPublicUrl(path).data.publicUrl;
 }
+
+function mountCommitteePhotoViewer(box){
+  if(!box || box.dataset.photoViewerReady==='1') return;
+  box.dataset.photoViewerReady='1';
+  let viewer=document.getElementById('committeePhotoViewer');
+  if(!viewer){
+    viewer=document.createElement('div');
+    viewer.id='committeePhotoViewer';
+    viewer.className='committee-photo-viewer';
+    viewer.setAttribute('role','dialog');
+    viewer.setAttribute('aria-modal','true');
+    viewer.setAttribute('aria-label','Foto pengurus diperbesar');
+    viewer.innerHTML='<button type="button" class="committee-photo-viewer-close" aria-label="Tutup foto">×</button><img alt="Foto pengurus diperbesar"><div class="committee-photo-viewer-caption"></div>';
+    document.body.appendChild(viewer);
+    const close=()=>{viewer.classList.remove('open');document.body.style.overflow='';};
+    viewer.querySelector('.committee-photo-viewer-close').addEventListener('click',close);
+    viewer.addEventListener('click',event=>{if(event.target===viewer)close();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&viewer.classList.contains('open'))close();});
+  }
+  box.addEventListener('click',event=>{
+    const photo=event.target.closest('.committee-photo-zoom');
+    if(!photo)return;
+    const image=viewer.querySelector('img');
+    image.src=photo.currentSrc||photo.src;
+    image.alt=photo.alt||'Foto pengurus';
+    viewer.querySelector('.committee-photo-viewer-caption').textContent=photo.dataset.caption||'PENGURUS SANGGAH GEDE PAN RENGEN';
+    viewer.classList.add('open');
+    document.body.style.overflow='hidden';
+  });
+  box.addEventListener('keydown',event=>{
+    if((event.key==='Enter'||event.key===' ')&&event.target.matches('.committee-photo-zoom')){
+      event.preventDefault();event.target.click();
+    }
+  });
+}
 async function loadPublicCommittee(){
   const box=$('publicCommitteeMembers');
   if(!box || !sb)return;
+  mountCommitteePhotoViewer(box);
   box.innerHTML='<div class="muted">Memuat data pengurus...</div>';
   let result;
   try {
@@ -5357,7 +5403,7 @@ async function loadPublicCommittee(){
   const rows=COMMITTEE_POSITIONS.map(p=>({...p,...((data||[]).find(x=>x.position===p.key)||{})}));
   box.innerHTML=rows.map(item=>{
     const url=committeePhotoUrl(item.photo_path);
-    const portrait=url?'<img src="'+esc(url)+'" alt="Foto '+esc(item.label)+'" loading="lazy">':'<div class="committee-avatar" aria-hidden="true">♙</div>';
+    const portrait=url?'<img class="committee-photo-zoom" src="'+esc(url)+'" alt="Foto '+esc(item.label)+'" data-caption="'+esc(item.label+(item.full_name?' · '+item.full_name:''))+'" loading="lazy" tabindex="0" role="button" aria-label="Perbesar foto '+esc(item.label)+'" title="Klik untuk memperbesar foto">':'<div class="committee-avatar" aria-hidden="true">♙</div>';
     return '<article class="committee-person">'+portrait+'<span class="position">'+esc(item.label)+'</span><strong>'+(item.full_name?esc(item.full_name):'Belum diisi')+'</strong></article>';
   }).join('');
 }
