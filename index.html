@@ -1619,6 +1619,14 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .family-calendar-card>summary::-webkit-details-marker{display:none}
 .family-calendar-card>summary small{color:#dce6dc;font-size:11px;font-weight:450;letter-spacing:0}
 .family-calendar-content{padding-top:14px}
+.family-upcoming{margin:0 0 16px;padding:13px;border:1px solid #9a7a38;border-radius:12px;background:linear-gradient(135deg,#32101f,#4a172b)}
+.family-upcoming h3{margin:0 0 9px;color:#f2d77d;font-size:12px;letter-spacing:.08em}
+.family-upcoming-item{padding:9px 0;border-top:1px solid rgba(242,215,125,.2);color:#fff}
+.family-upcoming-item:first-of-type{border-top:0}
+.family-upcoming-item strong{display:block;font-size:13px;color:#fff}
+.family-upcoming-item small{display:block;margin-top:3px;color:#f2d77d;font-size:11px;font-weight:700}
+.family-upcoming-item p{margin:4px 0 0;color:#f1e6e9;font-size:11px;line-height:1.45}
+.family-upcoming-empty{color:#f1e6e9;font-size:11px}
 .family-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .family-calendar-toolbar strong{text-align:center;color:#fff;text-transform:capitalize}
 .family-calendar-toolbar button{min-width:38px;height:36px;padding:0 10px;font-size:22px}
@@ -1729,6 +1737,7 @@ input::placeholder,textarea::placeholder{color:#888888!important}
         <button type="button" class="family-calendar-close" onclick="closeFamilyCalendarModal()" aria-label="Tutup kalender">×</button>
       </div>
       <div class="family-calendar-content">
+        <section class="family-upcoming" aria-label="Jadwal kegiatan mendatang"><h3>JADWAL KEGIATAN MENDATANG</h3><div id="familyCalendarUpcoming"><p class="family-upcoming-empty">Memuat jadwal mendatang...</p></div></section>
         <div class="family-calendar-toolbar">
           <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
           <strong id="familyCalendarMonthLabel">Memuat kalender...</strong>
@@ -2230,6 +2239,18 @@ async function loadPublicFamilyCalendar() {
 }
 
 function renderPublicFamilyCalendar() {
+  const upcoming=$('familyCalendarUpcoming');
+  if(upcoming){
+    const now=new Date();
+    const todayKey=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+    const upcomingItems=familyCalendarItems.filter(x=>String(x.event_date).slice(0,10)>=todayKey).slice(0,10);
+    upcoming.innerHTML=upcomingItems.length?upcomingItems.map(item=>{
+      const isNgayah=item.calendarType==='ngayah';
+      const dateLabel=calendarFormatDate(item.event_date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      const details=[item.location||'',item.notes||''].filter(Boolean).map(esc);
+      return '<article class="family-upcoming-item"><strong>'+esc(item.calendarTitle)+'</strong><small>'+esc(dateLabel)+' · '+(isNgayah?'NGAYAH':'KEGIATAN / UPACARA')+'</small>'+(details.length?'<p>'+details.join(' · ')+'</p>':'')+'</article>';
+    }).join(''):'<p class="family-upcoming-empty">Belum ada jadwal kegiatan mendatang.</p>';
+  }
   const label=$('familyCalendarMonthLabel'), days=$('familyCalendarDays'), list=$('familyCalendarEventList');
   if(!label||!days||!list) return;
   const year=familyCalendarDate.getFullYear(), month=familyCalendarDate.getMonth();
