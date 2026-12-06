@@ -2419,6 +2419,7 @@ const pages = [
   ['dashboard','⌂','Beranda'],
   ['pengumuman','▤','Pengumuman'], ['pesan','✉','Pesan Keluarga'], ['banner','▧','Banner Beranda'], ['notifikasi','♧','Notifikasi'], ['aktivasi-push','♧','Aktivasi Notifikasi'],
   ['pengurus','♙','Pengurus'],
+  ['kelola-kegiatan','▦','Kelola Kegiatan'], 
   ['giliran-buda-cemeng','🔄','Giliran Buda Cemeng'],
   ['galeri','▧','Foto Dokumentasi'],
   ['kartu-anggota','▣','Kartu Anggota'],
@@ -2440,7 +2441,7 @@ function renderNav() {
         <small>Satu Keluarga, Satu Tujuan</small>
       </div>
     </div>
-  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral())).map(p => `
+  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral())).map(p => `
     <button
       class="${active === p[0] ? 'active' : ''}"
       onclick="go('${p[0]}')">
@@ -3135,6 +3136,11 @@ function renderView() {
     renderCommitteeManager(); return;
   }
 
+  if (active === 'kelola-kegiatan') {
+    if (!canManageGeneral()) { v.innerHTML='<div class="card">Akses Kelola Kegiatan hanya untuk pengurus berwenang.</div>'; return; }
+    renderCalendarManager(); return;
+  }
+
   if (active === 'notifikasi') {
     renderNotificationCenter(); return;
   }
@@ -3263,6 +3269,168 @@ function renderView() {
   loadRows(cfg.table);
 }
 
+
+/* =====================================
+   KELOLA KEGIATAN KELUARGA
+===================================== */
+let calendarManagerCache = {events:[], ngayah:[]};
+
+function renderCalendarManager() {
+  if (!canManageGeneral()) {
+    $('view').innerHTML = '<div class="card">Akses Kelola Kegiatan hanya untuk pengurus berwenang.</div>';
+    return;
+  }
+  $('view').innerHTML = `
+    <div class="card">
+      <h2>▦ KELOLA KEGIATAN KELUARGA</h2>
+      <p class="muted">Tambah, ubah, atau hapus jadwal. Kegiatan yang disimpan akan tampil otomatis pada Kalender Kegiatan publik.</p>
+    </div>
+    <div class="card">
+      <h2>＋ TAMBAH KEGIATAN / UPACARA</h2>
+      <form id="calendarEventForm" onsubmit="saveCalendarManagerItem(event,'events')">
+        <input type="hidden" id="calendarEventId">
+        <label>Nama kegiatan</label><input id="calendarEventTitle" maxlength="160" required placeholder="Contoh: Piodalan Sanggah">
+        <label>Tanggal kegiatan</label><input id="calendarEventDate" type="date" required>
+        <label>Lokasi</label><input id="calendarEventLocation" maxlength="180" placeholder="Lokasi kegiatan">
+        <label>Catatan / waktu pelaksanaan</label><textarea id="calendarEventNotes" rows="3" maxlength="1500" placeholder="Keterangan tambahan"></textarea>
+        <div class="actions"><button id="calendarEventSubmit" type="submit">Simpan Kegiatan</button><button id="calendarEventCancel" class="secondary" type="button" onclick="resetCalendarManagerForm('events')" hidden>Batal Edit</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="row"><h2>DAFTAR KEGIATAN</h2><button class="secondary" type="button" onclick="loadCalendarManagerRows()">Muat ulang</button></div>
+      <div id="calendarEventRows" class="muted">Memuat kegiatan...</div>
+    </div>
+    <div class="card">
+      <h2>＋ TAMBAH JADWAL NGAYAH</h2>
+      <form id="calendarNgayahForm" onsubmit="saveCalendarManagerItem(event,'ngayah')">
+        <input type="hidden" id="calendarNgayahId">
+        <label>Tugas / kegiatan ngayah</label><input id="calendarNgayahTask" maxlength="160" required placeholder="Contoh: Persiapan piodalan">
+        <label>Tanggal ngayah</label><input id="calendarNgayahDate" type="date" required>
+        <label>Catatan / waktu / perlengkapan</label><textarea id="calendarNgayahNotes" rows="3" maxlength="1500" placeholder="Keterangan tambahan"></textarea>
+        <div class="actions"><button id="calendarNgayahSubmit" type="submit">Simpan Jadwal Ngayah</button><button id="calendarNgayahCancel" class="secondary" type="button" onclick="resetCalendarManagerForm('ngayah')" hidden>Batal Edit</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="row"><h2>DAFTAR JADWAL NGAYAH</h2><button class="secondary" type="button" onclick="loadCalendarManagerRows()">Muat ulang</button></div>
+      <div id="calendarNgayahRows" class="muted">Memuat jadwal ngayah...</div>
+    </div>`;
+  void loadCalendarManagerRows();
+}
+
+function calendarManagerDateLabel(value) {
+  if (!value) return 'Tanggal belum ditentukan';
+  const date = new Date(String(value).slice(0,10)+'T00:00:00');
+  return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+}
+
+async function loadCalendarManagerRows() {
+  if (!canManageGeneral() || !sb) return;
+  const eventBox=$('calendarEventRows'), ngayahBox=$('calendarNgayahRows');
+  if(eventBox)eventBox.textContent='Memuat kegiatan...';
+  if(ngayahBox)ngayahBox.textContent='Memuat jadwal ngayah...';
+  const [eventsResult,ngayahResult]=await Promise.all([
+    sb.from('events').select('id,title,event_date,location,notes').order('event_date',{ascending:true}).limit(300),
+    sb.from('ngayah').select('id,task,event_date,notes').order('event_date',{ascending:true}).limit(300)
+  ]);
+  if(eventBox){
+    if(eventsResult.error) eventBox.textContent='Gagal memuat kegiatan: '+eventsResult.error.message;
+    else {
+      calendarManagerCache.events=eventsResult.data||[];
+      eventBox.innerHTML=calendarManagerCache.events.length?calendarManagerCache.events.map(item=>`
+        <article class="record-item">
+          <strong>${esc(item.title||'Kegiatan keluarga')}</strong>
+          <div class="muted">${esc(calendarManagerDateLabel(item.event_date))}${item.location?' · '+esc(item.location):''}</div>
+          ${item.notes?'<p style="white-space:pre-wrap;margin:6px 0">'+esc(item.notes)+'</p>':''}
+          <div class="record-actions"><button type="button" class="secondary" onclick="editCalendarManagerItem('events','${esc(item.id)}')">Edit</button><button type="button" class="danger" onclick="deleteCalendarManagerItem('events','${esc(item.id)}')">Hapus</button></div>
+        </article>`).join(''):'Belum ada kegiatan.';
+    }
+  }
+  if(ngayahBox){
+    if(ngayahResult.error) ngayahBox.textContent='Gagal memuat jadwal ngayah: '+ngayahResult.error.message;
+    else {
+      calendarManagerCache.ngayah=ngayahResult.data||[];
+      ngayahBox.innerHTML=calendarManagerCache.ngayah.length?calendarManagerCache.ngayah.map(item=>`
+        <article class="record-item">
+          <strong>${esc(item.task||'Jadwal ngayah')}</strong>
+          <div class="muted">${esc(calendarManagerDateLabel(item.event_date))}</div>
+          ${item.notes?'<p style="white-space:pre-wrap;margin:6px 0">'+esc(item.notes)+'</p>':''}
+          <div class="record-actions"><button type="button" class="secondary" onclick="editCalendarManagerItem('ngayah','${esc(item.id)}')">Edit</button><button type="button" class="danger" onclick="deleteCalendarManagerItem('ngayah','${esc(item.id)}')">Hapus</button></div>
+        </article>`).join(''):'Belum ada jadwal ngayah.';
+    }
+  }
+}
+
+function editCalendarManagerItem(type,id) {
+  if(!canManageGeneral()) {toast('Akses ditolak.');return;}
+  const item=(calendarManagerCache[type]||[]).find(row=>row.id===id);
+  if(!item)return;
+  if(type==='events'){
+    $('calendarEventId').value=item.id;
+    $('calendarEventTitle').value=item.title||'';
+    $('calendarEventDate').value=String(item.event_date||'').slice(0,10);
+    $('calendarEventLocation').value=item.location||'';
+    $('calendarEventNotes').value=item.notes||'';
+    $('calendarEventSubmit').textContent='Simpan Perubahan';
+    $('calendarEventCancel').hidden=false;
+    $('calendarEventForm').scrollIntoView({behavior:'smooth',block:'center'});
+  } else {
+    $('calendarNgayahId').value=item.id;
+    $('calendarNgayahTask').value=item.task||'';
+    $('calendarNgayahDate').value=String(item.event_date||'').slice(0,10);
+    $('calendarNgayahNotes').value=item.notes||'';
+    $('calendarNgayahSubmit').textContent='Simpan Perubahan';
+    $('calendarNgayahCancel').hidden=false;
+    $('calendarNgayahForm').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function resetCalendarManagerForm(type) {
+  const form=$(type==='events'?'calendarEventForm':'calendarNgayahForm');
+  if(form)form.reset();
+  const id=$(type==='events'?'calendarEventId':'calendarNgayahId');
+  if(id)id.value='';
+  const submit=$(type==='events'?'calendarEventSubmit':'calendarNgayahSubmit');
+  if(submit)submit.textContent=type==='events'?'Simpan Kegiatan':'Simpan Jadwal Ngayah';
+  const cancel=$(type==='events'?'calendarEventCancel':'calendarNgayahCancel');
+  if(cancel)cancel.hidden=true;
+}
+
+async function saveCalendarManagerItem(event,type) {
+  event.preventDefault();
+  if(!canManageGeneral()) {toast('Akses ditolak.');return;}
+  const isEvent=type==='events';
+  const id=$(isEvent?'calendarEventId':'calendarNgayahId').value;
+  const title=$(isEvent?'calendarEventTitle':'calendarNgayahTask').value.trim();
+  const date=$(isEvent?'calendarEventDate':'calendarNgayahDate').value;
+  const notes=$(isEvent?'calendarEventNotes':'calendarNgayahNotes').value.trim();
+  const obj=isEvent
+    ? {title,event_date:date,location:$('calendarEventLocation').value.trim()||null,notes:notes||null}
+    : {task:title,event_date:date,notes:notes||null};
+  if(!title||!date){toast('Nama kegiatan dan tanggal wajib diisi.');return;}
+  const query=id?sb.from(type).update(obj).eq('id',id):sb.from(type).insert(obj);
+  const {error}=await query;
+  if(error){toast('Gagal menyimpan: '+error.message);return;}
+  toast(id?'Perubahan berhasil disimpan.':'Jadwal berhasil ditambahkan.');
+  resetCalendarManagerForm(type);
+  familyCalendarLoaded=false;
+  familyCalendarItems=[];
+  await loadCalendarManagerRows();
+  if(!id){
+    const details=isEvent?[date,obj.location,obj.notes].filter(Boolean).join(' · '):[date,obj.notes].filter(Boolean).join(' · ');
+    await createFamilyNotification((isEvent?'Kegiatan baru: ':'Jadwal ngayah baru: ')+title,details||'Jadwal keluarga telah ditambahkan.',isEvent?'upacara':'ngayah');
+  }
+}
+
+async function deleteCalendarManagerItem(type,id) {
+  if(!canManageGeneral()) {toast('Akses ditolak.');return;}
+  if(!confirm('Hapus jadwal ini? Data yang dihapus tidak dapat dipulihkan.'))return;
+  const {error}=await sb.from(type).delete().eq('id',id);
+  if(error){toast('Gagal menghapus jadwal: '+error.message);return;}
+  toast('Jadwal berhasil dihapus.');
+  familyCalendarLoaded=false;
+  familyCalendarItems=[];
+  await loadCalendarManagerRows();
+}
 
 /* =====================================
    NOTIFIKASI KELUARGA
