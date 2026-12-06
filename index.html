@@ -2025,6 +2025,8 @@ function showPublic() {
   $('register').classList.add('hidden');
   $('app').classList.add('hidden');
   $('setup').classList.add('hidden');
+  // Muat banner setelah halaman publik benar-benar ditampilkan.
+  if (sb) void loadHomepageBanners();
 }
 
 function showLogin() {
@@ -2122,7 +2124,6 @@ function connectSupabase() {
   sb = window.supabase.createClient(url, key);
   registerFamilyServiceWorker();
   $('setup').classList.add('hidden');
-  loadHomepageBanners();
   loadPublicCommittee();
   return true;
 }
@@ -3882,7 +3883,9 @@ async function loadHomepageBanners() {
       new Promise(function(resolve){setTimeout(function(){resolve({error:{message:'Koneksi terlalu lama'}});},12000);})
     ]);
     if (result.error) {
-      area.hidden=true; area.innerHTML='';
+      homepageBannerItems = [];
+      area.hidden = false;
+      area.innerHTML = '<div class="homepage-banner-empty">Banner belum dapat dimuat. Silakan muat ulang halaman.</div>';
       console.warn('Homepage banner load:',result.error.message);
       return;
     }
@@ -3893,7 +3896,9 @@ async function loadHomepageBanners() {
     homepageBannerTimer = homepageBannerItems.length > 1 ? setInterval(function(){changeHomepageBanner(1);},5000) : null;
   } catch (error) {
     console.error('Homepage banner error:',error);
-    area.hidden=true; area.innerHTML='';
+    homepageBannerItems = [];
+    area.hidden = false;
+    area.innerHTML = '<div class="homepage-banner-empty">Banner belum dapat dimuat. Silakan muat ulang halaman.</div>';
   }
 }
 function renderHomepageBanner() {
