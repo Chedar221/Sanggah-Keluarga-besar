@@ -1613,6 +1613,40 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .family-info-hub-item:active{transform:scale(.985);background:#314638}
 .family-info-hub-footnote{text-align:center;color:#d4d9d2;font-size:10px;margin:13px 0 0}
 @media(max-width:380px){#publicPage>#familyInfoHub{padding:15px 12px}.family-info-hub-grid{gap:7px}.family-info-hub-item{gap:7px;padding:9px 8px;min-height:66px}.family-info-hub-icon{flex-basis:29px;width:29px;height:29px;font-size:15px}.family-info-hub-item strong{font-size:11px}.family-info-hub-item small{font-size:9px}}
+ 
+.family-calendar-card{grid-column:1/-1;margin-top:12px;scroll-margin-top:18px}
+.family-calendar-card>summary{display:flex;flex-direction:column;gap:5px;cursor:pointer;list-style:none;color:#e1bd43!important;font-weight:800;letter-spacing:.045em}
+.family-calendar-card>summary::-webkit-details-marker{display:none}
+.family-calendar-card>summary small{color:#dce6dc;font-size:11px;font-weight:450;letter-spacing:0}
+.family-calendar-content{padding-top:14px}
+.family-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.family-calendar-toolbar strong{text-align:center;color:#fff;text-transform:capitalize}
+.family-calendar-toolbar button{min-width:38px;height:36px;padding:0 10px;font-size:22px}
+.family-calendar-weekdays,.family-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.family-calendar-weekdays span{font-size:10px;font-weight:800;color:#d9c58b;padding:6px 0}
+.family-calendar-day{position:relative;display:grid;place-items:center;min-height:37px;border-radius:9px;background:#1a2820;color:#f4f5ef;font-size:12px}
+.family-calendar-day.empty{background:transparent}
+.family-calendar-day.today{outline:1px solid #e1bd43;color:#ffe08a;font-weight:900}
+.family-calendar-day.has-event{background:#354a39;font-weight:800}
+.family-calendar-day i,.event-dot,.ngayah-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e1bd43}
+.family-calendar-day i{position:absolute;bottom:4px}
+.family-calendar-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;color:#e0e6df;font-size:10px}
+.family-calendar-legend span{display:flex;align-items:center;gap:6px}
+.family-calendar-legend .ngayah-dot{background:#71c7bd}
+.family-calendar-list h3{font-size:11px;letter-spacing:.1em;color:#e1bd43;margin:15px 0 8px}
+.calendar-event-item{display:flex;align-items:flex-start;gap:12px;padding:11px;margin:8px 0;background:#17231c;border:1px solid #465b48;border-radius:12px;color:#fff}
+.calendar-event-date{flex:0 0 48px;text-align:center;padding:8px 4px;border-radius:8px;background:#3c3520;color:#ffe08a;font-size:11px;font-weight:800;text-transform:uppercase}
+.calendar-event-item>div{min-width:0;flex:1}
+.calendar-event-item strong{display:block;color:#fff;font-size:13px}
+.calendar-event-item small{display:block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.08em}
+.calendar-event-item .event-label{color:#e1bd43}
+.calendar-event-item .ngayah-label{color:#71c7bd}
+.calendar-event-item p{margin:5px 0 0;color:#dce6dc;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.family-calendar-empty,.family-calendar-error{padding:13px;border-radius:10px;background:#17231c;color:#e0e6df;font-size:12px}
+.family-calendar-error{color:#ffd0d0}
+.family-calendar-note{margin:12px 0 0;color:#d4d9d2;font-size:10px}
+@media(max-width:380px){.family-calendar-day{min-height:32px;font-size:11px}.family-calendar-weekdays{font-size:9px;gap:2px}.family-calendar-days{gap:3px}}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -1680,9 +1714,29 @@ input::placeholder,textarea::placeholder{color:#888888!important}
         <span><strong>Riwayat Kas</strong><small>Catatan pemasukan dan pengeluaran</small></span>
         <span class="family-info-hub-arrow" aria-hidden="true">›</span>
       </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('familyEventsCalendar')">
+        <span class="family-info-hub-icon" aria-hidden="true">▦</span>
+        <span><strong>Kalender Kegiatan</strong><small>Jadwal upacara dan ngayah keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
     </div>
     <p class="family-info-hub-footnote">Pilih salah satu informasi untuk melihat detailnya.</p>
   </section>
+  <details class="card family-calendar-card" id="familyEventsCalendar">
+    <summary><span>▦ KALENDER KEGIATAN KELUARGA</span><small>Lihat jadwal kegiatan dan ngayah</small></summary>
+    <div class="family-calendar-content">
+      <div class="family-calendar-toolbar">
+        <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
+        <strong id="familyCalendarMonthLabel">Memuat kalender...</strong>
+        <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(1)" aria-label="Bulan berikutnya">›</button>
+      </div>
+      <div class="family-calendar-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+      <div class="family-calendar-days" id="familyCalendarDays"><p class="muted">Memuat tanggal...</p></div>
+      <div class="family-calendar-legend"><span><i class="event-dot"></i> Kegiatan / upacara</span><span><i class="ngayah-dot"></i> Ngayah</span></div>
+      <div class="family-calendar-list" id="familyCalendarEventList"><p class="muted">Memuat jadwal kegiatan...</p></div>
+      <p class="family-calendar-note">Jadwal diambil dari data kegiatan dan ngayah yang dikelola pengurus.</p>
+    </div>
+  </details>
 
   <div class="actions homepage-action-buttons">
     <button class="chat-entry-button" onclick="openPublicChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> PESAN</button>
@@ -2104,6 +2158,71 @@ function openPublicSection(id) {
   if (!section) return;
   if (section.tagName === 'DETAILS') section.open = true;
   section.scrollIntoView({behavior:'smooth',block:'start'});
+  if (id === 'familyEventsCalendar') void loadPublicFamilyCalendar();
+}
+
+let familyCalendarDate = new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let familyCalendarItems = [];
+let familyCalendarLoaded = false;
+let familyCalendarLoading = false;
+
+function changeFamilyCalendarMonth(offset) {
+  familyCalendarDate = new Date(familyCalendarDate.getFullYear(),familyCalendarDate.getMonth()+offset,1);
+  renderPublicFamilyCalendar();
+}
+
+async function loadPublicFamilyCalendar() {
+  const list = $('familyCalendarEventList');
+  if (!list || !sb || familyCalendarLoading) return;
+  if (familyCalendarLoaded) { renderPublicFamilyCalendar(); return; }
+  familyCalendarLoading = true;
+  list.innerHTML = '<p class="muted">Memuat jadwal kegiatan keluarga...</p>';
+  try {
+    const [eventsResult, ngayahResult] = await Promise.all([
+      withRequestTimeout(sb.from('events').select('id,title,event_date,location,notes').order('event_date',{ascending:true}).limit(500),12000,'Koneksi kalender terlalu lama.'),
+      withRequestTimeout(sb.from('ngayah').select('id,task,event_date,notes').order('event_date',{ascending:true}).limit(500),12000,'Koneksi kalender terlalu lama.')
+    ]);
+    if (eventsResult.error || ngayahResult.error) {
+      const err = eventsResult.error || ngayahResult.error;
+      list.innerHTML = '<p class="family-calendar-error">Jadwal belum dapat dimuat: '+esc(err.message||'Periksa izin akses data kegiatan.')+'</p>';
+      return;
+    }
+    familyCalendarItems = [
+      ...(eventsResult.data||[]).filter(x=>x.event_date).map(x=>({...x,calendarType:'event',calendarTitle:x.title||'Kegiatan keluarga'})),
+      ...(ngayahResult.data||[]).filter(x=>x.event_date).map(x=>({...x,calendarType:'ngayah',calendarTitle:x.task||'Jadwal ngayah'}))
+    ].sort((a,b)=>String(a.event_date).localeCompare(String(b.event_date)));
+    familyCalendarLoaded = true;
+    renderPublicFamilyCalendar();
+  } catch(error) {
+    list.innerHTML = '<p class="family-calendar-error">Kalender gagal dimuat. Silakan coba kembali.</p>';
+  } finally {
+    familyCalendarLoading = false;
+  }
+}
+
+function renderPublicFamilyCalendar() {
+  const label=$('familyCalendarMonthLabel'), days=$('familyCalendarDays'), list=$('familyCalendarEventList');
+  if(!label||!days||!list) return;
+  const year=familyCalendarDate.getFullYear(), month=familyCalendarDate.getMonth();
+  label.textContent=familyCalendarDate.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const firstDay=new Date(year,month,1).getDay(), totalDays=new Date(year,month+1,0).getDate();
+  const today=new Date(), todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  const monthItems=familyCalendarItems.filter(x=>String(x.event_date).slice(0,7)===year+'-'+String(month+1).padStart(2,'0'));
+  const itemDays=new Set(monthItems.map(x=>String(x.event_date).slice(8,10)));
+  let html='';
+  for(let i=0;i<firstDay;i++) html+='<span class="family-calendar-day empty" aria-hidden="true"></span>';
+  for(let d=1;d<=totalDays;d++){
+    const key=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const hasEvent=itemDays.has(String(d).padStart(2,'0'));
+    html+='<span class="family-calendar-day'+(key===todayKey?' today':'')+(hasEvent?' has-event':'')+'">'+d+(hasEvent?'<i></i>':'')+'</span>';
+  }
+  days.innerHTML=html;
+  if(!monthItems.length){list.innerHTML='<div class="family-calendar-empty">Belum ada jadwal kegiatan pada bulan ini.</div>';return;}
+  list.innerHTML='<h3>JADWAL BULAN INI</h3>'+monthItems.map(item=>{
+    const isNgayah=item.calendarType==='ngayah';
+    const detail=[calendarFormatDate(item.event_date,{day:'numeric',month:'long',year:'numeric'}),item.location||'',item.notes||''].filter(Boolean).map(esc);
+    return '<article class="calendar-event-item"><span class="calendar-event-date">'+esc(new Date(item.event_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short'}))+'</span><div><strong>'+esc(item.calendarTitle)+'</strong><small class="'+(isNgayah?'ngayah-label':'event-label')+'">'+(isNgayah?'NGAYAH':'KEGIATAN / UPACARA')+'</small><p>'+detail.join(' · ')+'</p></div></article>';
+  }).join('');
 }
 
 function withRequestTimeout(request, milliseconds, message) {
