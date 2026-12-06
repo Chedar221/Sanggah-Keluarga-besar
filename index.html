@@ -1655,6 +1655,40 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .family-calendar-note{margin:12px 0 0;color:#d4d9d2;font-size:10px}
 @media(max-width:380px){.family-calendar-day{min-height:32px;font-size:11px}.family-calendar-weekdays{font-size:9px;gap:2px}.family-calendar-days{gap:3px}}
 
+
+/* PREVIEW PENGELOLAAN KEUANGAN */
+.finance-preview-wrap{display:grid;gap:12px}
+.finance-preview-hero{background:linear-gradient(135deg,#151515,#342719);color:#fff;border:1px solid #a9853e;border-radius:18px;padding:18px}
+.finance-preview-hero h2{color:#f0d18a;letter-spacing:.06em;margin:0 0 5px}
+.finance-preview-hero p{color:#e6dcc8;margin:0;font-size:12px;line-height:1.5}
+.finance-preview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.finance-preview-stat{background:#fff;border:1px solid #e7dfd0;border-radius:13px;padding:12px;min-width:0}
+.finance-preview-stat small{display:block;color:#777;font-size:10px}
+.finance-preview-stat strong{display:block;margin-top:5px;font-size:clamp(14px,3.5vw,20px);overflow-wrap:anywhere}
+.finance-preview-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.finance-preview-tabs button{padding:10px 5px;font-size:11px;background:#eee9df;color:#3b3020}
+.finance-preview-tabs button.active{background:#28221a;color:#f4d58f;border:1px solid #b58b3f}
+.finance-preview-panel{background:#fff;border:1px solid #e7e1d7;border-radius:15px;padding:15px;min-width:0}
+.finance-preview-panel h3{margin:0 0 10px;font-size:14px;color:#2b241a}
+.finance-preview-row{padding:11px 0;border-bottom:1px solid #eee9df;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.finance-preview-row:last-child{border-bottom:0}
+.finance-preview-row small{display:block;color:#777;font-size:11px;margin-top:3px}
+.finance-preview-amount{font-weight:800;white-space:nowrap}
+.finance-preview-pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#f5edd9;color:#775b1c}
+.finance-preview-pill.approved{background:#e4f2e7;color:#21643b}
+.finance-preview-pill.rejected{background:#fae8e6;color:#963c35}
+.finance-preview-pill.pending{background:#fff1d5;color:#8a5d12}
+.finance-preview-note{padding:10px 12px;border-radius:10px;background:#f8f5ed;color:#71634b;font-size:11px;line-height:1.5}
+.finance-preview-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.finance-preview-actions button{font-size:11px;padding:8px 10px}
+.finance-preview-kk{border:1px solid #ece5d8;border-radius:12px;padding:12px;margin:8px 0}
+.finance-preview-kk-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.finance-preview-bar{height:7px;background:#eee8dc;border-radius:20px;overflow:hidden;margin:9px 0}
+.finance-preview-bar span{display:block;height:100%;background:#b68a39}
+.finance-preview-form label{display:block;font-size:11px;font-weight:700;margin-top:8px}
+.finance-preview-form input,.finance-preview-form select,.finance-preview-form textarea{margin:4px 0 8px}
+@media(max-width:420px){.finance-preview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-preview-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -2448,7 +2482,8 @@ const pages = [
   ['galeri','▧','Foto Dokumentasi'],
   ['kartu-anggota','▣','Kartu Anggota'],
   ['anggota','♙','Anggota'],
-  ['keuangan','Rp','Keuangan'],
+  ['pengelolaan-keuangan','◆','Pengelolaan Keuangan'],
+  ['keuangan','Rp','Keuangan (Lama)'],
   ['riwayat-kas','▤','Riwayat Kas'],
   ['riwayat-iuran','▤','Riwayat Iuran'],
   ['punia','✧','Dana Punia'],
@@ -2463,7 +2498,7 @@ function renderNav() {
         <small>Satu Keluarga, Satu Tujuan</small>
       </div>
     </div>
-  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral())).map(p => `
+  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral()) && (p[0] !== 'pengelolaan-keuangan' || canFinance())).map(p => `
     <button
       class="${active === p[0] ? 'active' : ''}"
       onclick="go('${p[0]}')">
@@ -3206,6 +3241,8 @@ function renderView() {
     return;
   }
 
+  if (active === 'pengelolaan-keuangan') { renderFinancePreview(); return; }
+
   if (active === 'riwayat-kas') {
     if (!canFinance()) {
       v.innerHTML = '<div class="card">Akses riwayat kas terbatas untuk Ketua, Wakil Ketua, dan Bendahara.</div>';
@@ -3290,6 +3327,108 @@ function renderView() {
 
   loadRows(cfg.table);
 }
+
+
+
+/* =====================================
+   PREVIEW PENGELOLAAN KEUANGAN
+   Seluruh data di modul preview ini bersifat simulasi dan tidak disimpan.
+===================================== */
+let financePreviewTab = 'dashboard';
+let financePreviewTransactions = [
+  {id:'demo-1',date:'2026-12-02',type:'pemasukan',category:'Dana Punia',description:'Dana Punia keluarga',amount:1500000,status:'approved',by:'Bendahara'},
+  {id:'demo-2',date:'2026-12-03',type:'pengeluaran',category:'Upacara',description:'Keperluan upacara keluarga',amount:450000,status:'pending',by:'Bendahara'},
+  {id:'demo-3',date:'2026-12-04',type:'pemasukan',category:'Iuran Wajib',description:'Pembayaran iuran KK contoh',amount:200000,status:'approved',by:'Bendahara'},
+  {id:'demo-4',date:'2026-12-05',type:'pengeluaran',category:'Perawatan Sanggah',description:'Perawatan area sanggah',amount:175000,status:'rejected',by:'Bendahara'}
+];
+let financePreviewDues = [
+  {kk:'KK Pan Rengen 01',paid:200000,amount:200000,note:'Pembayaran diterima sesuai kesepakatan KK'},
+  {kk:'KK Pan Rengen 02',paid:100000,amount:200000,note:'Pembayaran sebagian'},
+  {kk:'KK Pan Rengen 03',paid:0,amount:200000,note:'Belum ada pembayaran'},
+  {kk:'KK Pan Rengen 04',paid:200000,amount:200000,note:'Lunas'}
+];
+let financePreviewDueAmount = 200000;
+let financePreviewSchedule = 'Sesuai kesepakatan masing-masing KK';
+
+function financePreviewMoney(value){return rupiah(Number(value||0));}
+function financePreviewStatus(status){return status==='approved'?'<span class="finance-preview-pill approved">Disetujui Ketua</span>':status==='rejected'?'<span class="finance-preview-pill rejected">Ditolak</span>':'<span class="finance-preview-pill pending">Menunggu Ketua</span>';}
+function financePreviewTotals(){
+ const approved=financePreviewTransactions.filter(x=>x.status==='approved');
+ const income=approved.filter(x=>x.type==='pemasukan').reduce((a,x)=>a+Number(x.amount),0);
+ const expense=approved.filter(x=>x.type==='pengeluaran').reduce((a,x)=>a+Number(x.amount),0);
+ return {income,expense,balance:income-expense,pending:financePreviewTransactions.filter(x=>x.status==='pending').length};
+}
+function renderFinancePreview(){
+ if(!canFinance()){ $('view').innerHTML='<div class="card">Akses modul keuangan hanya untuk pengurus keuangan.</div>';return; }
+ const t=financePreviewTotals();
+ const tabs=[['dashboard','Ringkasan'],['transaksi','Transaksi'],['iuran','Iuran per KK'],['laporan','Laporan']];
+ $('view').innerHTML='<div class="finance-preview-wrap">'+
+ '<section class="finance-preview-hero"><div style="font-size:10px;letter-spacing:.16em;color:#d7b96f;font-weight:800">FAMILY FINANCE MANAGEMENT · PREVIEW</div><h2>PENGELOLAAN KEUANGAN</h2><p>Sistem kas keluarga yang transparan, dengan pencatatan Bendahara dan persetujuan Ketua.</p></section>'+
+ '<div class="finance-preview-note"><b>MODE PREVIEW:</b> data yang tampil adalah contoh simulasi. Tombol dan alur dapat diuji, tetapi belum menyimpan transaksi ke database.</div>'+
+ '<div class="finance-preview-tabs">'+tabs.map(([id,label])=>'<button type="button" class="'+(financePreviewTab===id?'active':'')+'" onclick="financePreviewTab=\''+id+'\';renderFinancePreview()">'+label+'</button>').join('')+'</div>'+
+ (financePreviewTab==='dashboard'?financePreviewDashboard(t):
+ financePreviewTab==='transaksi'?financePreviewTransactionsView():
+ financePreviewTab==='iuran'?financePreviewDuesView():
+ financePreviewReports(t))+'</div>';
+}
+function financePreviewDashboard(t){
+ return '<div class="finance-preview-stats">'+
+ '<div class="finance-preview-stat"><small>Total pemasukan disetujui</small><strong>'+financePreviewMoney(t.income)+'</strong></div>'+
+ '<div class="finance-preview-stat"><small>Total pengeluaran disetujui</small><strong>'+financePreviewMoney(t.expense)+'</strong></div>'+
+ '<div class="finance-preview-stat"><small>Saldo kas resmi</small><strong>'+financePreviewMoney(t.balance)+'</strong></div>'+
+ '<div class="finance-preview-stat"><small>Menunggu persetujuan</small><strong>'+t.pending+' transaksi</strong></div></div>'+
+ '<section class="finance-preview-panel"><h3>ALUR PENGELOLAAN</h3>'+
+ '<div class="finance-preview-row"><div><b>1. Bendahara</b><small>Mencatat transaksi dan bukti pendukung</small></div><span class="finance-preview-pill">Pencatatan</span></div>'+
+ '<div class="finance-preview-row"><div><b>2. Ketua</b><small>Memeriksa lalu menyetujui atau menolak</small></div><span class="finance-preview-pill pending">Persetujuan</span></div>'+
+ '<div class="finance-preview-row"><div><b>3. Seluruh anggota</b><small>Melihat riwayat transaksi yang telah disahkan dan laporan</small></div><span class="finance-preview-pill approved">Transparansi</span></div></section>'+
+ '<section class="finance-preview-panel"><h3>TRANSAKSI TERBARU</h3>'+financePreviewTransactions.slice().reverse().slice(0,4).map(financePreviewTransactionCard).join('')+'</section>';
+}
+function financePreviewTransactionCard(x){
+ const incoming=x.type==='pemasukan';
+ return '<article class="finance-preview-row"><div style="min-width:0"><b>'+esc(x.description)+'</b><small>'+esc(x.date)+' · '+esc(x.category)+' · '+esc(x.by)+'</small><div style="margin-top:6px">'+financePreviewStatus(x.status)+'</div></div><div class="finance-preview-amount" style="color:'+(incoming?'#267449':'#a33d36')+'">'+(incoming?'+':'−')+financePreviewMoney(x.amount)+'</div></article>';
+}
+function financePreviewTransactionsView(){
+ const isTreasurer=profile?.role==='bendahara';
+ const isChair=profile?.role==='ketua';
+ return '<section class="finance-preview-panel"><h3>CATAT TRANSAKSI BARU</h3>'+
+ (isTreasurer?'<form class="finance-preview-form" onsubmit="financePreviewAddTransaction(event)"><label>Jenis transaksi</label><select id="fpType"><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select><label>Kategori</label><select id="fpCategory"><option>Dana Punia</option><option>Iuran Wajib</option><option>Upacara / Yadnya</option><option>Perawatan Sanggah</option><option>Kegiatan Keluarga</option><option>Lainnya</option></select><label>Tanggal transaksi</label><input id="fpDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><label>Keterangan</label><input id="fpDescription" maxlength="160" required placeholder="Keterangan transaksi"><label>Nominal (Rp)</label><input id="fpAmount" type="number" min="1" step="1" required placeholder="Nominal"><label>Bukti transaksi (simulasi)</label><input type="file" accept="image/*,.pdf" disabled><p class="muted">Unggah bukti akan diaktifkan setelah penyimpanan database dan Storage disiapkan.</p><button type="submit">Kirim untuk Persetujuan Ketua</button></form>':'<div class="finance-preview-note">'+(isChair?'Ketua dapat memeriksa transaksi di bawah dan memberikan keputusan.':'Akun ini dapat memantau transaksi. Pencatatan dilakukan Bendahara dan persetujuan dilakukan Ketua.')+'</div>')+
+ '</section><section class="finance-preview-panel"><h3>DAFTAR TRANSAKSI & PERSETUJUAN</h3>'+
+ financePreviewTransactions.slice().reverse().map(x=>financePreviewTransactionCard(x)+
+ (isChair&&x.status==='pending'?'<div class="finance-preview-actions"><button type="button" onclick="financePreviewDecide(\''+x.id+'\',true)">Setujui</button><button type="button" class="danger" onclick="financePreviewDecide(\''+x.id+'\',false)">Tolak</button></div>':'')).join('')+'</section>';
+}
+function financePreviewAddTransaction(event){
+ event.preventDefault();
+ if(profile?.role!=='bendahara'){toast('Hanya Bendahara yang dapat mencatat transaksi.');return;}
+ const amount=Number($('fpAmount').value),description=$('fpDescription').value.trim();
+ if(!description||!Number.isSafeInteger(amount)||amount<=0){toast('Periksa keterangan dan nominal transaksi.');return;}
+ financePreviewTransactions.push({id:'demo-'+Date.now(),date:$('fpDate').value,type:$('fpType').value,category:$('fpCategory').value,description,amount,status:'pending',by:'Bendahara'});
+ toast('Simulasi berhasil: transaksi menunggu persetujuan Ketua.');
+ financePreviewTab='transaksi';renderFinancePreview();
+}
+function financePreviewDecide(id,approve){
+ if(profile?.role!=='ketua'){toast('Hanya Ketua yang dapat menyetujui transaksi.');return;}
+ const row=financePreviewTransactions.find(x=>x.id===id);if(!row||row.status!=='pending')return;
+ if(!approve){const reason=prompt('Alasan penolakan transaksi:');if(!reason||!reason.trim()){toast('Alasan penolakan wajib diisi.');return;}row.rejectionReason=reason.trim();}
+ row.status=approve?'approved':'rejected';
+ toast(approve?'Simulasi: transaksi disetujui Ketua.':'Simulasi: transaksi ditolak.');
+ renderFinancePreview();
+}
+function financePreviewDuesView(){
+ const total=financePreviewDues.length,paid=financePreviewDues.filter(x=>x.paid>=x.amount).length,partial=financePreviewDues.filter(x=>x.paid>0&&x.paid<x.amount).length,unpaid=total-paid-partial;
+ return '<section class="finance-preview-panel"><h3>ATURAN IURAN WAJIB PER KK</h3><div class="finance-preview-note">Nominal iuran sama untuk setiap KK. Waktu dan cara pembayaran mengikuti kesepakatan masing-masing KK. Tidak ada tanggal jatuh tempo otomatis dan sistem tidak memberi label terlambat.</div>'+
+ '<form class="finance-preview-form" onsubmit="financePreviewSetDue(event)"><label>Nominal iuran yang sama untuk setiap KK (Rp)</label><input id="fpDueAmount" type="number" min="1" step="1" value="'+financePreviewDueAmount+'" required><label>Ketentuan pembayaran</label><input id="fpDueSchedule" value="'+esc(financePreviewSchedule)+'" maxlength="160" required><button type="submit">Simpan Pengaturan (Simulasi)</button></form></section>'+
+ '<div class="finance-preview-stats"><div class="finance-preview-stat"><small>Total KK contoh</small><strong>'+total+'</strong></div><div class="finance-preview-stat"><small>Lunas</small><strong>'+paid+'</strong></div><div class="finance-preview-stat"><small>Bayar sebagian</small><strong>'+partial+'</strong></div><div class="finance-preview-stat"><small>Belum bayar</small><strong>'+unpaid+'</strong></div></div>'+
+ '<section class="finance-preview-panel"><h3>MONITORING PEMBAYARAN PER KK</h3>'+financePreviewDues.map((x,i)=>{const pct=Math.min(100,Math.round(x.paid/x.amount*100));return '<article class="finance-preview-kk"><div class="finance-preview-kk-top"><b>'+esc(x.kk)+'</b><span class="finance-preview-pill '+(pct===100?'approved':pct?'pending':'')+'">'+(pct===100?'Lunas':pct?'Sebagian':'Belum bayar')+'</span></div><div class="finance-preview-bar"><span style="width:'+pct+'%"></span></div><div class="row"><small>'+financePreviewMoney(x.paid)+' dari '+financePreviewMoney(x.amount)+'</small><small>'+pct+'%</small></div><small>'+esc(x.note)+'</small>'+(profile?.role==='bendahara'?'<div class="finance-preview-actions"><button type="button" class="secondary" onclick="financePreviewPay('+i+')">Catat Pembayaran (Simulasi)</button></div>':'')+'</article>';}).join('')+'</section>';
+}
+function financePreviewSetDue(event){event.preventDefault();if(profile?.role!=='bendahara'){toast('Hanya Bendahara yang dapat mengatur data iuran.');return;}const amount=Number($('fpDueAmount').value);if(!Number.isSafeInteger(amount)||amount<=0){toast('Nominal iuran tidak valid.');return;}financePreviewDueAmount=amount;financePreviewSchedule=$('fpDueSchedule').value.trim();financePreviewDues.forEach(x=>x.amount=amount);toast('Simulasi pengaturan iuran diperbarui.');renderFinancePreview();}
+function financePreviewPay(index){if(profile?.role!=='bendahara')return;const row=financePreviewDues[index];const remaining=row.amount-row.paid;if(remaining<=0){toast('KK ini sudah lunas.');return;}const raw=prompt('Masukkan jumlah pembayaran (maksimal sisa '+financePreviewMoney(remaining)+'):');if(raw===null)return;const amount=Number(raw);if(!Number.isSafeInteger(amount)||amount<=0||amount>remaining){toast('Nominal pembayaran tidak valid.');return;}row.paid+=amount;row.note='Pembayaran dicatat Bendahara · menunggu verifikasi Ketua';toast('Simulasi pembayaran tercatat; tahap berikutnya perlu verifikasi Ketua.');renderFinancePreview();}
+function financePreviewReports(t){
+ const rows=financePreviewTransactions.filter(x=>x.status==='approved');
+ return '<section class="finance-preview-panel"><h3>LAPORAN KEUANGAN</h3><p class="muted">Laporan hanya menghitung transaksi yang telah disetujui Ketua.</p><div class="finance-preview-stats"><div class="finance-preview-stat"><small>Pemasukan disahkan</small><strong>'+financePreviewMoney(t.income)+'</strong></div><div class="finance-preview-stat"><small>Pengeluaran disahkan</small><strong>'+financePreviewMoney(t.expense)+'</strong></div><div class="finance-preview-stat"><small>Saldo akhir</small><strong>'+financePreviewMoney(t.balance)+'</strong></div></div><div style="margin-top:12px"><button type="button" class="secondary" onclick="financePreviewPrintReport()">Cetak / Simpan PDF (Preview)</button></div></section>'+
+ '<section class="finance-preview-panel"><h3>RINCIAN TRANSAKSI DISAHKAN</h3>'+rows.map(financePreviewTransactionCard).join('')+'</section>'+
+ '<section class="finance-preview-panel"><h3>TRANSPARANSI UNTUK ANGGOTA KELUARGA</h3><div class="finance-preview-note">Seluruh anggota dapat melihat riwayat transaksi dan laporan yang telah disahkan. Transaksi menunggu persetujuan atau ditolak tidak masuk saldo resmi. Data rekening pribadi dan kontak pribadi tidak ditampilkan.</div></section>';
+}
+function financePreviewPrintReport(){toast('Fitur cetak PDF akan diaktifkan pada tahap integrasi database.');}
 
 
 /* =====================================
