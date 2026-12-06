@@ -2353,3 +2353,31 @@ body>header#siteHeritageHeader{
   -webkit-text-fill-color:#ffffff!important;
   background:#514522!important;
 }
+
+
+/* Calendar contrast refinement: text outside green calendar/event boxes stays black. */
+#publicPage #familyEventsCalendar > summary,
+#publicPage #familyEventsCalendar > summary span,
+#publicPage #familyEventsCalendar > summary small,
+#publicPage #familyEventsCalendar .family-calendar-weekdays span,
+#publicPage #familyEventsCalendar .family-calendar-legend,
+#publicPage #familyEventsCalendar .family-calendar-legend span,
+#publicPage #familyEventsCalendar .family-calendar-list > h3,
+#publicPage #familyEventsCalendar .family-calendar-note,
+#publicPage #familyEventsCalendar #familyCalendarMonthLabel {
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+/* Text inside green date cells and green/dark event boxes remains white. */
+#publicPage #familyEventsCalendar .family-calendar-day:not(.empty),
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .calendar-event-item *,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
