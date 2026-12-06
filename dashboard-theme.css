@@ -2276,3 +2276,38 @@ body>header#siteHeritageHeader{
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* PUSAT INFORMASI KELUARGA — explicit overrides loaded after the homepage theme. */
+#publicPage #familyInfoHub.card{
+  background:linear-gradient(145deg,#101b16 0%,#1b2b22 100%)!important;
+  background-color:#101b16!important;
+  border:1px solid #9c7b32!important;
+  color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-kicker{
+  color:#f1d27d!important;-webkit-text-fill-color:#f1d27d!important;
+}
+#publicPage #familyInfoHub .family-info-hub-heading h2{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-heading p,
+#publicPage #familyInfoHub .family-info-hub-footnote{
+  color:#e8eee8!important;-webkit-text-fill-color:#e8eee8!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item{
+  background:#26372d!important;background-image:none!important;
+  border:1px solid #786638!important;color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item strong,
+#publicPage #familyInfoHub button.family-info-hub-item small{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-icon{
+  background:#514522!important;color:#ffe08a!important;
+  -webkit-text-fill-color:#ffe08a!important;
+}
+#publicPage #familyInfoHub .family-info-hub-arrow{
+  color:#f1d27d!important;-webkit-text-fill-color:#f1d27d!important;
+}
