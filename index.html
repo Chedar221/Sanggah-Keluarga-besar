@@ -4733,12 +4733,25 @@ async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPub
     return;
   }
 
-  const {data:member,error} = await sb.from('members')
-    .select('id,full_name,family_name,relation,member_type,member_category,created_at')
-    .eq('id',id).maybeSingle();
+  let memberResult;
+  try {
+    memberResult = await withRequestTimeout(
+      sb.from('members')
+        .select('id,full_name,family_name,relation,member_type,member_category,created_at')
+        .eq('id',id).maybeSingle(),
+      12000,
+      'Koneksi detail anggota terlalu lama. Periksa internet lalu coba lagi.'
+    );
+  } catch (requestError) {
+    console.warn('Detail kartu anggota gagal dimuat:', requestError);
+    target.innerHTML = '<p class="muted">Koneksi detail anggota gagal: ' + esc(requestError?.message || 'Periksa internet lalu coba lagi.') + '</p>';
+    return;
+  }
 
+  const {data:member,error} = memberResult || {};
   if (error || !member) {
-    target.innerHTML = '<p class="muted">Data anggota tidak ditemukan atau tidak dapat dimuat.</p>';
+    console.warn('Data kartu anggota tidak tersedia:', error);
+    target.innerHTML = '<p class="muted">Data anggota gagal dimuat' + (error?.message ? ': ' + esc(error.message) : ' atau tidak ditemukan.') + '</p>';
     return;
   }
 
