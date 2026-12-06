@@ -3469,7 +3469,7 @@ function financePreviewTotals(){
 function renderFinancePreview(){
  if(!profile){ $('view').innerHTML='<div class="card">Silakan masuk untuk melihat pengelolaan keuangan.</div>';return; }
  const t=financePreviewTotals();
- const isTreasurer=profile?.role==='bendahara', isChair=profile?.role==='ketua';
+ const isTreasurer=isRole(['bendahara','ketua']), isChair=profile?.role==='ketua';
  $('view').innerHTML='<div class="finance-preview-wrap">'+
  '<section class="finance-preview-hero"><div style="font-size:10px;letter-spacing:.16em;color:#d7b96f;font-weight:800">FAMILY FINANCE MANAGEMENT · PREVIEW</div><h2>PENGELOLAAN KEUANGAN</h2><p>Pencatatan sederhana seluruh kas keluarga dalam satu halaman.</p></section>'+
  '<div class="finance-preview-note"><b>MODE PREVIEW:</b> data masih simulasi. Integrasi database akan menghubungkan Dana Punia dan iuran dari sumber yang sudah ada agar tidak tercatat dua kali.</div>'+
@@ -3496,12 +3496,12 @@ function financePreviewTransactionCard(x){
  return '<article class="finance-preview-row"><div style="min-width:0"><b>'+esc(x.description)+'</b><small>'+esc(x.date)+' · '+esc(x.category)+' · '+esc(x.by)+'</small><div style="margin-top:6px">'+financePreviewStatus(x.status)+'</div></div><div class="finance-preview-amount" style="color:'+(incoming?'#267449':'#a33d36')+'">'+(incoming?'+':'−')+financePreviewMoney(x.amount)+'</div></article>';
 }
 function financePreviewSetOpening(event){
- event.preventDefault();if(profile?.role!=='bendahara'){toast('Hanya Bendahara yang dapat mengatur saldo awal.');return;}
+ event.preventDefault();if(!isRole(['bendahara','ketua'])){toast('Hanya Bendahara atau Ketua yang merangkap Bendahara yang dapat mengatur saldo awal.');return;}
  const amount=Number($('fpOpeningBalance').value);if(!Number.isSafeInteger(amount)||amount<0){toast('Saldo awal tidak valid.');return;}
  financePreviewOpeningBalance=amount;toast('Simulasi saldo awal berhasil disimpan.');renderFinancePreview();
 }
 function financePreviewQuickAdd(event,category){
- event.preventDefault();if(profile?.role!=='bendahara'){toast('Hanya Bendahara yang dapat mencatat transaksi.');return;}
+ event.preventDefault();if(!isRole(['bendahara','ketua'])){toast('Hanya Bendahara atau Ketua yang merangkap Bendahara yang dapat mencatat transaksi.');return;}
  const cfg=category==='Dana Punia'?['fpPuniaName','fpPuniaAmount','fpPuniaDate','pemasukan']:category==='Iuran Wajib'?['fpDuesName','fpDuesAmount','fpDuesDate','pemasukan']:['fpExpenseName','fpExpenseAmount','fpExpenseDate','pengeluaran'];
  const [nameId,amountId,dateId,type]=cfg,description=$(nameId).value.trim(),amount=Number($(amountId).value),date=$(dateId).value;
  if(!description||!Number.isSafeInteger(amount)||amount<=0||!date){toast('Periksa nama, tanggal, dan nominal transaksi.');return;}
