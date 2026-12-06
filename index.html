@@ -2448,6 +2448,7 @@ const pages = [
   ['galeri','▧','Foto Dokumentasi'],
   ['kartu-anggota','▣','Kartu Anggota'],
   ['anggota','♙','Anggota'],
+  ['pengelolaan-keuangan','▣','Pengelolaan Keuangan'],
   ['keuangan','Rp','Keuangan'],
   ['riwayat-kas','▤','Riwayat Kas'],
   ['riwayat-iuran','▤','Riwayat Iuran'],
@@ -2463,7 +2464,7 @@ function renderNav() {
         <small>Satu Keluarga, Satu Tujuan</small>
       </div>
     </div>
-  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral())).map(p => `
+  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral()) && (p[0] !== 'pengelolaan-keuangan' || canFinance())).map(p => `
     <button
       class="${active === p[0] ? 'active' : ''}"
       onclick="go('${p[0]}')">
@@ -3203,6 +3204,12 @@ function renderView() {
     // Dashboard admin hanya menampilkan tombol navigasi menu di bagian atas.
     // Konten tiap menu dibuka melalui popup masing-masing.
     v.innerHTML = '';
+    return;
+  }
+
+  if (active === 'pengelolaan-keuangan') {
+    if (!canFinance()) { v.innerHTML = '<div class="card">Akses pengelolaan keuangan terbatas.</div>'; return; }
+    renderFinanceManagement();
     return;
   }
 
@@ -4430,6 +4437,89 @@ async function loadPuniaRows() {
 /* =====================================
    FORM TRANSAKSI
 ===================================== */
+
+
+/* =====================================
+   PENGELOLAAN KEUANGAN TERPADU
+   Membaca buku kas yang sudah ada; tidak membuat salinan transaksi.
+===================================== */
+
+async function renderFinanceManagement() {
+  const view = $('view');
+  view.innerHTML = `
+    <div class="card">
+      <div class="row" style="align-items:center;justify-content:space-between;gap:12px">
+        <div><h2>PENGELOLAAN KEUANGAN</h2><p class="muted">Ringkasan langsung dari buku kas keluarga yang sudah berjalan.</p></div>
+        <button type="button" class="secondary" onclick="renderFinanceManagement()">Muat ulang</button>
+      </div>
+      <p class="muted">Data diambil dari transaksi kas, Dana Punia, dan pembayaran iuran yang sudah tercatat. Tidak ada data preview atau transaksi contoh yang dimasukkan.</p>
+      <div id="financeManagerStats" class="grid"><div class="muted">Memuat ringkasan keuangan...</div></div>
+    </div>
+    <div class="card">
+      <h3>AKSES PENCATATAN</h3>
+      <p class="muted">Gunakan modul lama yang sudah terhubung ke database agar pencatatan tidak ganda dan riwayat tetap tersambung.</p>
+      <div class="grid">
+        <button type="button" onclick="go('punia')">＋ Catat Dana Punia</button>
+        <button type="button" onclick="go('riwayat-iuran')">＋ Kelola Iuran Wajib</button>
+        <button type="button" onclick="go('keuangan')">＋ Catat Pengeluaran / Kas</button>
+        <button type="button" class="secondary" onclick="go('riwayat-kas')">▤ Buka Riwayat Kas</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>TRANSAKSI TERBARU</h3>
+      <div id="financeManagerRecent" class="muted">Memuat transaksi...</div>
+    </div>
+    <div class="card">
+      <h3>CATATAN SISTEM</h3>
+      <p class="muted">Saldo awal yang sudah tercatat tetap dihitung sebagai bagian dari buku kas. Pengelolaan ini tidak mengubah atau menghapus transaksi lama. Alur persetujuan Ketua belum tersedia pada struktur transaksi lama, jadi halaman ini tidak menampilkan status persetujuan palsu.</p>
+    </div>
+  `;
+
+  const stats = $('financeManagerStats');
+  const recent = $('financeManagerRecent');
+  const {data,error} = await sb.from('transactions')
+    .select('id,type,transaction_date,description,amount,source_table,source_id')
+    .order('transaction_date',{ascending:false})
+    .order('created_at',{ascending:false})
+    .limit(500);
+
+  if (error) {
+    stats.innerHTML = '<div class="muted">Ringkasan gagal dimuat: ' + esc(error.message) + '</div>';
+    recent.textContent = 'Riwayat transaksi tidak dapat dimuat.';
+    return;
+  }
+
+  const rows = data || [];
+  let income = 0, expense = 0, punia = 0, dues = 0, opening = 0;
+  rows.forEach(row => {
+    const amount = Number(row.amount || 0);
+    const desc = String(row.description || '');
+    if (row.type === 'pemasukan') income += amount;
+    if (row.type === 'pengeluaran') expense += amount;
+    if (row.source_table === 'dana_punia' || /^Dana Punia:/i.test(desc)) punia += amount;
+    if (['dues','member_dues_payments'].includes(row.source_table) || /^(Penerimaan iuran:|Iuran:)/i.test(desc)) dues += amount;
+    if (/^(Kas Awal|Saldo Awal)\b/i.test(desc)) opening += amount;
+  });
+  const tile = (label,value) => '<div class="card" style="margin:0;padding:14px"><div class="muted">' + label + '</div><div class="stat">' + rupiah(value) + '</div></div>';
+  stats.innerHTML =
+    tile('Saldo Awal Tercatat',opening) +
+    tile('Total Dana Punia Masuk',punia) +
+    tile('Total Iuran Wajib Masuk',dues) +
+    tile('Total Pemasukan',income) +
+    tile('Total Pengeluaran',expense) +
+    tile('Saldo Keseluruhan Saat Ini',income-expense);
+
+  if (!rows.length) {
+    recent.innerHTML = '<p class="muted">Belum ada transaksi kas.</p>';
+    return;
+  }
+  recent.innerHTML = rows.slice(0,10).map(row => {
+    const incoming = row.type === 'pemasukan';
+    const date = row.transaction_date ? new Date(row.transaction_date + 'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}) : 'Tanggal tidak tersedia';
+    return '<article class="cash-history-item"><div class="cash-history-top"><div><strong>' + esc(row.description || 'Tanpa keterangan') + '</strong><div class="muted">' + esc(date) + ' · ' + (incoming ? 'Pemasukan' : 'Pengeluaran') + '</div></div><div class="cash-history-amount ' + (incoming ? 'cash-in' : 'cash-out') + '">' + (incoming ? '+' : '−') + ' ' + rupiah(row.amount) + '</div></div></article>';
+  }).join('');
+}
+
 
 function renderFinance() {
   $('view').innerHTML = `
