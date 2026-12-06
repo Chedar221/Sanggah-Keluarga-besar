@@ -1722,21 +1722,26 @@ input::placeholder,textarea::placeholder{color:#888888!important}
     </div>
     <p class="family-info-hub-footnote">Pilih salah satu informasi untuk melihat detailnya.</p>
   </section>
-  <details class="card family-calendar-card" id="familyEventsCalendar">
-    <summary><span>▦ KALENDER KEGIATAN KELUARGA</span><small>Lihat jadwal kegiatan dan ngayah</small></summary>
-    <div class="family-calendar-content">
-      <div class="family-calendar-toolbar">
-        <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
-        <strong id="familyCalendarMonthLabel">Memuat kalender...</strong>
-        <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(1)" aria-label="Bulan berikutnya">›</button>
+  <div class="family-calendar-modal" id="familyEventsCalendar" aria-hidden="true">
+    <section class="card family-calendar-card" role="dialog" aria-modal="true" aria-labelledby="familyCalendarTitle">
+      <div class="family-calendar-modal-head">
+        <div><span class="family-calendar-modal-kicker">FAMILY ACTIVITIES</span><h2 id="familyCalendarTitle">▦ KALENDER KEGIATAN KELUARGA</h2><p>Lihat jadwal kegiatan dan ngayah keluarga.</p></div>
+        <button type="button" class="family-calendar-close" onclick="closeFamilyCalendarModal()" aria-label="Tutup kalender">×</button>
       </div>
-      <div class="family-calendar-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
-      <div class="family-calendar-days" id="familyCalendarDays"><p class="muted">Memuat tanggal...</p></div>
-      <div class="family-calendar-legend"><span><i class="event-dot"></i> Kegiatan / upacara</span><span><i class="ngayah-dot"></i> Ngayah</span></div>
-      <div class="family-calendar-list" id="familyCalendarEventList"><p class="muted">Memuat jadwal kegiatan...</p></div>
-      <p class="family-calendar-note">Jadwal diambil dari data kegiatan dan ngayah yang dikelola pengurus.</p>
-    </div>
-  </details>
+      <div class="family-calendar-content">
+        <div class="family-calendar-toolbar">
+          <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
+          <strong id="familyCalendarMonthLabel">Memuat kalender...</strong>
+          <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(1)" aria-label="Bulan berikutnya">›</button>
+        </div>
+        <div class="family-calendar-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+        <div class="family-calendar-days" id="familyCalendarDays"><p class="muted">Memuat tanggal...</p></div>
+        <div class="family-calendar-legend"><span><i class="event-dot"></i> Kegiatan / upacara</span><span><i class="ngayah-dot"></i> Ngayah</span></div>
+        <div class="family-calendar-list" id="familyCalendarEventList"><p class="muted">Memuat jadwal kegiatan...</p></div>
+        <p class="family-calendar-note">Jadwal diambil dari data kegiatan dan ngayah yang dikelola pengurus.</p>
+      </div>
+    </section>
+  </div>
 
   <div class="actions homepage-action-buttons">
     <button class="chat-entry-button" onclick="openPublicChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> PESAN</button>
@@ -2156,10 +2161,34 @@ function closePublicDataModal() {
 function openPublicSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
+  if (id === 'familyEventsCalendar') {
+    section.classList.add('open');
+    section.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    void loadPublicFamilyCalendar();
+    setTimeout(() => section.querySelector('.family-calendar-close')?.focus(), 80);
+    return;
+  }
   if (section.tagName === 'DETAILS') section.open = true;
   section.scrollIntoView({behavior:'smooth',block:'start'});
-  if (id === 'familyEventsCalendar') void loadPublicFamilyCalendar();
 }
+
+function closeFamilyCalendarModal() {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', event => {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (event.key === 'Escape' && modal?.classList.contains('open')) closeFamilyCalendarModal();
+});
+document.addEventListener('click', event => {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (modal && event.target === modal) closeFamilyCalendarModal();
+});
 
 let familyCalendarDate = new Date(new Date().getFullYear(),new Date().getMonth(),1);
 let familyCalendarItems = [];
