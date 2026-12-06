@@ -1682,7 +1682,7 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 <main>
 
 <section id="publicPage">
-  <div id="homepageBannerArea" hidden></div>
+  <div id="homepageBannerArea"><div class="homepage-banner-shell"><img class="homepage-banner-image" src="https://ttiocfrvtqjqhbktohhp.supabase.co/storage/v1/object/public/announcement-banners/homepage/1796562948429-38160.jpg" alt="Banner keluarga" loading="eager" fetchpriority="high"></div></div>
   <div class="card welcome-card">
     <div class="welcome-kicker">OM SWASTIASTU</div>
     <h2>Selamat Datang di Keluarga Besar</h2>
@@ -3869,13 +3869,8 @@ async function loadRows(table) {
 async function loadHomepageBanners() {
   const area = $('homepageBannerArea');
   if (!area) return;
-  // Jangan tampilkan placeholder kosong ketika banner sedang dimuat atau belum tersedia.
-  area.hidden = true;
-  area.innerHTML = '';
-  if (!sb) {
-    area.hidden = true;
-    return;
-  }
+  // Pertahankan banner cadangan yang sudah ada di HTML sampai data terbaru berhasil dimuat.
+  if (!sb) return;
   try {
     const request = sb.from('homepage_banners').select('id,title,subtitle,image_url,is_active,sort_order').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
     const result = await Promise.race([
@@ -3883,28 +3878,23 @@ async function loadHomepageBanners() {
       new Promise(function(resolve){setTimeout(function(){resolve({error:{message:'Koneksi terlalu lama'}});},12000);})
     ]);
     if (result.error) {
-      homepageBannerItems = [];
-      area.hidden = false;
-      area.innerHTML = '<div class="homepage-banner-empty">Banner belum dapat dimuat. Silakan muat ulang halaman.</div>';
       console.warn('Homepage banner load:',result.error.message);
-      return;
+      return; // Banner cadangan tetap terlihat jika permintaan gagal.
     }
     homepageBannerItems = (result.data || []).filter(function(item){return !!item.image_url;});
     homepageBannerIndex = 0;
-    renderHomepageBanner();
+    if (homepageBannerItems.length) renderHomepageBanner(); // Ganti cadangan hanya jika data aktif tersedia.
     if (homepageBannerTimer) clearInterval(homepageBannerTimer);
     homepageBannerTimer = homepageBannerItems.length > 1 ? setInterval(function(){changeHomepageBanner(1);},5000) : null;
   } catch (error) {
     console.error('Homepage banner error:',error);
-    homepageBannerItems = [];
-    area.hidden = false;
-    area.innerHTML = '<div class="homepage-banner-empty">Banner belum dapat dimuat. Silakan muat ulang halaman.</div>';
+    // Jangan mengosongkan area; banner cadangan tetap ditampilkan.
   }
 }
 function renderHomepageBanner() {
   const area=$('homepageBannerArea');
   if(!area)return;
-  if(!homepageBannerItems.length){area.innerHTML='';area.hidden=true;return;}
+  if(!homepageBannerItems.length)return; // Jangan sembunyikan banner cadangan saat data belum tersedia.
   area.hidden=false;
   const item=homepageBannerItems[homepageBannerIndex];
   let html='<div class="homepage-banner-shell"><img class="homepage-banner-image" src="'+esc(item.image_url)+'" alt="'+esc(item.title||'Banner keluarga')+'" loading="eager" fetchpriority="high" onerror="this.parentElement.innerHTML=\'<div class=&quot;homepage-banner-empty&quot;>Gambar banner tidak bisa dibuka. Periksa file gambar di penyimpanan.</div>\'">';
