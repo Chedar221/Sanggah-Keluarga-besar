@@ -1596,6 +1596,23 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .committee-photo-viewer-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;padding:0;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:29px;line-height:1}
 .committee-photo-viewer-caption{position:absolute;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#f7edcf;font-size:13px;font-weight:700;letter-spacing:.08em}
 @media(max-width:480px){.committee-photo-viewer{padding:12px}.committee-photo-viewer img{max-width:94vw;max-height:78dvh;border-radius:14px}}
+
+/* PUSAT INFORMASI KELUARGA */
+#publicPage>#familyInfoHub{grid-column:1/-1;margin:0 0 14px;padding:20px;background:linear-gradient(145deg,#fffdf7 0%,#f7f2e5 100%);border:1px solid #dfc77f;box-shadow:0 8px 22px #4c39100d}
+.family-info-hub-heading{text-align:center;margin:0 auto 16px;max-width:620px}
+.family-info-hub-kicker{display:inline-block;color:#94701e;font-size:9px;font-weight:850;letter-spacing:.19em;margin-bottom:7px}
+.family-info-hub-heading h2{margin:0;color:#26382d;font-family:Georgia,serif;font-size:clamp(17px,3vw,21px);letter-spacing:.045em}
+.family-info-hub-heading p{margin:7px 0 0;color:#788176;font-size:12px;line-height:1.5}
+.family-info-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.family-info-hub-item{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:11px 12px;text-align:left;background:#fff;border:1px solid #e8dfc8;border-radius:13px;color:#26382d;box-shadow:0 2px 7px #4c39100a}
+.family-info-hub-item>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.family-info-hub-item strong{font-size:12px;line-height:1.25;color:#26382d}
+.family-info-hub-item small{font-size:10px;line-height:1.35;color:#7b8278;font-weight:450}
+.family-info-hub-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#f6efd9;color:#a47d22;font-size:18px}
+.family-info-hub-arrow{color:#b18a32;font-size:22px;font-weight:500}
+.family-info-hub-item:active{transform:scale(.985);background:#fcf8ec}
+.family-info-hub-footnote{text-align:center;color:#9a927e;font-size:10px;margin:13px 0 0}
+@media(max-width:380px){#publicPage>#familyInfoHub{padding:15px 12px}.family-info-hub-grid{gap:7px}.family-info-hub-item{gap:7px;padding:9px 8px;min-height:66px}.family-info-hub-icon{flex-basis:29px;width:29px;height:29px;font-size:15px}.family-info-hub-item strong{font-size:11px}.family-info-hub-item small{font-size:9px}}
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -1630,6 +1647,42 @@ input::placeholder,textarea::placeholder{color:#888888!important}
     <p class="muted">SANGGAH GEDE PAN RENGEN · Satu Keluarga, Satu Tujuan</p>
     <details class="welcome-description"><summary>Tentang website keluarga · Baca selengkapnya</summary><p><strong>Website Keluarga Besar Sanggah Gede Pan Rengen</strong> merupakan pusat informasi keluarga untuk memudahkan anggota mengikuti kegiatan, pengumuman, giliran pipil, serta informasi administrasi keluarga. Dibangun untuk mempererat komunikasi dan menjaga kebersamaan keluarga besar.</p></details>
   </div>
+
+  <section class="card family-info-hub" id="familyInfoHub" aria-labelledby="familyInfoHubTitle">
+    <div class="family-info-hub-heading">
+      <span class="family-info-hub-kicker">FAMILY INFORMATION CENTER</span>
+      <h2 id="familyInfoHubTitle">PUSAT INFORMASI KELUARGA</h2>
+      <p>Semua informasi penting keluarga besar dalam satu tempat.</p>
+    </div>
+    <div class="family-info-hub-grid">
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('publicAnnouncementsCard')">
+        <span class="family-info-hub-icon" aria-hidden="true">✧</span>
+        <span><strong>Pengumuman</strong><small>Informasi terbaru keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('pipilRotationPublic')">
+        <span class="family-info-hub-icon" aria-hidden="true">❖</span>
+        <span><strong>Giliran Pipil</strong><small>Jadwal giliran keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('budaCemengRotationPublic')">
+        <span class="family-info-hub-icon" aria-hidden="true">◈</span>
+        <span><strong>Buda Cemeng</strong><small>Informasi jadwal Buda Cemeng</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicDataModal('members')">
+        <span class="family-info-hub-icon" aria-hidden="true">♙</span>
+        <span><strong>Data Anggota</strong><small>Daftar dan kartu anggota digital</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicDataModal('cash')">
+        <span class="family-info-hub-icon" aria-hidden="true">▤</span>
+        <span><strong>Riwayat Kas</strong><small>Catatan pemasukan dan pengeluaran</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="family-info-hub-footnote">Pilih salah satu informasi untuk melihat detailnya.</p>
+  </section>
 
   <div class="actions homepage-action-buttons">
     <button class="chat-entry-button" onclick="openPublicChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> PESAN</button>
