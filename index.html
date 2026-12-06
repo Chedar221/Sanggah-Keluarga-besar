@@ -2444,6 +2444,7 @@ const pages = [
   ['pengumuman','▤','Pengumuman'], ['pesan','✉','Pesan Keluarga'], ['banner','▧','Banner Beranda'], ['notifikasi','♧','Notifikasi'], ['aktivasi-push','♧','Aktivasi Notifikasi'],
   ['pengurus','♙','Pengurus'],
   ['kelola-kegiatan','▦','Kelola Kegiatan'],
+  ['giliran-pipil','❖','Giliran Pipil'],
   ['giliran-buda-cemeng','🔄','Giliran Buda Cemeng'],
   ['galeri','▧','Foto Dokumentasi'],
   ['kartu-anggota','▣','Kartu Anggota'],
@@ -2461,7 +2462,7 @@ function renderNav() {
         <small>Satu Keluarga, Satu Tujuan</small>
       </div>
     </div>
-  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral()) && (p[0] !== 'pengelolaan-keuangan' || canFinance())).map(p => `
+  ` + pages.filter(p => ((p[0] !== 'banner' && p[0] !== 'pesan' && p[0] !== 'aktivasi-push') || canManageGeneral()) && (p[0] !== 'giliran-pipil' || isPipilOwner()) && (p[0] !== 'giliran-buda-cemeng' || isPipilOwner()) && (p[0] !== 'pengurus' || canManageGeneral()) && (p[0] !== 'kelola-kegiatan' || canManageGeneral()) && (p[0] !== 'pengelolaan-keuangan' || canFinance())).map(p => `
     <button
       class="${active === p[0] ? 'active' : ''}"
       onclick="go('${p[0]}')">
@@ -3178,6 +3179,13 @@ function renderView() {
   if (active === 'banner') {
     if (!canManageGeneral()) { v.innerHTML='<div class="card">Akses pengaturan banner hanya untuk pengurus.</div>'; return; }
     renderBannerManager(); return;
+  }
+
+  if (active === 'giliran-pipil') {
+    if (!isPipilOwner()) { v.innerHTML='<div class="card">Pengaturan Giliran Pipil hanya dapat diakses Agus.</div>'; return; }
+    v.innerHTML = '<div class="card"><h2>❖ GILIRAN PIPIL</h2><p class="muted">Lihat pembagian nomor pipil, ubah tanggal giliran, dan lanjutkan putaran setelah selesai. Pengaturan ini menggunakan data Giliran Pipil yang sudah tersimpan.</p><div id="pipilDashboardContent">Memuat giliran pipil...</div></div>';
+    renderPipilRotation('pipilDashboardContent', true);
+    return;
   }
 
   if (active === 'giliran-buda-cemeng') {
