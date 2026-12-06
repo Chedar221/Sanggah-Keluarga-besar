@@ -2276,3 +2276,237 @@ body>header#siteHeritageHeader{
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* PUSAT INFORMASI KELUARGA — explicit overrides loaded after the homepage theme. */
+#publicPage #familyInfoHub.card{
+  background:linear-gradient(145deg,#101b16 0%,#1b2b22 100%)!important;
+  background-color:#101b16!important;
+  border:1px solid #9c7b32!important;
+  color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-kicker{
+  color:#f1d27d!important;-webkit-text-fill-color:#f1d27d!important;
+}
+#publicPage #familyInfoHub .family-info-hub-heading h2{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-heading p,
+#publicPage #familyInfoHub .family-info-hub-footnote{
+  color:#e8eee8!important;-webkit-text-fill-color:#e8eee8!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item{
+  background:#26372d!important;background-image:none!important;
+  border:1px solid #786638!important;color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item strong,
+#publicPage #familyInfoHub button.family-info-hub-item small{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyInfoHub .family-info-hub-icon{
+  background:#514522!important;color:#ffe08a!important;
+  -webkit-text-fill-color:#ffe08a!important;
+}
+#publicPage #familyInfoHub .family-info-hub-arrow{
+  color:#f1d27d!important;-webkit-text-fill-color:#f1d27d!important;
+}
+
+
+/* PUBLIC FAMILY CALENDAR — force readable white text over burgundy/dark surfaces. */
+#publicPage #familyEventsCalendar,
+#publicPage #familyEventsCalendar .family-calendar-content,
+#publicPage #familyEventsCalendar .family-calendar-content *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-card,
+#publicPage #familyEventsCalendar .family-calendar-day,
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-day.today,
+#publicPage #familyEventsCalendar .family-calendar-toolbar strong,
+#publicPage #familyEventsCalendar .calendar-event-item strong,
+#publicPage #familyEventsCalendar .family-calendar-weekdays span,
+#publicPage #familyEventsCalendar .family-calendar-list h3{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-item small,
+#publicPage #familyEventsCalendar .calendar-event-item p,
+#publicPage #familyEventsCalendar .family-calendar-note,
+#publicPage #familyEventsCalendar .family-calendar-legend{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:#514522!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-toolbar button{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:#514522!important;
+}
+
+
+/* Calendar contrast refinement: text outside green calendar/event boxes stays black. */
+#publicPage #familyEventsCalendar > summary,
+#publicPage #familyEventsCalendar > summary span,
+#publicPage #familyEventsCalendar > summary small,
+#publicPage #familyEventsCalendar .family-calendar-weekdays span,
+#publicPage #familyEventsCalendar .family-calendar-legend,
+#publicPage #familyEventsCalendar .family-calendar-legend span,
+#publicPage #familyEventsCalendar .family-calendar-list > h3,
+#publicPage #familyEventsCalendar .family-calendar-note,
+#publicPage #familyEventsCalendar #familyCalendarMonthLabel {
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+/* Text inside green date cells and green/dark event boxes remains white. */
+#publicPage #familyEventsCalendar .family-calendar-day:not(.empty),
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .calendar-event-item *,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date {
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+
+
+/* PUSAT INFORMASI + KALENDER — replace remaining green surfaces with the site's burgundy palette. */
+#publicPage #familyInfoHub.card{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 100%)!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item{
+  background:#741b35!important;
+  border-color:#9b5968!important;
+}
+#publicPage #familyInfoHub button.family-info-hub-item:active{
+  background:#5b142a!important;
+}
+#publicPage #familyInfoHub .family-info-hub-icon{
+  background:#4b1020!important;
+}
+
+/* Calendar date cells and event panels use burgundy instead of green. */
+#publicPage #familyEventsCalendar .family-calendar-day:not(.empty){
+  background:#4b1025!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-day.has-event{
+  background:#741b35!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error{
+  background:#4b1025!important;
+  border-color:#8b4055!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date,
+#publicPage #familyEventsCalendar .family-calendar-toolbar button{
+  background:#741b35!important;
+  border-color:#9b5968!important;
+}
+/* Replace the teal/green ngayah marker with the site's gold accent. */
+#publicPage #familyEventsCalendar .family-calendar-legend .ngayah-dot,
+#publicPage #familyEventsCalendar .ngayah-dot{
+  background:#d2ad6c!important;
+}
+
+
+/* KALENDER KEGIATAN — tampil sebagai popup dari Pusat Informasi Keluarga. */
+#publicPage .family-calendar-modal{
+  position:fixed;
+  inset:0;
+  z-index:1450;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(12,5,8,.76);
+  backdrop-filter:blur(6px);
+}
+#publicPage .family-calendar-modal.open{display:flex}
+#publicPage .family-calendar-modal .family-calendar-card{
+  width:min(100%,760px);
+  max-height:calc(100dvh - 28px);
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid #9b5968;
+  border-radius:20px;
+  box-shadow:0 24px 80px #0007;
+  animation:pipilPop .2s ease-out;
+}
+#publicPage .family-calendar-modal-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:17px 18px 14px;
+  color:#fff;
+  background:linear-gradient(135deg,#32131e,#741b35);
+  border-bottom:1px solid #9b5968;
+}
+#publicPage .family-calendar-modal-kicker{
+  display:block;
+  color:#e6c77b;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.16em;
+}
+#publicPage .family-calendar-modal-head h2{
+  margin:5px 0 3px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-family:Georgia,serif;
+  font-size:clamp(15px,3vw,19px);
+  letter-spacing:.035em;
+}
+#publicPage .family-calendar-modal-head p{
+  margin:0;
+  color:#f0dfe4!important;
+  -webkit-text-fill-color:#f0dfe4!important;
+  font-size:11px;
+}
+#publicPage .family-calendar-close{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  background:#ffffff16;
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+}
+#publicPage .family-calendar-modal .family-calendar-content{
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:15px;
+}
+@media(max-width:600px){
+  #publicPage .family-calendar-modal{padding:0;align-items:flex-end}
+  #publicPage .family-calendar-modal .family-calendar-card{
+    width:100%;
+    max-height:92dvh;
+    border-radius:20px 20px 0 0;
+  }
+  #publicPage .family-calendar-modal-head{padding:15px 15px 12px}
+  #publicPage .family-calendar-modal .family-calendar-content{padding:12px}
+}

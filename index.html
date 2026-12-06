@@ -1596,6 +1596,57 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .committee-photo-viewer-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;padding:0;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:29px;line-height:1}
 .committee-photo-viewer-caption{position:absolute;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#f7edcf;font-size:13px;font-weight:700;letter-spacing:.08em}
 @media(max-width:480px){.committee-photo-viewer{padding:12px}.committee-photo-viewer img{max-width:94vw;max-height:78dvh;border-radius:14px}}
+
+/* PUSAT INFORMASI KELUARGA */
+#publicPage>#familyInfoHub{grid-column:1/-1;margin:0 0 14px;padding:20px;background:linear-gradient(145deg,#101b16 0%,#1b2b22 100%);border:1px solid #9c7b32;box-shadow:0 8px 22px #07110b26}
+.family-info-hub-heading{text-align:center;margin:0 auto 16px;max-width:620px}
+.family-info-hub-kicker{display:inline-block;color:#e3c36c;font-size:9px;font-weight:850;letter-spacing:.19em;margin-bottom:7px}
+.family-info-hub-heading h2{margin:0;color:#fff;font-family:Georgia,serif;font-size:clamp(17px,3vw,21px);letter-spacing:.045em}
+.family-info-hub-heading p{margin:7px 0 0;color:#e0e6df;font-size:12px;line-height:1.5}
+.family-info-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.family-info-hub-item{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:11px 12px;text-align:left;background:#26372d;border:1px solid #786638;border-radius:13px;color:#fff;box-shadow:0 2px 7px #00000020}
+.family-info-hub-item>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.family-info-hub-item strong{font-size:12px;line-height:1.25;color:#fff}
+.family-info-hub-item small{font-size:10px;line-height:1.35;color:#e0e6df;font-weight:450}
+.family-info-hub-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:#514522;color:#ffe08a;font-size:18px}
+.family-info-hub-arrow{color:#f1d27d;font-size:22px;font-weight:500}
+.family-info-hub-item:active{transform:scale(.985);background:#314638}
+.family-info-hub-footnote{text-align:center;color:#d4d9d2;font-size:10px;margin:13px 0 0}
+@media(max-width:380px){#publicPage>#familyInfoHub{padding:15px 12px}.family-info-hub-grid{gap:7px}.family-info-hub-item{gap:7px;padding:9px 8px;min-height:66px}.family-info-hub-icon{flex-basis:29px;width:29px;height:29px;font-size:15px}.family-info-hub-item strong{font-size:11px}.family-info-hub-item small{font-size:9px}}
+ 
+.family-calendar-card{grid-column:1/-1;margin-top:12px;scroll-margin-top:18px}
+.family-calendar-card>summary{display:flex;flex-direction:column;gap:5px;cursor:pointer;list-style:none;color:#e1bd43!important;font-weight:800;letter-spacing:.045em}
+.family-calendar-card>summary::-webkit-details-marker{display:none}
+.family-calendar-card>summary small{color:#dce6dc;font-size:11px;font-weight:450;letter-spacing:0}
+.family-calendar-content{padding-top:14px}
+.family-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.family-calendar-toolbar strong{text-align:center;color:#fff;text-transform:capitalize}
+.family-calendar-toolbar button{min-width:38px;height:36px;padding:0 10px;font-size:22px}
+.family-calendar-weekdays,.family-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.family-calendar-weekdays span{font-size:10px;font-weight:800;color:#d9c58b;padding:6px 0}
+.family-calendar-day{position:relative;display:grid;place-items:center;min-height:37px;border-radius:9px;background:#1a2820;color:#f4f5ef;font-size:12px}
+.family-calendar-day.empty{background:transparent}
+.family-calendar-day.today{outline:1px solid #e1bd43;color:#ffe08a;font-weight:900}
+.family-calendar-day.has-event{background:#354a39;font-weight:800}
+.family-calendar-day i,.event-dot,.ngayah-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e1bd43}
+.family-calendar-day i{position:absolute;bottom:4px}
+.family-calendar-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0;color:#e0e6df;font-size:10px}
+.family-calendar-legend span{display:flex;align-items:center;gap:6px}
+.family-calendar-legend .ngayah-dot{background:#71c7bd}
+.family-calendar-list h3{font-size:11px;letter-spacing:.1em;color:#e1bd43;margin:15px 0 8px}
+.calendar-event-item{display:flex;align-items:flex-start;gap:12px;padding:11px;margin:8px 0;background:#17231c;border:1px solid #465b48;border-radius:12px;color:#fff}
+.calendar-event-date{flex:0 0 48px;text-align:center;padding:8px 4px;border-radius:8px;background:#3c3520;color:#ffe08a;font-size:11px;font-weight:800;text-transform:uppercase}
+.calendar-event-item>div{min-width:0;flex:1}
+.calendar-event-item strong{display:block;color:#fff;font-size:13px}
+.calendar-event-item small{display:block;margin-top:4px;font-size:9px;font-weight:800;letter-spacing:.08em}
+.calendar-event-item .event-label{color:#e1bd43}
+.calendar-event-item .ngayah-label{color:#71c7bd}
+.calendar-event-item p{margin:5px 0 0;color:#dce6dc;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.family-calendar-empty,.family-calendar-error{padding:13px;border-radius:10px;background:#17231c;color:#e0e6df;font-size:12px}
+.family-calendar-error{color:#ffd0d0}
+.family-calendar-note{margin:12px 0 0;color:#d4d9d2;font-size:10px}
+@media(max-width:380px){.family-calendar-day{min-height:32px;font-size:11px}.family-calendar-weekdays{font-size:9px;gap:2px}.family-calendar-days{gap:3px}}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -1629,6 +1680,67 @@ input::placeholder,textarea::placeholder{color:#888888!important}
     <h2>Selamat Datang di Keluarga Besar</h2>
     <p class="muted">SANGGAH GEDE PAN RENGEN · Satu Keluarga, Satu Tujuan</p>
     <details class="welcome-description"><summary>Tentang website keluarga · Baca selengkapnya</summary><p><strong>Website Keluarga Besar Sanggah Gede Pan Rengen</strong> merupakan pusat informasi keluarga untuk memudahkan anggota mengikuti kegiatan, pengumuman, giliran pipil, serta informasi administrasi keluarga. Dibangun untuk mempererat komunikasi dan menjaga kebersamaan keluarga besar.</p></details>
+  </div>
+
+  <section class="card family-info-hub" id="familyInfoHub" aria-labelledby="familyInfoHubTitle">
+    <div class="family-info-hub-heading">
+      <span class="family-info-hub-kicker">FAMILY INFORMATION CENTER</span>
+      <h2 id="familyInfoHubTitle">PUSAT INFORMASI KELUARGA</h2>
+      <p>Semua informasi penting keluarga besar dalam satu tempat.</p>
+    </div>
+    <div class="family-info-hub-grid">
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('publicAnnouncementsCard')">
+        <span class="family-info-hub-icon" aria-hidden="true">✧</span>
+        <span><strong>Pengumuman</strong><small>Informasi terbaru keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('pipilRotationPublic')">
+        <span class="family-info-hub-icon" aria-hidden="true">❖</span>
+        <span><strong>Giliran Pipil</strong><small>Jadwal giliran keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('budaCemengRotationPublic')">
+        <span class="family-info-hub-icon" aria-hidden="true">◈</span>
+        <span><strong>Buda Cemeng</strong><small>Informasi jadwal Buda Cemeng</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicDataModal('members')">
+        <span class="family-info-hub-icon" aria-hidden="true">♙</span>
+        <span><strong>Data Anggota</strong><small>Daftar dan kartu anggota digital</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicDataModal('cash')">
+        <span class="family-info-hub-icon" aria-hidden="true">▤</span>
+        <span><strong>Riwayat Kas</strong><small>Catatan pemasukan dan pengeluaran</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="family-info-hub-item" onclick="openPublicSection('familyEventsCalendar')">
+        <span class="family-info-hub-icon" aria-hidden="true">▦</span>
+        <span><strong>Kalender Kegiatan</strong><small>Jadwal upacara dan ngayah keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="family-info-hub-footnote">Pilih salah satu informasi untuk melihat detailnya.</p>
+  </section>
+  <div class="family-calendar-modal" id="familyEventsCalendar" aria-hidden="true">
+    <section class="card family-calendar-card" role="dialog" aria-modal="true" aria-labelledby="familyCalendarTitle">
+      <div class="family-calendar-modal-head">
+        <div><span class="family-calendar-modal-kicker">FAMILY ACTIVITIES</span><h2 id="familyCalendarTitle">▦ KALENDER KEGIATAN KELUARGA</h2><p>Lihat jadwal kegiatan dan ngayah keluarga.</p></div>
+        <button type="button" class="family-calendar-close" onclick="closeFamilyCalendarModal()" aria-label="Tutup kalender">×</button>
+      </div>
+      <div class="family-calendar-content">
+        <div class="family-calendar-toolbar">
+          <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(-1)" aria-label="Bulan sebelumnya">‹</button>
+          <strong id="familyCalendarMonthLabel">Memuat kalender...</strong>
+          <button type="button" class="secondary" onclick="changeFamilyCalendarMonth(1)" aria-label="Bulan berikutnya">›</button>
+        </div>
+        <div class="family-calendar-weekdays"><span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span></div>
+        <div class="family-calendar-days" id="familyCalendarDays"><p class="muted">Memuat tanggal...</p></div>
+        <div class="family-calendar-legend"><span><i class="event-dot"></i> Kegiatan / upacara</span><span><i class="ngayah-dot"></i> Ngayah</span></div>
+        <div class="family-calendar-list" id="familyCalendarEventList"><p class="muted">Memuat jadwal kegiatan...</p></div>
+        <p class="family-calendar-note">Jadwal diambil dari data kegiatan dan ngayah yang dikelola pengurus.</p>
+      </div>
+    </section>
   </div>
 
   <div class="actions homepage-action-buttons">
@@ -2049,8 +2161,97 @@ function closePublicDataModal() {
 function openPublicSection(id) {
   const section = document.getElementById(id);
   if (!section) return;
+  if (id === 'familyEventsCalendar') {
+    section.classList.add('open');
+    section.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    void loadPublicFamilyCalendar();
+    setTimeout(() => section.querySelector('.family-calendar-close')?.focus(), 80);
+    return;
+  }
   if (section.tagName === 'DETAILS') section.open = true;
   section.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function closeFamilyCalendarModal() {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', event => {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (event.key === 'Escape' && modal?.classList.contains('open')) closeFamilyCalendarModal();
+});
+document.addEventListener('click', event => {
+  const modal = document.getElementById('familyEventsCalendar');
+  if (modal && event.target === modal) closeFamilyCalendarModal();
+});
+
+let familyCalendarDate = new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let familyCalendarItems = [];
+let familyCalendarLoaded = false;
+let familyCalendarLoading = false;
+
+function changeFamilyCalendarMonth(offset) {
+  familyCalendarDate = new Date(familyCalendarDate.getFullYear(),familyCalendarDate.getMonth()+offset,1);
+  renderPublicFamilyCalendar();
+}
+
+async function loadPublicFamilyCalendar() {
+  const list = $('familyCalendarEventList');
+  if (!list || !sb || familyCalendarLoading) return;
+  if (familyCalendarLoaded) { renderPublicFamilyCalendar(); return; }
+  familyCalendarLoading = true;
+  list.innerHTML = '<p class="muted">Memuat jadwal kegiatan keluarga...</p>';
+  try {
+    const [eventsResult, ngayahResult] = await Promise.all([
+      withRequestTimeout(sb.from('events').select('id,title,event_date,location,notes').order('event_date',{ascending:true}).limit(500),12000,'Koneksi kalender terlalu lama.'),
+      withRequestTimeout(sb.from('ngayah').select('id,task,event_date,notes').order('event_date',{ascending:true}).limit(500),12000,'Koneksi kalender terlalu lama.')
+    ]);
+    if (eventsResult.error || ngayahResult.error) {
+      const err = eventsResult.error || ngayahResult.error;
+      list.innerHTML = '<p class="family-calendar-error">Jadwal belum dapat dimuat: '+esc(err.message||'Periksa izin akses data kegiatan.')+'</p>';
+      return;
+    }
+    familyCalendarItems = [
+      ...(eventsResult.data||[]).filter(x=>x.event_date).map(x=>({...x,calendarType:'event',calendarTitle:x.title||'Kegiatan keluarga'})),
+      ...(ngayahResult.data||[]).filter(x=>x.event_date).map(x=>({...x,calendarType:'ngayah',calendarTitle:x.task||'Jadwal ngayah'}))
+    ].sort((a,b)=>String(a.event_date).localeCompare(String(b.event_date)));
+    familyCalendarLoaded = true;
+    renderPublicFamilyCalendar();
+  } catch(error) {
+    list.innerHTML = '<p class="family-calendar-error">Kalender gagal dimuat. Silakan coba kembali.</p>';
+  } finally {
+    familyCalendarLoading = false;
+  }
+}
+
+function renderPublicFamilyCalendar() {
+  const label=$('familyCalendarMonthLabel'), days=$('familyCalendarDays'), list=$('familyCalendarEventList');
+  if(!label||!days||!list) return;
+  const year=familyCalendarDate.getFullYear(), month=familyCalendarDate.getMonth();
+  label.textContent=familyCalendarDate.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const firstDay=new Date(year,month,1).getDay(), totalDays=new Date(year,month+1,0).getDate();
+  const today=new Date(), todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  const monthItems=familyCalendarItems.filter(x=>String(x.event_date).slice(0,7)===year+'-'+String(month+1).padStart(2,'0'));
+  const itemDays=new Set(monthItems.map(x=>String(x.event_date).slice(8,10)));
+  let html='';
+  for(let i=0;i<firstDay;i++) html+='<span class="family-calendar-day empty" aria-hidden="true"></span>';
+  for(let d=1;d<=totalDays;d++){
+    const key=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const hasEvent=itemDays.has(String(d).padStart(2,'0'));
+    html+='<span class="family-calendar-day'+(key===todayKey?' today':'')+(hasEvent?' has-event':'')+'">'+d+(hasEvent?'<i></i>':'')+'</span>';
+  }
+  days.innerHTML=html;
+  if(!monthItems.length){list.innerHTML='<div class="family-calendar-empty">Belum ada jadwal kegiatan pada bulan ini.</div>';return;}
+  list.innerHTML='<h3>JADWAL BULAN INI</h3>'+monthItems.map(item=>{
+    const isNgayah=item.calendarType==='ngayah';
+    const detail=[calendarFormatDate(item.event_date,{day:'numeric',month:'long',year:'numeric'}),item.location||'',item.notes||''].filter(Boolean).map(esc);
+    return '<article class="calendar-event-item"><span class="calendar-event-date">'+esc(new Date(item.event_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short'}))+'</span><div><strong>'+esc(item.calendarTitle)+'</strong><small class="'+(isNgayah?'ngayah-label':'event-label')+'">'+(isNgayah?'NGAYAH':'KEGIATAN / UPACARA')+'</small><p>'+detail.join(' · ')+'</p></div></article>';
+  }).join('');
 }
 
 function withRequestTimeout(request, milliseconds, message) {
