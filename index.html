@@ -3449,12 +3449,36 @@ function renderView() {
    Seluruh data di modul preview ini bersifat simulasi dan tidak disimpan.
 ===================================== */
 let financePreviewOpeningBalance = 5000000;
+let financePreviewMembers = [];
+let financePreviewMembersLoaded = false;
+let financePreviewMembersError = '';
 let financePreviewTransactions = [
   {id:'demo-1',date:'2026-12-02',type:'pemasukan',category:'Dana Punia',description:'I Made Sudarma · Dana Punia',amount:1500000,status:'approved',by:'Bendahara'},
   {id:'demo-2',date:'2026-12-03',type:'pengeluaran',category:'Pengeluaran',description:'Keperluan upacara keluarga',amount:450000,status:'approved',by:'Bendahara'},
   {id:'demo-3',date:'2026-12-04',type:'pemasukan',category:'Iuran Wajib',description:'KK Pan Rengen 01',amount:200000,status:'approved',by:'Bendahara'},
   {id:'demo-4',date:'2026-12-05',type:'pengeluaran',category:'Pengeluaran',description:'Perawatan area sanggah',amount:175000,status:'pending',by:'Bendahara'}
 ];
+async function loadFinancePreviewMembers(){
+ if(!sb||financePreviewMembersLoaded)return;
+ financePreviewMembersLoaded=true;
+ const punia=$('fpPuniaMember'),dues=$('fpDuesMember');
+ if(punia)punia.innerHTML='<option value="">Memuat daftar anggota...</option>';
+ if(dues)dues.innerHTML='<option value="">Memuat daftar KK...</option>';
+ try{
+  const {data,error}=await withRequestTimeout(sb.from('public_member_cards').select('id,full_name,family_name,relation,member_type,member_category').order('full_name',{ascending:true}).limit(500),12000,'Koneksi daftar anggota terlalu lama.');
+  if(error)throw error;
+  financePreviewMembers=data||[];
+  if(!financePreviewMembers.length)financePreviewMembersError='Belum ada data anggota yang tersedia.';
+ }catch(error){financePreviewMembersError=error?.message||'Daftar anggota belum dapat dimuat.';financePreviewMembersLoaded=false;}
+ const members=financePreviewMembers,p=$('fpPuniaMember'),d=$('fpDuesMember');
+ if(p)p.innerHTML='<option value="">Pilih nama pemberi Dana Punia</option>'+members.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.full_name)+(m.family_name?' · '+esc(m.family_name):'')+'</option>').join('')+'<option value="__external__">Donatur luar keluarga</option>';
+ if(d){
+  const groups=new Map();
+  members.forEach(m=>{const family=String(m.family_name||'').trim(),key=family?'kk:'+family:'member:'+m.id;if(!groups.has(key))groups.set(key,{key,label:family?'KK '+family:m.full_name,representative:m.full_name});});
+  d.innerHTML='<option value="">Pilih KK / nama keluarga</option>'+Array.from(groups.values()).sort((a,b)=>a.label.localeCompare(b.label,'id')).map(g=>'<option value="'+esc(g.key)+'">'+esc(g.label)+(g.key.startsWith('kk:')?' · wakil '+esc(g.representative):'')+'</option>').join('');
+ }
+ if(financePreviewMembersError){if(p)p.innerHTML='<option value="">'+esc(financePreviewMembersError)+'</option>';if(d)d.innerHTML='<option value="">'+esc(financePreviewMembersError)+'</option>';}
+}
 function financePreviewMoney(value){return rupiah(Number(value||0));}
 function financePreviewStatus(status){return status==='approved'?'<span class="finance-preview-pill approved">Disetujui Ketua</span>':status==='rejected'?'<span class="finance-preview-pill rejected">Ditolak</span>':'<span class="finance-preview-pill pending">Menunggu Ketua</span>';}
 function financePreviewTotals(){
@@ -3483,13 +3507,14 @@ function renderFinancePreview(){
  '<div class="finance-preview-stat"><small>Saldo Awal</small><strong>'+financePreviewMoney(financePreviewOpeningBalance)+'</strong></div>'+
  '<div class="finance-preview-stat"><small>Menunggu persetujuan</small><strong>'+t.pending+' transaksi</strong></div></div></section>'+
  (isTreasurer?'<section class="finance-preview-panel"><h3>1. MASUKKAN SALDO AWAL</h3><form class="finance-preview-form" onsubmit="financePreviewSetOpening(event)"><label>Saldo kas saat mulai pencatatan (Rp)</label><input id="fpOpeningBalance" type="number" min="0" step="1" value="'+financePreviewOpeningBalance+'" required><button type="submit">Simpan Saldo Awal</button></form></section>'+
- '<section class="finance-preview-panel"><h3>2. CATAT DANA PUNIA</h3><form class="finance-preview-form" onsubmit="financePreviewQuickAdd(event,\'Dana Punia\')"><label>Nama penyumbang</label><input id="fpPuniaName" maxlength="120" required placeholder="Nama yang menyerahkan Dana Punia"><label>Jumlah Dana Punia (Rp)</label><input id="fpPuniaAmount" type="number" min="1" step="1" required placeholder="Nominal"><label>Tanggal</label><input id="fpPuniaDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><button type="submit">Simpan Dana Punia</button></form></section>'+
- '<section class="finance-preview-panel"><h3>3. CATAT IURAN WAJIB</h3><form class="finance-preview-form" onsubmit="financePreviewQuickAdd(event,\'Iuran Wajib\')"><label>Nama KK / pembayar</label><input id="fpDuesName" maxlength="120" required placeholder="Nama KK yang membayar"><label>Jumlah iuran diterima (Rp)</label><input id="fpDuesAmount" type="number" min="1" step="1" required placeholder="Nominal pembayaran"><label>Tanggal</label><input id="fpDuesDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><button type="submit">Simpan Iuran Wajib</button></form></section>'+
+ '<section class="finance-preview-panel"><h3>2. CATAT DANA PUNIA</h3><form class="finance-preview-form" onsubmit="financePreviewQuickAdd(event,\'Dana Punia\')"><label>Nama pemberi Dana Punia</label><select id="fpPuniaMember" required><option value="">Memuat daftar anggota...</option></select><input id="fpPuniaOtherName" maxlength="120" placeholder="Isi nama donatur luar keluarga jika memilih opsi tersebut"><label>Jumlah Dana Punia (Rp)</label><input id="fpPuniaAmount" type="number" min="1" step="1" required placeholder="Nominal"><label>Tanggal</label><input id="fpPuniaDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><button type="submit">Simpan Dana Punia</button></form></section>'+
+ '<section class="finance-preview-panel"><h3>3. CATAT IURAN WAJIB</h3><form class="finance-preview-form" onsubmit="financePreviewQuickAdd(event,\'Iuran Wajib\')"><label>KK / nama keluarga</label><select id="fpDuesMember" required><option value="">Memuat daftar KK...</option></select><small style="display:block;color:#8b7b63">Daftar KK dikelompokkan dari data nama keluarga anggota.</small><label>Jumlah iuran diterima (Rp)</label><input id="fpDuesAmount" type="number" min="1" step="1" required placeholder="Nominal pembayaran"><label>Tanggal</label><input id="fpDuesDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><button type="submit">Simpan Iuran Wajib</button></form></section>'+
  '<section class="finance-preview-panel"><h3>4. CATAT PENGELUARAN</h3><form class="finance-preview-form" onsubmit="financePreviewQuickAdd(event,\'Pengeluaran\')"><label>Pengeluaran untuk apa?</label><input id="fpExpenseName" maxlength="160" required placeholder="Contoh: perlengkapan upacara"><label>Jumlah pengeluaran (Rp)</label><input id="fpExpenseAmount" type="number" min="1" step="1" required placeholder="Nominal"><label>Tanggal</label><input id="fpExpenseDate" type="date" value="'+new Date().toISOString().slice(0,10)+'" required><button type="submit">Simpan Pengeluaran</button></form></section>':'<div class="finance-preview-note">Form pencatatan saldo awal dan transaksi hanya tersedia untuk Bendahara. Seluruh anggota dapat melihat ringkasan dan riwayatnya.</div>')+
  '<section class="finance-preview-panel"><h3>RIWAYAT SEMUA TRANSAKSI</h3><p class="muted">Dana Punia, iuran wajib, dan pengeluaran tercatat bersama di sini.</p>'+
  (financePreviewTransactions.length?financePreviewTransactions.slice().reverse().map(x=>financePreviewTransactionCard(x)+(isChair&&x.status==='pending'?'<div class="finance-preview-actions"><button type="button" onclick="financePreviewDecide(\''+x.id+'\',true)">Setujui</button><button type="button" class="danger" onclick="financePreviewDecide(\''+x.id+'\',false)">Tolak</button></div>':'')).join(''):'<p class="muted">Belum ada transaksi.</p>')+'</section>'+
  (!isChair&&t.pending?'<div class="finance-preview-note">'+t.pending+' transaksi sedang menunggu persetujuan Ketua dan belum masuk saldo resmi.</div>':'')+
  '</div>';
+ if(isTreasurer)loadFinancePreviewMembers();
 }
 function financePreviewTransactionCard(x){
  const incoming=x.type==='pemasukan';
@@ -3502,10 +3527,21 @@ function financePreviewSetOpening(event){
 }
 function financePreviewQuickAdd(event,category){
  event.preventDefault();if(!isRole(['bendahara','ketua'])){toast('Hanya Bendahara atau Ketua yang merangkap Bendahara yang dapat mencatat transaksi.');return;}
- const cfg=category==='Dana Punia'?['fpPuniaName','fpPuniaAmount','fpPuniaDate','pemasukan']:category==='Iuran Wajib'?['fpDuesName','fpDuesAmount','fpDuesDate','pemasukan']:['fpExpenseName','fpExpenseAmount','fpExpenseDate','pengeluaran'];
- const [nameId,amountId,dateId,type]=cfg,description=$(nameId).value.trim(),amount=Number($(amountId).value),date=$(dateId).value;
+ const amountId=category==='Dana Punia'?'fpPuniaAmount':category==='Iuran Wajib'?'fpDuesAmount':'fpExpenseAmount';
+ const dateId=category==='Dana Punia'?'fpPuniaDate':category==='Iuran Wajib'?'fpDuesDate':'fpExpenseDate';
+ const type=category==='Pengeluaran'?'pengeluaran':'pemasukan';
+ let description='';
+ if(category==='Dana Punia'){
+  const selected=$('fpPuniaMember')?.value||'';
+  description=selected==='__external__'?($('fpPuniaOtherName')?.value||'').trim():(financePreviewMembers.find(m=>m.id===selected)?.full_name||'');
+ }else if(category==='Iuran Wajib'){
+  const selected=$('fpDuesMember')?.value||'';
+  if(selected.startsWith('kk:'))description=selected.slice(3);
+  else if(selected.startsWith('member:'))description=financePreviewMembers.find(m=>m.id===selected.slice(7))?.full_name||'';
+ }else description=$('fpExpenseName').value.trim();
+ const amount=Number($(amountId).value),date=$(dateId).value;
  if(!description||!Number.isSafeInteger(amount)||amount<=0||!date){toast('Periksa nama, tanggal, dan nominal transaksi.');return;}
- financePreviewTransactions.push({id:'demo-'+Date.now(),date,type,category,description,amount,status:'pending',by:'Bendahara'});
+ financePreviewTransactions.push({id:'demo-'+Date.now(),date,type,category,description:category==='Dana Punia'?description+' · Dana Punia':category==='Iuran Wajib'?'KK '+description:description,amount,status:'pending',by:'Bendahara'});
  toast('Transaksi simulasi dicatat dan menunggu persetujuan Ketua.');renderFinancePreview();
 }
 function financePreviewDecide(id,approve){
