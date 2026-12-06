@@ -1567,6 +1567,25 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .family-hero{z-index:1!important;margin-top:-30px!important;padding-top:45px!important}
 .family-hero:before{z-index:0!important}
 .family-hero-copy{z-index:2!important}
+
+/* KONTRAS TEKS KARTU ANGGOTA DIGITAL */
+.member-id-card,
+.member-id-card .member-card-top,
+.member-id-card .member-card-main,
+.member-id-card .member-card-bottom,
+.member-id-card .member-card-details,
+.member-id-card .member-card-details p,
+.member-id-card .member-card-fields b { color:#f8f1df !important; -webkit-text-fill-color:#f8f1df !important; }
+.member-id-card .member-card-brand strong,
+.member-id-card .member-card-brand small,
+.member-id-card .member-card-chip,
+.member-id-card .member-card-kicker,
+.member-id-card .member-card-fields small,
+.member-id-card .member-card-bottom { color:#f1d17a !important; -webkit-text-fill-color:#f1d17a !important; opacity:1 !important; }
+.member-id-card .member-card-details h3 { color:#fff !important; -webkit-text-fill-color:#fff !important; opacity:1 !important; text-shadow:0 2px 8px #000 !important; }
+.member-id-card .member-card-qr,
+.member-id-card .member-card-qr * { color:#171717 !important; -webkit-text-fill-color:#171717 !important; }
+.member-id-card .member-card-qr { background:#fff !important; }
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -1779,6 +1798,16 @@ input::placeholder,textarea::placeholder{color:#888888!important}
       <div id="publicMembersModalContent"></div>
       <div id="publicCashModalContent" class="hidden"></div>
     </div>
+  </section>
+</div>
+
+<div id="publicMemberCardModal" class="public-data-modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closePublicMemberCard()">
+  <section class="public-data-modal-card">
+    <header class="public-data-modal-head">
+      <div><div class="public-chat-kicker">SANGGAH GEDE PAN RENGEN</div><h2>KARTU ANGGOTA DIGITAL</h2><p>Identitas anggota keluarga</p></div>
+      <button type="button" class="public-chat-close" aria-label="Tutup kartu" onclick="closePublicMemberCard()">×</button>
+    </header>
+    <div class="public-data-modal-content" id="publicMemberCardDisplay"><p class="muted">Menyiapkan kartu anggota...</p></div>
   </section>
 </div>
 
@@ -3745,7 +3774,7 @@ async function loadPublicMembers() {
   let result;
   try {
     result = await withRequestTimeout(
-      sb.from('members').select('full_name').order('full_name', { ascending: true }).limit(300),
+      sb.from('public_member_cards').select('id,full_name').order('full_name', { ascending: true }).limit(300),
       12000,
       'Koneksi daftar anggota terlalu lama. Periksa internet lalu coba lagi.'
     );
@@ -3767,11 +3796,12 @@ async function loadPublicMembers() {
 
   list.innerHTML = data.map((member, index) => {
     return `
-      <div class="record-item">
+      <button type="button" class="record-item" style="display:block;width:100%;text-align:left;cursor:pointer" onclick="openPublicMemberCard('${esc(member.id)}')">
         <div class="row">
           <b>${index + 1}. ${esc(member.full_name || 'Tanpa nama')}</b>
+          <span class="muted">Lihat kartu →</span>
         </div>
-      </div>
+      </button>
     `;
   }).join('');
 }
@@ -4638,7 +4668,7 @@ function memberCardCategory(member) {
 
 async function getSequentialMemberCardNumber(memberId) {
   // Nomor disimpan permanen di database agar tidak berubah ketika data anggota bertambah.
-  const {data,error} = await sb.from('members').select('member_number').eq('id',memberId).maybeSingle();
+  const {data,error} = await sb.from('public_member_cards').select('member_number').eq('id',memberId).maybeSingle();
   if (error || !data || data.member_number == null) return null;
   return Number(data.member_number);
 }
@@ -4693,23 +4723,54 @@ async function showSelectedMemberCard() {
   await renderMemberCardById(id);
 }
 
-async function renderMemberCardById(id) {
-  const target = $('memberCardDisplay');
+async function openPublicMemberCard(memberId) {
+  const modal = $('publicMemberCardModal');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  await renderMemberCardById(memberId, 'publicMemberCardDisplay', true);
+}
+
+function closePublicMemberCard() {
+  const modal = $('publicMemberCardModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = $('publicDataModal')?.classList.contains('open') ? 'hidden' : '';
+}
+
+async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPublicView = false) {
+  const target = $(targetId);
   if (!target || !sb) return;
   target.innerHTML = '<p class="muted">Menyiapkan kartu anggota...</p>';
 
-  // Akun non-pengurus hanya dapat membuka kartu yang tertaut pada profilnya.
-  if (!canManageGeneral() && id !== profile?.member_id) {
+  // Kartu dari daftar publik boleh dibuka melalui popup publik.
+  // Akses menu kartu pribadi tetap dibatasi ke anggota yang tertaut pada profil.
+  if (!allowPublicView && !canManageGeneral() && id !== profile?.member_id) {
     target.innerHTML = '<p class="muted">Akses kartu ini tidak tersedia untuk akun Anda.</p>';
     return;
   }
 
-  const {data:member,error} = await sb.from('members')
-    .select('id,full_name,family_name,relation,member_type,member_category,created_at')
-    .eq('id',id).maybeSingle();
+  let memberResult;
+  try {
+    memberResult = await withRequestTimeout(
+      sb.from('public_member_cards')
+        .select('id,full_name,family_name,relation,member_type,member_category,created_at')
+        .eq('id',id).maybeSingle(),
+      12000,
+      'Koneksi detail anggota terlalu lama. Periksa internet lalu coba lagi.'
+    );
+  } catch (requestError) {
+    console.warn('Detail kartu anggota gagal dimuat:', requestError);
+    target.innerHTML = '<p class="muted">Koneksi detail anggota gagal: ' + esc(requestError?.message || 'Periksa internet lalu coba lagi.') + '</p>';
+    return;
+  }
 
+  const {data:member,error} = memberResult || {};
   if (error || !member) {
-    target.innerHTML = '<p class="muted">Data anggota tidak ditemukan atau tidak dapat dimuat.</p>';
+    console.warn('Data kartu anggota tidak tersedia:', error);
+    target.innerHTML = '<p class="muted">Data anggota gagal dimuat' + (error?.message ? ': ' + esc(error.message) : ' atau tidak ditemukan.') + '</p>';
     return;
   }
 
@@ -4806,7 +4867,7 @@ async function renderMemberCardCanvas() {
 }
 
 async function downloadMemberCardPdf() {
-  const button = Array.from(document.querySelectorAll('#memberCardDisplay button'))
+  const button = Array.from(document.querySelectorAll('#memberCardDisplay button, #publicMemberCardDisplay button'))
     .find(el => el.textContent.includes('Cetak / Simpan PDF'));
   if (button) { button.disabled = true; button.textContent = 'Membuat PDF...'; }
   try {
@@ -4829,7 +4890,7 @@ async function downloadMemberCardPdf() {
 }
 
 async function shareMemberCardImage() {
-  const button = Array.from(document.querySelectorAll('#memberCardDisplay button'))
+  const button = Array.from(document.querySelectorAll('#memberCardDisplay button, #publicMemberCardDisplay button'))
     .find(el => el.textContent.includes('Kirim Kartu'));
   if (button) { button.disabled = true; button.textContent = 'Menyiapkan gambar...'; }
   try {
@@ -4882,7 +4943,7 @@ async function copyMemberCardLink(encodedUrl) {
 async function renderMemberCardVerification(memberId) {
   document.body.innerHTML = '<main class="member-card-verify-shell"><div id="memberCardVerificationContent" class="member-card-verify-panel"><p class="muted">Memeriksa data anggota...</p></div></main>';
   const target = $('memberCardVerificationContent');
-  const {data:member,error} = await sb.from('members')
+  const {data:member,error} = await sb.from('public_member_cards')
     .select('id,full_name,family_name,relation,member_type,member_category,created_at')
     .eq('id',memberId).maybeSingle();
 
