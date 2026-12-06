@@ -3755,7 +3755,7 @@ async function loadPublicMembers() {
   let result;
   try {
     result = await withRequestTimeout(
-      sb.from('members').select('id,full_name').order('full_name', { ascending: true }).limit(300),
+      sb.from('public_member_cards').select('id,full_name').order('full_name', { ascending: true }).limit(300),
       12000,
       'Koneksi daftar anggota terlalu lama. Periksa internet lalu coba lagi.'
     );
@@ -4649,7 +4649,7 @@ function memberCardCategory(member) {
 
 async function getSequentialMemberCardNumber(memberId) {
   // Nomor disimpan permanen di database agar tidak berubah ketika data anggota bertambah.
-  const {data,error} = await sb.from('members').select('member_number').eq('id',memberId).maybeSingle();
+  const {data,error} = await sb.from('public_member_cards').select('member_number').eq('id',memberId).maybeSingle();
   if (error || !data || data.member_number == null) return null;
   return Number(data.member_number);
 }
@@ -4736,7 +4736,7 @@ async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPub
   let memberResult;
   try {
     memberResult = await withRequestTimeout(
-      sb.from('members')
+      sb.from('public_member_cards')
         .select('id,full_name,family_name,relation,member_type,member_category,created_at')
         .eq('id',id).maybeSingle(),
       12000,
@@ -4924,7 +4924,7 @@ async function copyMemberCardLink(encodedUrl) {
 async function renderMemberCardVerification(memberId) {
   document.body.innerHTML = '<main class="member-card-verify-shell"><div id="memberCardVerificationContent" class="member-card-verify-panel"><p class="muted">Memeriksa data anggota...</p></div></main>';
   const target = $('memberCardVerificationContent');
-  const {data:member,error} = await sb.from('members')
+  const {data:member,error} = await sb.from('public_member_cards')
     .select('id,full_name,family_name,relation,member_type,member_category,created_at')
     .eq('id',memberId).maybeSingle();
 
