@@ -2311,3 +2311,45 @@ body>header#siteHeritageHeader{
 #publicPage #familyInfoHub .family-info-hub-arrow{
   color:#f1d27d!important;-webkit-text-fill-color:#f1d27d!important;
 }
+
+
+/* PUBLIC FAMILY CALENDAR — force readable white text over burgundy/dark surfaces. */
+#publicPage #familyEventsCalendar,
+#publicPage #familyEventsCalendar .family-calendar-content,
+#publicPage #familyEventsCalendar .family-calendar-content *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-card,
+#publicPage #familyEventsCalendar .family-calendar-day,
+#publicPage #familyEventsCalendar .calendar-event-item,
+#publicPage #familyEventsCalendar .family-calendar-empty,
+#publicPage #familyEventsCalendar .family-calendar-error{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-day.today,
+#publicPage #familyEventsCalendar .family-calendar-toolbar strong,
+#publicPage #familyEventsCalendar .calendar-event-item strong,
+#publicPage #familyEventsCalendar .family-calendar-weekdays span,
+#publicPage #familyEventsCalendar .family-calendar-list h3{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-item small,
+#publicPage #familyEventsCalendar .calendar-event-item p,
+#publicPage #familyEventsCalendar .family-calendar-note,
+#publicPage #familyEventsCalendar .family-calendar-legend{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+#publicPage #familyEventsCalendar .calendar-event-date{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:#514522!important;
+}
+#publicPage #familyEventsCalendar .family-calendar-toolbar button{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  background:#514522!important;
+}
