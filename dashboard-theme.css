@@ -2421,3 +2421,92 @@ body>header#siteHeritageHeader{
 #publicPage #familyEventsCalendar .ngayah-dot{
   background:#d2ad6c!important;
 }
+
+
+/* KALENDER KEGIATAN — tampil sebagai popup dari Pusat Informasi Keluarga. */
+#publicPage .family-calendar-modal{
+  position:fixed;
+  inset:0;
+  z-index:1450;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  background:rgba(12,5,8,.76);
+  backdrop-filter:blur(6px);
+}
+#publicPage .family-calendar-modal.open{display:flex}
+#publicPage .family-calendar-modal .family-calendar-card{
+  width:min(100%,760px);
+  max-height:calc(100dvh - 28px);
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid #9b5968;
+  border-radius:20px;
+  box-shadow:0 24px 80px #0007;
+  animation:pipilPop .2s ease-out;
+}
+#publicPage .family-calendar-modal-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:17px 18px 14px;
+  color:#fff;
+  background:linear-gradient(135deg,#32131e,#741b35);
+  border-bottom:1px solid #9b5968;
+}
+#publicPage .family-calendar-modal-kicker{
+  display:block;
+  color:#e6c77b;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.16em;
+}
+#publicPage .family-calendar-modal-head h2{
+  margin:5px 0 3px;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-family:Georgia,serif;
+  font-size:clamp(15px,3vw,19px);
+  letter-spacing:.035em;
+}
+#publicPage .family-calendar-modal-head p{
+  margin:0;
+  color:#f0dfe4!important;
+  -webkit-text-fill-color:#f0dfe4!important;
+  font-size:11px;
+}
+#publicPage .family-calendar-close{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid #ffffff55;
+  border-radius:50%;
+  background:#ffffff16;
+  color:#fff;
+  font-size:26px;
+  line-height:1;
+}
+#publicPage .family-calendar-modal .family-calendar-content{
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:15px;
+}
+@media(max-width:600px){
+  #publicPage .family-calendar-modal{padding:0;align-items:flex-end}
+  #publicPage .family-calendar-modal .family-calendar-card{
+    width:100%;
+    max-height:92dvh;
+    border-radius:20px 20px 0 0;
+  }
+  #publicPage .family-calendar-modal-head{padding:15px 15px 12px}
+  #publicPage .family-calendar-modal .family-calendar-content{padding:12px}
+}
