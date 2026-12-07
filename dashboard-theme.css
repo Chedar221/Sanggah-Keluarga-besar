@@ -2555,3 +2555,57 @@ body>header#siteHeritageHeader{
   color:#ffffff!important;
   -webkit-text-fill-color:#ffffff!important;
 }
+
+
+/* PREVIEW LANJUTAN: pengumuman, giliran, dan ringkasan keuangan memakai burgundy + teks putih. */
+#publicPage #publicAnnouncementsCard,
+#publicPage #pipilRotationPublic,
+#publicPage #budaCemengRotationPublic,
+#publicPage #publicFinanceCard{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  background-color:#32131e!important;
+  border:1px solid #d2ad6c!important;
+  color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard *,
+#publicPage #pipilRotationPublic *,
+#publicPage #budaCemengRotationPublic *,
+#publicPage #publicFinanceCard *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard .announcement-banner{
+  border:1px solid #d2ad6c!important;
+}
+#publicPage #publicAnnouncementsCard .secondary,
+#publicPage #pipilRotationPublic .pipil-number-button{
+  background:#741b35!important;
+  border:1px solid #d2ad6c!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #pipilPublicContent>div:last-child>div,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row,
+#publicPage #publicFinanceCard .grid>div{
+  background:rgba(116,27,53,.72)!important;
+  background-image:none!important;
+  border:1px solid #b88b58!important;
+  color:#fff!important;
+}
+#publicPage #publicFinanceCard .grid>div:last-child{
+  background:#741b35!important;
+  border-color:#d2ad6c!important;
+}
+#publicPage #publicFinanceCard .stat,
+#publicPage #publicFinanceCard .grid>div:last-child .stat{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard h2,
+#publicPage #pipilRotationPublic h2,
+#publicPage #budaCemengRotationPublic h2,
+#publicPage #publicFinanceCard h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
