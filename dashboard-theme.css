@@ -2510,3 +2510,268 @@ body>header#siteHeritageHeader{
   #publicPage .family-calendar-modal-head{padding:15px 15px 12px}
   #publicPage .family-calendar-modal .family-calendar-content{padding:12px}
 }
+
+
+/* PREVIEW: kartu pengurus burgundy dengan teks putih dan bingkai emas. */
+#publicPage #publicCommitteeCard .committee-person{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  border:1px solid #d2ad6c!important;
+  color:#ffffff!important;
+  box-shadow:0 5px 14px rgba(50,19,30,.18)!important;
+}
+#publicPage #publicCommitteeCard .committee-person .position,
+#publicPage #publicCommitteeCard .committee-person strong{
+  background:transparent!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border-color:#d2ad6c!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22);
+}
+#publicPage #publicCommitteeCard .committee-person .position{
+  border-bottom:1px solid #d2ad6c!important;
+}
+#publicPage #publicCommitteeCard .committee-person strong{
+  border-top:0!important;
+}
+
+
+/* PREVIEW LANJUTAN: seluruh panel Susunan Pengurus burgundy, termasuk area di belakang kartu. */
+#publicPage #publicCommitteeCard{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  border:1px solid #d2ad6c!important;
+  color:#ffffff!important;
+}
+#publicPage #publicCommitteeCard > h2,
+#publicPage #publicCommitteeCard > h2 *,
+#publicPage #publicCommitteeCard .committee-title-main,
+#publicPage #publicCommitteeCard .committee-title-sub{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.24)!important;
+}
+#publicPage #publicCommitteeCard #publicCommitteeMembers,
+#publicPage #publicCommitteeCard #publicCommitteeMembers .muted{
+  background:transparent!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+}
+
+
+/* PREVIEW LANJUTAN: pengumuman, giliran, dan ringkasan keuangan memakai burgundy + teks putih. */
+#publicPage #publicAnnouncementsCard,
+#publicPage #pipilRotationPublic,
+#publicPage #budaCemengRotationPublic,
+#publicPage #publicFinanceCard{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  background-color:#32131e!important;
+  border:1px solid #d2ad6c!important;
+  color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard *,
+#publicPage #pipilRotationPublic *,
+#publicPage #budaCemengRotationPublic *,
+#publicPage #publicFinanceCard *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard .announcement-banner{
+  border:1px solid #d2ad6c!important;
+}
+#publicPage #publicAnnouncementsCard .secondary,
+#publicPage #pipilRotationPublic .pipil-number-button{
+  background:#741b35!important;
+  border:1px solid #d2ad6c!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #pipilPublicContent>div:last-child>div,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row,
+#publicPage #publicFinanceCard .grid>div{
+  background:rgba(116,27,53,.72)!important;
+  background-image:none!important;
+  border:1px solid #b88b58!important;
+  color:#fff!important;
+}
+#publicPage #publicFinanceCard .grid>div:last-child{
+  background:#741b35!important;
+  border-color:#d2ad6c!important;
+}
+#publicPage #publicFinanceCard .stat,
+#publicPage #publicFinanceCard .grid>div:last-child .stat{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard h2,
+#publicPage #pipilRotationPublic h2,
+#publicPage #budaCemengRotationPublic h2,
+#publicPage #publicFinanceCard h2{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+
+/* PREVIEW REFINEMENT: kotak isi pengumuman juga burgundy; seluruh teks putih. */
+#publicPage #publicAnnouncements #publicAnnouncements,
+#publicPage #publicAnnouncements .listitem,
+#publicPage #publicAnnouncements > div{
+  background:linear-gradient(145deg,#4b1025 0%,#741b35 100%)!important;
+  background-color:#4b1025!important;
+  border:1px solid #d2ad6c!important;
+  border-radius:12px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncements *,
+#publicPage #publicAnnouncements .listitem *,
+#publicPage #publicAnnouncements > div *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncements .listitem{
+  padding:13px!important;
+  margin:9px 0!important;
+}
+
+/* Finance: keep labels and supporting text white, but the three money amounts black. */
+#publicPage #publicFinanceCard #publicIncome,
+#publicPage #publicFinanceCard #publicExpense,
+#publicPage #publicFinanceCard #publicBalance{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
+
+
+/* PREVIEW REFINEMENT: tanggal Giliran Pipil putih; seluruh teks Giliran Ngerainin putih. */
+#publicPage #pipilRotationPublic #pipilPublicContent > div:first-child,
+#publicPage #pipilRotationPublic #pipilPublicContent > div:first-child *,
+#publicPage #pipilRotationPublic #pipilPublicContent .muted,
+#publicPage #pipilRotationPublic #pipilPublicContent .muted *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+#publicPage #budaCemengRotationPublic,
+#publicPage #budaCemengRotationPublic *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row *,
+#publicPage #budaCemengRotationPublic #budaCemengPublicContent,
+#publicPage #budaCemengRotationPublic #budaCemengPublicContent *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+
+
+/* PREVIEW: popup Data Anggota dengan teks putih pada latar burgundy. */
+.public-data-modal-card{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  border:1px solid #d2ad6c!important;
+}
+.public-data-modal-head{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 100%)!important;
+  color:#fff!important;
+  border-bottom:1px solid #d2ad6c!important;
+}
+.public-data-modal-head h2,
+.public-data-modal-head p,
+.public-data-modal-content,
+.public-data-modal-content *,
+.public-data-modal-card button,
+.public-data-modal-card label,
+.public-data-modal-card summary,
+.public-data-modal-card .muted,
+.public-data-modal-card strong,
+.public-data-modal-card span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.public-data-modal-content .record-item,
+.public-data-modal-content .member-card,
+.public-data-modal-content #publicMembers,
+.public-data-modal-content #publicTransactions,
+.public-data-modal-content>div,
+.public-data-modal-content details{
+  background:rgba(116,27,53,.72)!important;
+  border-color:#b88b58!important;
+}
+.public-data-modal-card button{
+  background:#741b35!important;
+  border:1px solid #d2ad6c!important;
+}
+
+
+/* PREVIEW: tipografi Riwayat Kas dirapikan khusus di area daftar transaksi. */
+.public-data-modal-content #publicTransactions{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+  letter-spacing:.01em!important;
+}
+.public-data-modal-content #publicTransactions > *,
+.public-data-modal-content #publicTransactions .record-item,
+.public-data-modal-content #publicTransactions .cash-history-item{
+  box-sizing:border-box!important;
+  padding:13px 14px!important;
+  margin:0!important;
+  border:1px solid rgba(210,173,108,.72)!important;
+  border-radius:12px!important;
+  background:rgba(116,27,53,.78)!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+.public-data-modal-content #publicTransactions *,
+.public-data-modal-content #publicTransactions .muted,
+.public-data-modal-content #publicTransactions small,
+.public-data-modal-content #publicTransactions p,
+.public-data-modal-content #publicTransactions label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.public-data-modal-content #publicTransactions strong,
+.public-data-modal-content #publicTransactions b{
+  color:#f2d58f!important;
+  -webkit-text-fill-color:#f2d58f!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.4!important;
+}
+.public-data-modal-content #publicTransactions small,
+.public-data-modal-content #publicTransactions .muted{
+  opacity:.9!important;
+  font-size:11px!important;
+  font-weight:500!important;
+}
+.public-data-modal-content #publicTransactions input,
+.public-data-modal-content #publicTransactions select,
+.public-data-modal-content #publicTransactions textarea{
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  font-size:13px!important;
+}
+@media(max-width:480px){
+  .public-data-modal-content #publicTransactions{gap:8px!important;font-size:12px!important}
+  .public-data-modal-content #publicTransactions > *,
+  .public-data-modal-content #publicTransactions .record-item,
+  .public-data-modal-content #publicTransactions .cash-history-item{
+    padding:11px 12px!important;
+    border-radius:10px!important;
+  }
+  .public-data-modal-content #publicTransactions *,
+  .public-data-modal-content #publicTransactions .muted,
+  .public-data-modal-content #publicTransactions small,
+  .public-data-modal-content #publicTransactions p,
+  .public-data-modal-content #publicTransactions label{
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  .public-data-modal-content #publicTransactions small,
+  .public-data-modal-content #publicTransactions .muted{font-size:10px!important}
+}
