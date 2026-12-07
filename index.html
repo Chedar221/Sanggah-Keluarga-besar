@@ -1691,6 +1691,51 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .buda-cemeng-next strong,.buda-cemeng-row b {
   color:#f0cf82!important;
 }
+
+/* FIX PREVIEW: selectors for nested public cards that were missed in first pass */
+#publicPage #publicCommitteeCard,
+#publicPage #publicCommitteeCard.committee-card,
+#publicPage #publicCommitteeCard .committee-person,
+#publicPage #publicCommitteeCard .committee-person strong,
+#publicPage #publicAnnouncementsCard #publicAnnouncements .listitem,
+#publicPage #publicAnnouncementsCard .listitem,
+#publicPage #publicAnnouncementsCard .announcement-item,
+#publicPage #publicFinanceCard .grid>div,
+#publicPage #publicMembersCard .record-item,
+#publicPage #publicTransactionsCard .record-item {
+  background:#641b32!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#c89b4b!important;
+}
+#publicPage #publicCommitteeCard .committee-person,
+#publicPage #publicCommitteeCard .committee-person strong {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicCommitteeCard .committee-person strong {
+  display:block!important;
+  width:100%!important;
+  padding:8px 10px!important;
+  border-radius:9px!important;
+}
+#publicPage #publicAnnouncementsCard #publicAnnouncements .listitem *,
+#publicPage #publicAnnouncementsCard .listitem *,
+#publicPage #publicFinanceCard .grid>div *,
+#publicPage #publicMembersCard .record-item *,
+#publicPage #publicTransactionsCard .record-item * {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncementsCard #publicAnnouncements .listitem .muted:last-child {
+  color:#f0cf82!important;
+  -webkit-text-fill-color:#f0cf82!important;
+}
+#publicPage #publicCommitteeCard .committee-person .position {
+  background:linear-gradient(90deg,#b88724,#e4c45e,#b88724)!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
 </style>
 
 </head>
