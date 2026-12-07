@@ -2640,3 +2640,26 @@ body>header#siteHeritageHeader{
   color:#171717!important;
   -webkit-text-fill-color:#171717!important;
 }
+
+
+/* PREVIEW REFINEMENT: tanggal Giliran Pipil putih; seluruh teks Giliran Ngerainin putih. */
+#publicPage #pipilRotationPublic #pipilPublicContent > div:first-child,
+#publicPage #pipilRotationPublic #pipilPublicContent > div:first-child *,
+#publicPage #pipilRotationPublic #pipilPublicContent .muted,
+#publicPage #pipilRotationPublic #pipilPublicContent .muted *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
+#publicPage #budaCemengRotationPublic,
+#publicPage #budaCemengRotationPublic *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next *,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row *,
+#publicPage #budaCemengRotationPublic #budaCemengPublicContent,
+#publicPage #budaCemengRotationPublic #budaCemengPublicContent *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  opacity:1!important;
+}
