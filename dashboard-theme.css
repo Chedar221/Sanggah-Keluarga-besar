@@ -2701,3 +2701,77 @@ body>header#siteHeritageHeader{
   background:#741b35!important;
   border:1px solid #d2ad6c!important;
 }
+
+
+/* PREVIEW: tipografi Riwayat Kas dirapikan khusus di area daftar transaksi. */
+.public-data-modal-content #publicTransactions{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px!important;
+  font-family:Inter,"Segoe UI",Arial,sans-serif!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+  letter-spacing:.01em!important;
+}
+.public-data-modal-content #publicTransactions > *,
+.public-data-modal-content #publicTransactions .record-item,
+.public-data-modal-content #publicTransactions .cash-history-item{
+  box-sizing:border-box!important;
+  padding:13px 14px!important;
+  margin:0!important;
+  border:1px solid rgba(210,173,108,.72)!important;
+  border-radius:12px!important;
+  background:rgba(116,27,53,.78)!important;
+  line-height:1.5!important;
+  overflow-wrap:anywhere!important;
+}
+.public-data-modal-content #publicTransactions *,
+.public-data-modal-content #publicTransactions .muted,
+.public-data-modal-content #publicTransactions small,
+.public-data-modal-content #publicTransactions p,
+.public-data-modal-content #publicTransactions label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+.public-data-modal-content #publicTransactions strong,
+.public-data-modal-content #publicTransactions b{
+  color:#f2d58f!important;
+  -webkit-text-fill-color:#f2d58f!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.4!important;
+}
+.public-data-modal-content #publicTransactions small,
+.public-data-modal-content #publicTransactions .muted{
+  opacity:.9!important;
+  font-size:11px!important;
+  font-weight:500!important;
+}
+.public-data-modal-content #publicTransactions input,
+.public-data-modal-content #publicTransactions select,
+.public-data-modal-content #publicTransactions textarea{
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  font-size:13px!important;
+}
+@media(max-width:480px){
+  .public-data-modal-content #publicTransactions{gap:8px!important;font-size:12px!important}
+  .public-data-modal-content #publicTransactions > *,
+  .public-data-modal-content #publicTransactions .record-item,
+  .public-data-modal-content #publicTransactions .cash-history-item{
+    padding:11px 12px!important;
+    border-radius:10px!important;
+  }
+  .public-data-modal-content #publicTransactions *,
+  .public-data-modal-content #publicTransactions .muted,
+  .public-data-modal-content #publicTransactions small,
+  .public-data-modal-content #publicTransactions p,
+  .public-data-modal-content #publicTransactions label{
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  .public-data-modal-content #publicTransactions small,
+  .public-data-modal-content #publicTransactions .muted{font-size:10px!important}
+}
