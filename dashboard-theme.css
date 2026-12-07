@@ -2663,3 +2663,41 @@ body>header#siteHeritageHeader{
   -webkit-text-fill-color:#ffffff!important;
   opacity:1!important;
 }
+
+
+/* PREVIEW: popup Data Anggota dengan teks putih pada latar burgundy. */
+.public-data-modal-card{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 58%,#5b172f 100%)!important;
+  border:1px solid #d2ad6c!important;
+}
+.public-data-modal-head{
+  background:linear-gradient(145deg,#32131e 0%,#4b1025 100%)!important;
+  color:#fff!important;
+  border-bottom:1px solid #d2ad6c!important;
+}
+.public-data-modal-head h2,
+.public-data-modal-head p,
+.public-data-modal-content,
+.public-data-modal-content *,
+.public-data-modal-card button,
+.public-data-modal-card label,
+.public-data-modal-card summary,
+.public-data-modal-card .muted,
+.public-data-modal-card strong,
+.public-data-modal-card span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.public-data-modal-content .record-item,
+.public-data-modal-content .member-card,
+.public-data-modal-content #publicMembers,
+.public-data-modal-content #publicTransactions,
+.public-data-modal-content>div,
+.public-data-modal-content details{
+  background:rgba(116,27,53,.72)!important;
+  border-color:#b88b58!important;
+}
+.public-data-modal-card button{
+  background:#741b35!important;
+  border:1px solid #d2ad6c!important;
+}
