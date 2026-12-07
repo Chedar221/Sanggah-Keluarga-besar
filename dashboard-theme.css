@@ -2609,3 +2609,34 @@ body>header#siteHeritageHeader{
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
 }
+
+
+/* PREVIEW REFINEMENT: kotak isi pengumuman juga burgundy; seluruh teks putih. */
+#publicPage #publicAnnouncements #publicAnnouncements,
+#publicPage #publicAnnouncements .listitem,
+#publicPage #publicAnnouncements > div{
+  background:linear-gradient(145deg,#4b1025 0%,#741b35 100%)!important;
+  background-color:#4b1025!important;
+  border:1px solid #d2ad6c!important;
+  border-radius:12px!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncements *,
+#publicPage #publicAnnouncements .listitem *,
+#publicPage #publicAnnouncements > div *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#publicPage #publicAnnouncements .listitem{
+  padding:13px!important;
+  margin:9px 0!important;
+}
+
+/* Finance: keep labels and supporting text white, but the three money amounts black. */
+#publicPage #publicFinanceCard #publicIncome,
+#publicPage #publicFinanceCard #publicExpense,
+#publicPage #publicFinanceCard #publicBalance{
+  color:#171717!important;
+  -webkit-text-fill-color:#171717!important;
+}
