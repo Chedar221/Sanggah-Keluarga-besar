@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Preview Kartu Anggota | SANGGAH GEDE PAN RENGEN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px 40px;background:#101110;color:#f5f1e7;font-family:Arial,sans-serif}
+.preview-wrap{width:min(100%,820px);margin:0 auto}
+.preview-heading{text-align:center;margin:0 0 8px;color:#f1d17a;font:700 20px Georgia,serif;letter-spacing:.4px}
+.preview-note{text-align:center;margin:0 auto 24px;max-width:560px;color:#c9c3b5;font-size:13px;line-height:1.6}
+.member-id-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);aspect-ratio:1.586/1;margin:14px auto 12px;padding:clamp(16px,3.2vw,28px);border-radius:22px;color:#f8f1df;background:radial-gradient(ellipse at 82% 12%,#c9a24a26 0 9%,transparent 32%),radial-gradient(ellipse at 8% 100%,#a77c2c20 0 14%,transparent 38%),linear-gradient(132deg,#080909 0%,#171817 48%,#050606 100%);box-shadow:0 16px 38px #0005;border:1px solid #c7a04a;display:flex;flex-direction:column;justify-content:space-between}
+.member-id-card:before{content:"";position:absolute;inset:8px;border:1px solid #d7b65c99;border-radius:16px;pointer-events:none;z-index:-1}
+.member-id-card:after{content:"";position:absolute;right:-70px;top:-105px;width:260px;height:260px;border:1px solid #d6b45b30;border-radius:50%;box-shadow:0 0 0 16px #d6b45b0b,0 0 0 34px #d6b45b08;pointer-events:none;z-index:-1}
+.member-card-top,.member-card-main,.member-card-bottom{position:relative;z-index:1}
+.member-card-top{display:flex;align-items:center;gap:12px}
+.member-card-logo{width:clamp(36px,7vw,54px);height:clamp(36px,7vw,54px);object-fit:contain;flex:none}
+.member-card-brand{min-width:0;flex:1}
+.member-card-brand strong{display:block;font:700 clamp(12px,2vw,19px)/1.2 Georgia,serif;letter-spacing:.7px;color:#f1d17a}
+.member-card-brand small{display:block;margin-top:5px;font-size:clamp(7px,1.1vw,10px);line-height:1.4;letter-spacing:1.35px;color:#d9c99e}
+.member-card-chip{padding:5px 10px;border:1px solid #d9b95f;border-radius:20px;color:#f1d17a;font-size:clamp(7px,1vw,9px);font-weight:800;letter-spacing:1px;background:#d0aa4510;white-space:nowrap}
+.member-card-main{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:0}
+.member-card-details{min-width:0;flex:1}
+.member-card-kicker{display:block;font-size:clamp(7px,1vw,10px);line-height:1.4;letter-spacing:1.6px;color:#d7b65e;font-weight:800}
+.member-card-details h3{font:700 clamp(18px,3.3vw,29px)/1.18 Georgia,serif;letter-spacing:.15px;margin:8px 0 6px;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 8px #000}
+.member-card-details>p{font-size:clamp(9px,1.5vw,13px);line-height:1.45;color:#d8d3c5;margin:0 0 14px}
+.member-card-fields{display:flex;gap:clamp(12px,2.5vw,22px);flex-wrap:wrap}
+.member-card-fields>div{min-width:0}
+.member-card-fields small{display:block;color:#d7b65e;font-size:clamp(7px,1vw,9px);line-height:1.35;letter-spacing:1.1px;margin-bottom:5px;font-weight:700}
+.member-card-fields b{display:block;font-size:clamp(9px,1.5vw,13px);line-height:1.35;color:#fff5d9;letter-spacing:.15px;overflow-wrap:anywhere}
+.member-card-qr{flex:0 0 clamp(72px,15vw,116px);width:clamp(72px,15vw,116px);text-align:center;background:#fff;padding:6px;border:1px solid #d7b65e;border-radius:10px;box-shadow:0 4px 14px #0005}
+.member-card-qr img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.member-card-qr small{display:block;color:#171717;font-size:clamp(6px,.9vw,8px);line-height:1.3;font-weight:900;letter-spacing:.45px;margin-top:5px}
+.member-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #c6a34b99;padding-top:9px;color:#e4c979;font-size:clamp(6px,1vw,9px);line-height:1.4;font-weight:800;letter-spacing:.75px}
+.member-card-bottom span:last-child{text-align:right}
+@media(max-width:430px){body{padding:18px 10px 30px}.member-id-card{border-radius:15px;padding:13px}.member-id-card:before{inset:6px;border-radius:11px}.member-card-top{gap:7px}.member-card-main{gap:9px}.member-card-fields{gap:9px}.member-card-details>p{margin-bottom:10px}.member-card-bottom{letter-spacing:0;gap:6px}}
+@media(max-width:350px){.member-card-qr{flex-basis:64px;width:64px}.member-card-brand strong{letter-spacing:.2px}.member-card-bottom{font-size:6px}}
+</style>
+</head>
+<body>
+<main class="preview-wrap">
+<h1 class="preview-heading">PREVIEW KARTU ANGGOTA</h1>
+<p class="preview-note">Pratinjau terpisah untuk merapikan tipografi dan jarak tulisan saja. Desain dasar, warna, logo, ornamen, bentuk kartu, dan susunan elemen tetap dipertahankan. Data di bawah adalah contoh tampilan.</p>
+<article class="member-id-card" aria-label="Contoh kartu anggota digital">
+<div class="member-card-top">
+<img class="member-card-logo" src="/logo-sanggah.svg" alt="Logo Sanggah Gede Pan Rengen">
+<div class="member-card-brand"><strong>SANGGAH GEDE PAN RENGEN</strong><small>SATU KELUARGA, SATU TUJUAN</small></div>
+<span class="member-card-chip">ANGGOTA</span>
+</div>
+<div class="member-card-main">
+<div class="member-card-details">
+<span class="member-card-kicker">IDENTITAS ANGGOTA KELUARGA</span>
+<h3>CONTOH NAMA ANGGOTA</h3>
+<p>Keluarga Besar Sanggah Gede Pan Rengen</p>
+<div class="member-card-fields">
+<div><small>NOMOR ANGGOTA</small><b>SGPR-0001</b></div>
+<div><small>KATEGORI</small><b>ANGGOTA KELUARGA</b></div>
+</div>
+</div>
+<div class="member-card-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=4&amp;data=PREVIEW-SGPR-0001" alt="Contoh QR Code"><small>SCAN UNTUK VERIFIKASI</small></div>
+</div>
+<div class="member-card-bottom"><span>KARTU ANGGOTA DIGITAL</span><span>TERDAFTAR DI DATABASE KELUARGA</span></div>
+</article>
+</main>
+</body>
+</html>
