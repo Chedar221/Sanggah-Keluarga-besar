@@ -1747,7 +1747,9 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
-  <link rel="stylesheet" href="/member-card-preview.css?v=3">\n  <style id="member-card-preview-v3">\n/* KARTU ANGGOTA — KONSEP MINIMALIS LUXURY BURGUNDY & GOLD */
+  <link rel="stylesheet" href="/member-card-preview.css?v=3">
+  <style id="member-card-preview-v3">
+/* KARTU ANGGOTA — KONSEP MINIMALIS LUXURY BURGUNDY & GOLD */
 .member-id-card{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   width:min(100%,760px)!important;aspect-ratio:1.586/1!important;
@@ -1801,7 +1803,8 @@ input::placeholder,textarea::placeholder{color:#888888!important}
  .member-card-fields{gap:11px!important}
  .member-card-qr{width:68px!important;padding:4px!important}
  .member-card-bottom{font-size:5.5px!important;letter-spacing:.3px!important}
-}\n  </style>
+}
+  </style>
 </head>
 <body>
 
@@ -3063,7 +3066,16 @@ async function openPaymentReceipt(kind,id) {
 
     const dateText = date ? new Date(date + 'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) : '-';
     const money = rupiah(amount);
-    const message = 'SANGGAH GEDE PAN RENGEN\\n' + title + '\\nNo. Nota: ' + receiptNo + '\\nTanggal: ' + dateText + '\\nDiterima dari: ' + payer + '\\nKeterangan: ' + item + (period ? '\\nPeriode: ' + period : '') + '\\nJumlah: ' + money + (note ? '\\nCatatan: ' + note : '') + '\\nTerima kasih.';
+    const message = 'SANGGAH GEDE PAN RENGEN\
+' + title + '\
+No. Nota: ' + receiptNo + '\
+Tanggal: ' + dateText + '\
+Diterima dari: ' + payer + '\
+Keterangan: ' + item + (period ? '\
+Periode: ' + period : '') + '\
+Jumlah: ' + money + (note ? '\
+Catatan: ' + note : '') + '\
+Terima kasih.';
 
     // Susun nota sebagai gambar bitmap bergaya printer thermal 80 mm.
     const width = 640;
@@ -3691,7 +3703,9 @@ async function createFamilyPushLink(memberId) {
     await familyPushRequest({action:'save_contact',member_id:memberId,phone:input.value});
     const result=await familyPushRequest({action:'create_link',member_id:memberId});
     const digits=String(result.phone).replace(/[^0-9]/g,'').replace(/^0/,'62');
-    const message='Om Swastyastu. Silakan aktifkan notifikasi resmi keluarga melalui tautan berikut agar menerima informasi upacara, ngayah, pengumuman, dan pemberitahuan keluarga di HP Anda: '+result.activationUrl+'\n\nTautan berlaku 7 hari dan hanya untuk aktivasi perangkat Anda.';
+    const message='Om Swastyastu. Silakan aktifkan notifikasi resmi keluarga melalui tautan berikut agar menerima informasi upacara, ngayah, pengumuman, dan pemberitahuan keluarga di HP Anda: '+result.activationUrl+'
+
+Tautan berlaku 7 hari dan hanya untuk aktivasi perangkat Anda.';
     window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(message),'_blank','noopener');
     toast('Tautan aktivasi dibuat. Lanjutkan kirim melalui WhatsApp.');
   } catch(error) {toast('Gagal membuat tautan: '+error.message);}
@@ -4958,8 +4972,10 @@ async function startNewChat() {
     toast('Belum ada akun anggota lain. Setiap anggota perlu akun login sendiri.');
     return;
   }
-  const options = others.map((p,i)=> (i+1)+'. '+p.full_name).join('\n');
-  const answer = prompt('Pilih nomor anggota untuk chat pribadi:\n'+options);
+  const options = others.map((p,i)=> (i+1)+'. '+p.full_name).join('
+');
+  const answer = prompt('Pilih nomor anggota untuk chat pribadi:
+'+options);
   if (answer===null) return;
   const person=others[Number(answer)-1];
   if (!person) { toast('Pilihan tidak valid.'); return; }
@@ -4979,8 +4995,10 @@ async function createFamilyGroup() {
   if (error) { toast('Daftar anggota gagal dimuat: '+error.message); return; }
   let chosen=[];
   if (people && people.length) {
-    const list=people.map((p,i)=>(i+1)+'. '+p.full_name).join('\n');
-    const answer=prompt('Masukkan nomor anggota dipisahkan koma. Kosongkan untuk grup pribadi dulu.\n'+list,'');
+    const list=people.map((p,i)=>(i+1)+'. '+p.full_name).join('
+');
+    const answer=prompt('Masukkan nomor anggota dipisahkan koma. Kosongkan untuk grup pribadi dulu.
+'+list,'');
     if (answer===null) return;
     chosen=answer.trim()?answer.split(',').map(x=>people[Number(x.trim())-1]).filter(Boolean):[];
   }
@@ -5802,7 +5820,8 @@ async function editRecord(table, id) {
   for (const [column, label, type] of fields) {
     const oldValue = data[column] ?? '';
     const answer = prompt(
-      'Edit ' + label + '\nKosongkan jika ingin mengosongkan nilai:',
+      'Edit ' + label + '
+Kosongkan jika ingin mengosongkan nilai:',
       String(oldValue)
     );
 
@@ -5865,7 +5884,8 @@ async function deleteRecord(table, id) {
   }
 
   const approved = confirm(
-    'Yakin ingin menghapus data ini?\nData yang sudah dihapus tidak dapat dikembalikan.'
+    'Yakin ingin menghapus data ini?
+Data yang sudah dihapus tidak dapat dikembalikan.'
   );
 
   if (!approved) return;
