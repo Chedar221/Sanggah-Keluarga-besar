@@ -1705,6 +1705,46 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .record-item{border-radius:12px !important}
 .committee-row{background:linear-gradient(145deg,#4b1224,#702039) !important}
 
+
+/* PREVIEW KARTU ANGGOTA — BURGUNDY PURA BALI */
+.member-id-card{
+  background:
+    radial-gradient(ellipse at 50% 48%,#8f3340 0%,#70212f 38%,transparent 72%),
+    linear-gradient(135deg,#3b0915 0%,#651b2b 46%,#3b0915 100%) !important;
+  border:2px solid #d9b65d !important;
+  box-shadow:inset 0 0 0 4px #4b1020,inset 0 0 0 5px #d9b65d88,0 18px 42px #0007 !important;
+}
+.member-id-card:before{
+  inset:9px !important;border:1px solid #e4c875 !important;border-radius:15px !important;
+  background:repeating-linear-gradient(45deg,transparent 0 18px,#e7c76a08 19px 20px) !important;
+}
+.member-id-card:after{
+  content:"" !important;position:absolute !important;inset:auto 50% 22% auto !important;
+  transform:translateX(50%) !important;width:230px !important;height:170px !important;
+  border:1px solid #e5c66b35 !important;border-bottom:0 !important;border-radius:120px 120px 0 0 !important;
+  box-shadow:0 0 0 9px #e5c66b0c,0 0 0 19px #e5c66b08,0 0 0 31px #e5c66b06 !important;
+  pointer-events:none !important;z-index:0 !important;
+}
+.member-card-top,.member-card-main,.member-card-bottom{z-index:2 !important}
+.member-card-logo{width:clamp(42px,8vw,62px) !important;height:clamp(42px,8vw,62px) !important;object-fit:contain !important;filter:drop-shadow(0 2px 7px #16040a) !important}
+.member-card-brand strong{color:#f6dfa0 !important;text-shadow:0 1px 8px #25050c !important;letter-spacing:.9px !important}
+.member-card-brand small{color:#f0dcae !important}
+.member-card-chip{background:#d7b65b18 !important;border-color:#e4c875 !important;color:#ffe9a9 !important}
+.member-card-kicker,.member-card-fields small{color:#f1d17b !important}
+.member-card-details h3{color:#fffaf0 !important;text-shadow:0 2px 9px #26050c !important}
+.member-card-details>p{color:#f2dfd0 !important}
+.member-card-fields b{color:#fff5dc !important}
+.member-card-bottom{border-top-color:#dfbd69 !important;color:#f5dc97 !important}
+@media(max-width:520px){
+ .member-id-card{border-radius:17px !important;padding:15px !important}
+ .member-card-top{gap:8px !important}
+ .member-card-brand strong{font-size:clamp(10px,3vw,14px) !important}
+ .member-card-brand small{font-size:7px !important;letter-spacing:.7px !important}
+ .member-card-chip{padding:4px 6px !important}
+ .member-card-fields{gap:10px !important}
+ .member-card-bottom{font-size:6px !important;letter-spacing:.35px !important}
+}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
