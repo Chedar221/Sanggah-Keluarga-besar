@@ -1,59 +1,55 @@
-/* PREVIEW KARTU ANGGOTA — file dimuat paling akhir agar tidak tertimpa tema lain */
+/* KARTU ANGGOTA — KONSEP MINIMALIS LUXURY BURGUNDY & GOLD */
 .member-id-card{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
   width:min(100%,760px)!important;aspect-ratio:1.586/1!important;
-  margin:14px auto 12px!important;padding:clamp(16px,3.2vw,28px)!important;
+  margin:14px auto 12px!important;padding:clamp(17px,3.4vw,30px)!important;
   display:flex!important;flex-direction:column!important;justify-content:space-between!important;
-  color:#fff8e8!important;
-  background:
-    radial-gradient(ellipse at 50% 55%,#913746 0%,#702334 43%,transparent 75%),
-    linear-gradient(135deg,#350813 0%,#681b2c 48%,#3b0916 100%)!important;
-  border:2px solid #e0bf68!important;border-radius:22px!important;
-  box-shadow:inset 0 0 0 5px #4b1020,inset 0 0 0 6px #e0bf6855,0 16px 38px #0006!important;
+  color:#fff8eb!important;background:linear-gradient(118deg,#3a0917 0%,#541326 52%,#3e0b19 100%)!important;
+  border:1.5px solid #d8b96d!important;border-radius:18px!important;
+  box-shadow:inset 0 0 0 4px #3a0917,inset 0 0 0 5px #d8b96d66,0 14px 34px #0005!important;
 }
 .member-id-card:before{
   content:""!important;position:absolute!important;inset:9px!important;z-index:0!important;
-  border:1px solid #e8cb7b!important;border-radius:15px!important;pointer-events:none!important;
-  background:repeating-linear-gradient(45deg,transparent 0 20px,#f0d68b08 21px 22px)!important;
+  border:1px solid #d8b96d77!important;border-radius:11px!important;pointer-events:none!important;
 }
 .member-id-card:after{
   content:""!important;position:absolute!important;z-index:0!important;
-  width:245px!important;height:180px!important;left:50%!important;right:auto!important;
-  top:auto!important;bottom:18%!important;transform:translateX(-50%)!important;
-  border:1px solid #e8cb7b40!important;border-bottom:0!important;
-  border-radius:125px 125px 0 0!important;
-  box-shadow:0 0 0 10px #e8cb7b0c,0 0 0 22px #e8cb7b09,0 0 0 36px #e8cb7b07!important;
-  pointer-events:none!important;
+  width:48%!important;height:100%!important;right:0!important;top:0!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none' stroke='%23e3c77f' stroke-opacity='.18' stroke-width='3'%3E%3Cpath d='M205 286V112l-24 15V91l24-17 24 17v36l-24-15M170 286V142l-34 22V111l34-22 35 22M240 286V142l34 22V111l-34-22-35 22M118 286V182l-25 16v-35l25-17 25 17v35M292 286V182l25 16v-35l-25-17-25 17v35M84 286h232M102 198h34M266 198h34M145 164h28M227 164h28M180 112h50M190 91l15-11 15 11M136 142l34-21M274 142l-34-21'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right bottom!important;background-size:contain!important;
+  opacity:1!important;pointer-events:none!important;
 }
 .member-card-top,.member-card-main,.member-card-bottom{position:relative!important;z-index:2!important}
 .member-card-top{display:flex!important;align-items:center!important;gap:12px!important}
-.member-card-logo{display:block!important;width:clamp(48px,8vw,66px)!important;height:clamp(48px,8vw,66px)!important;flex:0 0 auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;filter:drop-shadow(0 2px 7px #18040a)!important}
+.member-card-logo{display:block!important;width:clamp(43px,7vw,58px)!important;height:clamp(43px,7vw,58px)!important;flex:0 0 auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;filter:drop-shadow(0 1px 4px #18040a)!important}
 .member-card-brand{min-width:0!important;flex:1!important}
-.member-card-brand strong{display:block!important;color:#ffe9ad!important;font:700 clamp(12px,2vw,19px) Georgia,serif!important;letter-spacing:.8px!important;text-shadow:0 2px 8px #26050d!important}
-.member-card-brand small{display:block!important;margin-top:4px!important;color:#f4dfb2!important;font-size:clamp(7px,1.1vw,10px)!important;letter-spacing:1.2px!important}
-.member-card-chip{padding:6px 10px!important;border:1px solid #e8cb7b!important;border-radius:20px!important;background:#e8cb7b18!important;color:#ffedb9!important;font-size:clamp(7px,1vw,9px)!important;font-weight:800!important;letter-spacing:1px!important}
+.member-card-brand strong{display:block!important;color:#f3dda4!important;font:700 clamp(12px,2vw,18px) Georgia,serif!important;letter-spacing:1px!important;text-shadow:0 1px 5px #25050c!important}
+.member-card-brand small{display:block!important;margin-top:4px!important;color:#e5d2ae!important;font-size:clamp(7px,1vw,9px)!important;letter-spacing:1.4px!important}
+.member-card-chip{padding:5px 9px!important;border:1px solid #d8b96d!important;border-radius:3px!important;background:transparent!important;color:#f0d99e!important;font-size:clamp(7px,.9vw,8px)!important;font-weight:800!important;letter-spacing:1.3px!important}
 .member-card-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:0!important}
 .member-card-details{min-width:0!important;flex:1!important}
-.member-card-kicker,.member-card-fields small{color:#f5d783!important}
-.member-card-kicker{font-size:clamp(7px,1vw,10px)!important;letter-spacing:1.5px!important;font-weight:800!important}
-.member-card-details h3{margin:7px 0 4px!important;color:#fffaf0!important;font:700 clamp(18px,3.3vw,29px) Georgia,serif!important;line-height:1.12!important;text-shadow:0 2px 9px #26050c!important;overflow-wrap:anywhere!important}
-.member-card-details>p{color:#f3dfd4!important}
-.member-card-fields b{color:#fff6df!important}
-.member-card-qr{position:relative!important;z-index:3!important;flex:0 0 auto!important;padding:7px!important;border:1px solid #e4c875!important;border-radius:10px!important;background:#fff!important}
-.member-card-qr img{display:block!important;width:clamp(70px,12vw,100px)!important;height:clamp(70px,12vw,100px)!important;object-fit:contain!important}
-.member-card-qr small{display:block!important;margin-top:4px!important;color:#5b1726!important;font-size:6px!important;text-align:center!important}
-.member-card-bottom{display:flex!important;justify-content:space-between!important;gap:8px!important;padding-top:9px!important;border-top:1px solid #dfbd69!important;color:#f5dc97!important;font-size:clamp(6px,.9vw,9px)!important;letter-spacing:.6px!important}
+.member-card-kicker,.member-card-fields small{color:#d8b96d!important}
+.member-card-kicker{font-size:clamp(7px,.95vw,9px)!important;letter-spacing:1.8px!important;font-weight:800!important}
+.member-card-details h3{margin:8px 0 5px!important;color:#fffaf0!important;font:700 clamp(19px,3.2vw,28px) Georgia,serif!important;line-height:1.12!important;letter-spacing:.2px!important;text-shadow:0 1px 5px #26050c!important;overflow-wrap:anywhere!important}
+.member-card-details>p{color:#e6d8cf!important;font-size:clamp(9px,1.3vw,12px)!important}
+.member-card-fields{display:flex!important;gap:20px!important;flex-wrap:wrap!important}
+.member-card-fields small{display:block!important;font-size:clamp(7px,.9vw,8px)!important;letter-spacing:1.2px!important;margin-bottom:4px!important}
+.member-card-fields b{color:#fff3d9!important;font-size:clamp(9px,1.35vw,12px)!important}
+.member-card-qr{position:relative!important;z-index:3!important;flex:0 0 auto!important;width:clamp(76px,13vw,104px)!important;padding:6px!important;border:1px solid #d8b96d!important;border-radius:5px!important;background:#fff!important;box-shadow:0 3px 10px #16040a55!important}
+.member-card-qr img{display:block!important;width:100%!important;aspect-ratio:1!important;object-fit:contain!important}
+.member-card-qr small{display:block!important;margin-top:4px!important;color:#541326!important;font-size:6px!important;text-align:center!important;letter-spacing:.4px!important}
+.member-card-bottom{display:flex!important;justify-content:space-between!important;gap:8px!important;padding-top:8px!important;border-top:1px solid #d8b96d88!important;color:#e8d39f!important;font-size:clamp(6px,.85vw,8px)!important;letter-spacing:.8px!important;font-weight:700!important}
 .member-card-photo,.member-card-photo-frame,.member-card-avatar{display:none!important}
 @media(max-width:520px){
- .member-id-card{border-radius:17px!important;padding:15px!important}
+ .member-id-card{border-radius:15px!important;padding:15px!important}
+ .member-id-card:after{width:53%!important;opacity:.8!important}
  .member-card-top{gap:8px!important}
- .member-card-logo{width:43px!important;height:43px!important}
- .member-card-brand strong{font-size:clamp(10px,3vw,14px)!important}
- .member-card-brand small{font-size:7px!important;letter-spacing:.6px!important}
- .member-card-chip{padding:4px 6px!important}
+ .member-card-logo{width:41px!important;height:41px!important}
+ .member-card-brand strong{font-size:clamp(10px,3vw,13px)!important;letter-spacing:.6px!important}
+ .member-card-brand small{font-size:6px!important;letter-spacing:.8px!important}
+ .member-card-chip{padding:4px 6px!important;letter-spacing:.8px!important}
  .member-card-main{gap:8px!important}
- .member-card-fields{gap:10px!important}
- .member-card-qr{padding:5px!important}
- .member-card-qr img{width:64px!important;height:64px!important}
- .member-card-bottom{font-size:6px!important;letter-spacing:.25px!important}
+ .member-card-fields{gap:11px!important}
+ .member-card-qr{width:68px!important;padding:4px!important}
+ .member-card-bottom{font-size:5.5px!important;letter-spacing:.3px!important}
 }
