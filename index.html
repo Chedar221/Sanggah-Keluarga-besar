@@ -5397,7 +5397,7 @@ function closePublicMemberCard() {
   document.body.style.overflow = $('publicDataModal')?.classList.contains('open') ? 'hidden' : '';
 }
 
-async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPublicView = false) {
+async async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPublicView = false) {
   const target = $(targetId);
   if (!target || !sb) return;
   target.innerHTML = '<p class="muted">Menyiapkan kartu anggota...</p>';
