@@ -1,0 +1,59 @@
+/* PREVIEW KARTU ANGGOTA — file dimuat paling akhir agar tidak tertimpa tema lain */
+.member-id-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  width:min(100%,760px)!important;aspect-ratio:1.586/1!important;
+  margin:14px auto 12px!important;padding:clamp(16px,3.2vw,28px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+  color:#fff8e8!important;
+  background:
+    radial-gradient(ellipse at 50% 55%,#913746 0%,#702334 43%,transparent 75%),
+    linear-gradient(135deg,#350813 0%,#681b2c 48%,#3b0916 100%)!important;
+  border:2px solid #e0bf68!important;border-radius:22px!important;
+  box-shadow:inset 0 0 0 5px #4b1020,inset 0 0 0 6px #e0bf6855,0 16px 38px #0006!important;
+}
+.member-id-card:before{
+  content:""!important;position:absolute!important;inset:9px!important;z-index:0!important;
+  border:1px solid #e8cb7b!important;border-radius:15px!important;pointer-events:none!important;
+  background:repeating-linear-gradient(45deg,transparent 0 20px,#f0d68b08 21px 22px)!important;
+}
+.member-id-card:after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  width:245px!important;height:180px!important;left:50%!important;right:auto!important;
+  top:auto!important;bottom:18%!important;transform:translateX(-50%)!important;
+  border:1px solid #e8cb7b40!important;border-bottom:0!important;
+  border-radius:125px 125px 0 0!important;
+  box-shadow:0 0 0 10px #e8cb7b0c,0 0 0 22px #e8cb7b09,0 0 0 36px #e8cb7b07!important;
+  pointer-events:none!important;
+}
+.member-card-top,.member-card-main,.member-card-bottom{position:relative!important;z-index:2!important}
+.member-card-top{display:flex!important;align-items:center!important;gap:12px!important}
+.member-card-logo{display:block!important;width:clamp(48px,8vw,66px)!important;height:clamp(48px,8vw,66px)!important;flex:0 0 auto!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;filter:drop-shadow(0 2px 7px #18040a)!important}
+.member-card-brand{min-width:0!important;flex:1!important}
+.member-card-brand strong{display:block!important;color:#ffe9ad!important;font:700 clamp(12px,2vw,19px) Georgia,serif!important;letter-spacing:.8px!important;text-shadow:0 2px 8px #26050d!important}
+.member-card-brand small{display:block!important;margin-top:4px!important;color:#f4dfb2!important;font-size:clamp(7px,1.1vw,10px)!important;letter-spacing:1.2px!important}
+.member-card-chip{padding:6px 10px!important;border:1px solid #e8cb7b!important;border-radius:20px!important;background:#e8cb7b18!important;color:#ffedb9!important;font-size:clamp(7px,1vw,9px)!important;font-weight:800!important;letter-spacing:1px!important}
+.member-card-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;min-height:0!important}
+.member-card-details{min-width:0!important;flex:1!important}
+.member-card-kicker,.member-card-fields small{color:#f5d783!important}
+.member-card-kicker{font-size:clamp(7px,1vw,10px)!important;letter-spacing:1.5px!important;font-weight:800!important}
+.member-card-details h3{margin:7px 0 4px!important;color:#fffaf0!important;font:700 clamp(18px,3.3vw,29px) Georgia,serif!important;line-height:1.12!important;text-shadow:0 2px 9px #26050c!important;overflow-wrap:anywhere!important}
+.member-card-details>p{color:#f3dfd4!important}
+.member-card-fields b{color:#fff6df!important}
+.member-card-qr{position:relative!important;z-index:3!important;flex:0 0 auto!important;padding:7px!important;border:1px solid #e4c875!important;border-radius:10px!important;background:#fff!important}
+.member-card-qr img{display:block!important;width:clamp(70px,12vw,100px)!important;height:clamp(70px,12vw,100px)!important;object-fit:contain!important}
+.member-card-qr small{display:block!important;margin-top:4px!important;color:#5b1726!important;font-size:6px!important;text-align:center!important}
+.member-card-bottom{display:flex!important;justify-content:space-between!important;gap:8px!important;padding-top:9px!important;border-top:1px solid #dfbd69!important;color:#f5dc97!important;font-size:clamp(6px,.9vw,9px)!important;letter-spacing:.6px!important}
+.member-card-photo,.member-card-photo-frame,.member-card-avatar{display:none!important}
+@media(max-width:520px){
+ .member-id-card{border-radius:17px!important;padding:15px!important}
+ .member-card-top{gap:8px!important}
+ .member-card-logo{width:43px!important;height:43px!important}
+ .member-card-brand strong{font-size:clamp(10px,3vw,14px)!important}
+ .member-card-brand small{font-size:7px!important;letter-spacing:.6px!important}
+ .member-card-chip{padding:4px 6px!important}
+ .member-card-main{gap:8px!important}
+ .member-card-fields{gap:10px!important}
+ .member-card-qr{padding:5px!important}
+ .member-card-qr img{width:64px!important;height:64px!important}
+ .member-card-bottom{font-size:6px!important;letter-spacing:.25px!important}
+}
