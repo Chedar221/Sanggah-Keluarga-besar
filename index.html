@@ -1707,72 +1707,6 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
-  <style id="member-card-preview-theme">
-.member-id-card{
-  width:min(100%,760px);aspect-ratio:1.586/1;padding:clamp(14px,2.8vw,24px);
-  color:#fff8eb;border:1px solid #d8b45c;border-radius:20px;
-  background:
-    radial-gradient(ellipse at 92% 18%,rgba(236,190,100,.22),transparent 34%),
-    radial-gradient(ellipse at 80% 100%,rgba(236,190,100,.12),transparent 38%),
-    linear-gradient(115deg,#36070f 0%,#5a101d 54%,#26050c 100%);
-  box-shadow:0 18px 42px rgba(0,0,0,.3);display:flex;flex-direction:column;justify-content:space-between;
-}
-.member-id-card:before{inset:7px;border:1px solid rgba(230,190,100,.55);border-radius:14px}
-.member-id-card:after{right:-45px;top:-55px;width:230px;height:230px;border-color:rgba(237,196,112,.22);box-shadow:0 0 0 14px rgba(237,196,112,.07),0 0 0 30px rgba(237,196,112,.04)}
-.member-card-top{gap:11px}
-.member-card-logo{width:clamp(42px,7vw,58px);height:clamp(42px,7vw,58px);border-radius:0;filter:drop-shadow(0 2px 5px #0008)}
-.member-card-brand strong{color:#f7d98b;font-size:clamp(12px,2.1vw,19px);letter-spacing:.8px}
-.member-card-brand small{color:#f4e4c5;letter-spacing:1.1px}
-.member-card-chip{color:#f8df9c;border-color:#d8b45c;background:#d8b45c18}
-.member-card-main{flex-direction:row-reverse;align-items:center;gap:clamp(10px,2vw,22px)}
-.member-card-details{flex:1}
-.member-card-kicker{color:#f0c96e}
-.member-card-details h3{color:#fff!important;font-size:clamp(17px,3vw,27px)}
-.member-card-details>p{color:#f3e4d0}
-.member-card-fields{gap:clamp(10px,2vw,22px)}
-.member-card-fields small{color:#e9c36e}
-.member-card-fields b{color:#fff8e9}
-.member-card-qr{flex:0 0 clamp(82px,17vw,132px);width:clamp(82px,17vw,132px);padding:7px;border:2px solid #d9b65e;border-radius:12px;background:#fff}
-.member-card-qr small{color:#4b1018;font-size:clamp(6px,.95vw,9px);letter-spacing:.4px}
-.member-card-bottom{border-top:1px solid rgba(222,183,96,.7);color:#f4d88f;letter-spacing:.8px}
-.member-card-note{color:var(--muted)}
-@media(max-width:430px){
- .member-id-card{padding:12px;border-radius:14px}
- .member-card-logo{width:36px;height:36px}
- .member-card-main{gap:8px}
- .member-card-qr{flex-basis:76px;width:76px;padding:5px}
- .member-card-fields{gap:8px}
- .member-card-bottom{font-size:6px}
-}
-</style>
-
-<style id="member-card-temple-finish">
-/* Penyempurnaan visual kartu anggota: siluet pura Bali halus, tanpa aset eksternal. */
-.member-id-card{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:
-    radial-gradient(ellipse at 82% 18%,rgba(236,190,100,.18),transparent 34%),
-    linear-gradient(125deg,#3b0917 0%,#64172d 52%,#350915 100%)!important;
-}
-.member-id-card:after{
-  content:""!important;position:absolute!important;inset:0!important;right:0!important;top:0!important;
-  width:auto!important;height:auto!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;opacity:.17!important;pointer-events:none!important;z-index:0!important;
-  background-repeat:no-repeat!important;background-position:right 48%!important;background-size:78% 112%!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 420' fill='none' stroke='%23e9c875' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M70 370h480M115 350h390M155 330h310M190 310h240M220 290h180M250 270h120'/%3E%3Cpath d='M180 350V205h260v145M155 205h310l-35-35H190zM205 170l105-90 105 90M250 170l60-58 60 58M275 350V250h70v100M295 250v-35h30v35M90 350V245l35-30 35 30v105M460 350V245l35-30 35 30v105M110 215l15-35 15 35M480 215l15-35 15 35'/%3E%3Cpath d='M310 80V35m-18 25 18-25 18 25'/%3E%3C/svg%3E")!important;
-}
-.member-card-top,.member-card-main,.member-card-bottom{position:relative!important;z-index:1!important}
-.member-card-main{display:flex!important;flex-direction:row!important;align-items:center!important;gap:clamp(10px,2vw,22px)!important}
-.member-card-qr{order:2!important}
-.member-card-details{order:1!important;min-width:0!important}
-.member-card-brand strong{letter-spacing:.7px!important}
-.member-card-details h3{letter-spacing:.2px!important}
-@media(max-width:430px){
- .member-id-card{background-size:cover!important}
- .member-card-main{gap:8px!important}
-}
-</style>
-
 </head>
 <body>
 
@@ -5395,12 +5329,11 @@ async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPub
     <div class="member-card-print-wrap">
       <article class="member-id-card" id="memberCardPrint">
         <div class="member-card-top">
-          <img class="member-card-logo" src="/logo-sanggah.svg" alt="Logo asli Sanggah Gede Pan Rengen">
-          <div class="member-card-brand"><strong>SANGGAH GEDE PAN RENGEN</strong><small>KELUARGA BESAR · SATU KELUARGA, SATU TUJUAN</small></div>
-          <span class="member-card-chip">KARTU ANGGOTA</span>
+          <img class="member-card-logo" src="/logo-sanggah.svg" alt="Logo Sanggah Gede Pan Rengen">
+          <div class="member-card-brand"><strong>SANGGAH GEDE PAN RENGEN</strong><small>SATU KELUARGA, SATU TUJUAN</small></div>
+          <span class="member-card-chip">ANGGOTA</span>
         </div>
         <div class="member-card-main">
-          <div class="member-card-qr"><img src="${esc(qrUrl)}" alt="QR Code verifikasi kartu"><small>VERIFIKASI DATA ANGGOTA</small></div>
           <div class="member-card-details">
             <span class="member-card-kicker">IDENTITAS ANGGOTA KELUARGA</span>
             <h3>${esc(member.full_name || 'Nama anggota')}</h3>
@@ -5410,8 +5343,9 @@ async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPub
               <div><small>KATEGORI</small><b>${esc(memberCardCategory(member))}</b></div>
             </div>
           </div>
+          <div class="member-card-qr"><img src="${esc(qrUrl)}" alt="QR Code verifikasi kartu"><small>SCAN UNTUK VERIFIKASI</small></div>
         </div>
-        <div class="member-card-bottom"><span>KARTU ANGGOTA DIGITAL</span><span>SCAN QR UNTUK CEK KEABSAHAN</span></div>
+        <div class="member-card-bottom"><span>KARTU ANGGOTA DIGITAL</span><span>TERDAFTAR DI DATABASE KELUARGA</span></div>
       </article>
       <div class="actions no-print" style="justify-content:center;margin-top:12px">
         <button type="button" onclick="downloadMemberCardPdf()">Cetak / Simpan PDF</button>
