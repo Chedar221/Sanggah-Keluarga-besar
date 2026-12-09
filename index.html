@@ -1745,6 +1745,34 @@ input::placeholder,textarea::placeholder{color:#888888!important}
  .member-card-bottom{font-size:6px}
 }
 </style>
+
+<style id="member-card-temple-finish">
+/* Penyempurnaan visual kartu anggota: siluet pura Bali halus, tanpa aset eksternal. */
+.member-id-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(236,190,100,.18),transparent 34%),
+    linear-gradient(125deg,#3b0917 0%,#64172d 52%,#350915 100%)!important;
+}
+.member-id-card:after{
+  content:""!important;position:absolute!important;inset:0!important;right:0!important;top:0!important;
+  width:auto!important;height:auto!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;opacity:.17!important;pointer-events:none!important;z-index:0!important;
+  background-repeat:no-repeat!important;background-position:right 48%!important;background-size:78% 112%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 420' fill='none' stroke='%23e9c875' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M70 370h480M115 350h390M155 330h310M190 310h240M220 290h180M250 270h120'/%3E%3Cpath d='M180 350V205h260v145M155 205h310l-35-35H190zM205 170l105-90 105 90M250 170l60-58 60 58M275 350V250h70v100M295 250v-35h30v35M90 350V245l35-30 35 30v105M460 350V245l35-30 35 30v105M110 215l15-35 15 35M480 215l15-35 15 35'/%3E%3Cpath d='M310 80V35m-18 25 18-25 18 25'/%3E%3C/svg%3E")!important;
+}
+.member-card-top,.member-card-main,.member-card-bottom{position:relative!important;z-index:1!important}
+.member-card-main{display:flex!important;flex-direction:row!important;align-items:center!important;gap:clamp(10px,2vw,22px)!important}
+.member-card-qr{order:2!important}
+.member-card-details{order:1!important;min-width:0!important}
+.member-card-brand strong{letter-spacing:.7px!important}
+.member-card-details h3{letter-spacing:.2px!important}
+@media(max-width:430px){
+ .member-id-card{background-size:cover!important}
+ .member-card-main{gap:8px!important}
+}
+</style>
+
 </head>
 <body>
 
