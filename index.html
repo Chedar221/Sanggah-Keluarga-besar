@@ -319,15 +319,7 @@ button.danger{background:#fff0ee;color:#a83d35;box-shadow:none}
 .welcome-card h2{font-family:Georgia,serif;font-size:clamp(21px,3vw,28px);color:#124b2b;margin-bottom:5px}
 .welcome-card p{font-size:13px;margin:0 0 16px}
 .homepage-action-buttons{max-width:1160px}
-.homepage-action-buttons::before{
-  content:"";position:fixed;left:50%;right:auto;bottom:0;
-  transform:translateX(-50%);width:100vw;height:calc(112px + env(safe-area-inset-bottom));
-  z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(31,4,15,0) 0%,rgba(48,7,23,.72) 32%,rgba(35,4,16,.96) 100%);
-  border-top:1px solid rgba(218,177,75,.18);
-  box-shadow:0 -10px 32px rgba(20,2,10,.2);
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
-}
+/* Removed extra background above the floating buttons. */
 .homepage-action-buttons .chat-entry-button{background:#c49b17;color:#fff;border:1px solid #b18a0c;box-shadow:0 3px 8px #82630e22}
 /* BERANDA: sembunyikan teks sambutan, pertahankan tombol akses cepat */
 #publicPage>.welcome-card{background:transparent;border:0;box-shadow:none;padding:0;overflow:visible}
@@ -1717,17 +1709,16 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 
 /* Full-width fixed footer backdrop: reaches the phone's bottom edge */
 body::after{
-  content:"";position:fixed;left:0;right:0;bottom:0;
-  width:100%;height:calc(126px + env(safe-area-inset-bottom));
+  content:"";position:fixed;left:0;right:0;bottom:0;width:100%;
+  height:calc(82px + env(safe-area-inset-bottom));
   z-index:1099;pointer-events:none;
-  background:linear-gradient(180deg,
-    rgba(45,7,21,0) 0%,
-    rgba(55,8,25,.72) 24%,
-    rgba(57,9,27,.96) 58%,
-    #39091b 100%);
-  border-top:1px solid rgba(224,184,63,.2);
-  box-shadow:0 -8px 24px rgba(20,2,10,.22);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,rgba(57,9,27,.9) 0%,#39091b 28%,#39091b 100%);
+  border-top:1px solid rgba(224,184,63,.14);
+  box-shadow:0 -5px 16px rgba(20,2,10,.16);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+@media(min-width:601px){
+ body::after{height:calc(116px + env(safe-area-inset-bottom))}
 }
 body:has(#publicPage.hidden)::after{display:none}
 /* PREVIEW: SIX FLOATING BUTTONS — FULL BOTTOM, NO CLIPPING */
