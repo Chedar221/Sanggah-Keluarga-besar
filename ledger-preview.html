@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f5f8">
+<title>Preview Ledger — SANGGAH GEDE PAN RENGEN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+:root{--paper:#f3f5f8;--paper2:#fff;--ink:#14213d;--muted:#657084;--accent:#7a1f2b;--rule:#cbd1da;--soft:#e8ebf0;--serif:'Newsreader',Georgia,serif;--sans:'IBM Plex Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+.topline{height:6px;background:var(--accent)}header{border-bottom:1px solid var(--ink);background:var(--paper)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 14px}
+.brand{display:flex;align-items:center;gap:13px}.seal{width:48px;height:48px;object-fit:contain}.brand small{display:block;font-size:9px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:700}.brand strong{display:block;font:600 23px/1 var(--serif);letter-spacing:-.03em}
+.edition{text-align:right;font:italic 13px var(--serif);color:var(--muted)}
+nav{display:flex;gap:25px;border-top:1px solid var(--rule);padding:10px 0;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;overflow:auto;white-space:nowrap}
+nav a:hover{color:var(--accent)}
+.ticker{display:flex;align-items:center;gap:16px;padding:11px 0;border-bottom:3px double var(--ink);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.ticker b{color:var(--accent)}.ticker span{color:var(--muted)}
+main{padding:32px 0 50px}.kicker{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:center;padding:18px 0 32px;border-bottom:1px solid var(--ink)}
+h1{font:500 clamp(42px,7vw,76px)/.98 var(--serif);letter-spacing:-.045em;margin:13px 0 17px;max-width:700px}
+.lede{font:400 19px/1.5 var(--serif);color:#46516a;max-width:620px;margin:0}
+.hero-art{min-height:275px;background:linear-gradient(145deg,#e5e9ef,#f8f9fb);border:1px solid var(--rule);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #9da8b8;border-radius:50%;width:220px;height:220px}
+.hero-art:after{width:165px;height:165px}
+.hero-art img{z-index:1;width:115px;height:115px;object-fit:contain;filter:drop-shadow(0 8px 10px #14213d18)}
+.hero-caption{position:absolute;bottom:12px;left:14px;right:14px;text-align:center;font:italic 13px var(--serif);color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:30px 0 17px}
+.section-head h2{font:500 29px/1 var(--serif);margin:0}.section-head span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.column{padding:0 20px;border-left:1px solid var(--rule)}.column:first-child{padding-left:0;border:0}.column:last-child{padding-right:0}
+.column h3{font:500 22px var(--serif);margin:4px 0 8px}.column p{font-size:13px;color:#4c586d;margin:0 0 10px}
+.dropcap:first-letter{float:left;font:500 49px/.8 var(--serif);color:var(--accent);padding:5px 7px 0 0}
+.index-list{list-style:none;padding:0;margin:0}.index-list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:13px}.index-list b{font:italic 16px var(--serif);color:var(--accent)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.person{border-top:3px solid var(--ink);padding:13px 0}.portrait{height:125px;background:linear-gradient(145deg,#e3e7ed,#f9fafb);display:grid;place-items:center;margin-bottom:12px;color:#8a94a4;font:italic 13px var(--serif)}
+.person small{color:var(--accent);font-size:9px;font-weight:700;letter-spacing:.16em}.person h3{font:500 21px var(--serif);margin:4px 0}
+.rotation{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink);background:var(--paper2)}
+.rotation article{padding:20px 22px}.rotation article+article{border-left:1px solid var(--ink)}
+.rotation h3{font:500 24px var(--serif);margin:4px 0 12px}.rotation p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.rotation ol{padding-left:20px;margin:0;font-size:13px}.rotation li{padding:4px 0}
+.note{background:#eceff3;border-left:3px solid var(--accent);padding:12px 15px;font-size:11px;color:#586377;margin-top:16px}
+footer{border-top:3px double var(--ink);padding:19px 0 30px;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+.preview-tag{position:fixed;right:12px;bottom:12px;background:var(--accent);color:#fff;padding:9px 13px;border-radius:2px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 5px 20px #14213d25;z-index:5}
+@media(max-width:720px){.wrap{width:min(100% - 28px,600px)}.masthead{align-items:flex-start}.brand strong{font-size:18px}.edition{font-size:11px}.hero{grid-template-columns:1fr;gap:18px}.hero-art{min-height:190px}.columns{grid-template-columns:1fr}.column,.column:first-child,.column:last-child{padding:15px 0;border:0;border-top:1px solid var(--rule)}.column:first-child{border:0}.people{grid-template-columns:1fr 1fr}.rotation{grid-template-columns:1fr}.rotation article+article{border-left:0;border-top:1px solid var(--ink)}.section-head h2{font-size:25px}footer{flex-direction:column}}
+@media(max-width:390px){.people{grid-template-columns:1fr}.edition{max-width:100px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap">
+<div class="masthead"><a class="brand" href="#top"><img class="seal" src="/logo-sanggah.svg" alt="Logo Sanggah"><span><small>Warta keluarga • Bali</small><strong>SANGGAH GEDE PAN RENGEN</strong></span></a><div class="edition">Satu Keluarga,<br>Satu Tujuan</div></div>
+<nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#pengurus">Pengurus</a><a href="#giliran">Giliran Pipil</a><a href="#giliran">Bude Cemeng</a><a href="#informasi">Informasi</a></nav>
+</div></header>
+<div class="wrap"><div class="ticker"><b>Warta keluarga</b><span>•</span><span>Informasi • Kegiatan • Kebersamaan</span><span style="margin-left:auto">Edisi digital</span></div></div>
+<main class="wrap" id="top">
+<section class="hero" id="beranda"><div><div class="kicker">Pusat informasi keluarga besar</div><h1>Satu keluarga.<br>Satu tujuan.</h1><p class="lede">Ruang bersama untuk menjaga tradisi, berbagi kabar, dan mengelola kegiatan keluarga besar Sanggah Gede Pan Rengen dengan terbuka.</p></div><div class="hero-art"><img src="/logo-sanggah.svg" alt="Lambang Sanggah Gede Pan Rengen"><div class="hero-caption">Warisan budaya • Persatuan • Transparansi</div></div></section>
+<section id="tentang"><div class="section-head"><h2>Catatan keluarga</h2><span>01 / Mengenal sanggah</span></div><div class="columns">
+<article class="column"><div class="kicker">01 — Kebersamaan</div><h3>Terhubung dalam satu keluarga</h3><p class="dropcap">Website ini menjadi tempat keluarga memperoleh informasi, mengikuti kegiatan, dan menjaga komunikasi antargenerasi.</p></article>
+<article class="column"><div class="kicker">02 — Transparansi</div><h3>Informasi yang tertata</h3><p>Informasi keluarga dan ringkasan administrasi disajikan agar lebih mudah diakses dan dipahami bersama.</p></article>
+<article class="column"><div class="kicker">03 — Tradisi</div><h3>Menjaga warisan bersama</h3><p>Giliran, kegiatan, dokumentasi, dan kabar keluarga menjadi bagian dari catatan bersama yang terus diperbarui.</p></article>
+</div></section>
+<section id="pengurus"><div class="section-head"><h2>Susunan pengurus</h2><span>02 / Pengelola keluarga</span></div><div class="people">
+<article class="person"><div class="portrait">Foto pengurus</div><small>KETUA</small><h3>Data pengurus</h3></article>
+<article class="person"><div class="portrait">Foto pengurus</div><small>SEKRETARIS</small><h3>Data pengurus</h3></article>
+<article class="person"><div class="portrait">Foto pengurus</div><small>BENDAHARA</small><h3>Data pengurus</h3></article>
+</div><div class="note">Preview tampilan: nama dan foto pengurus asli belum dihubungkan pada halaman percobaan ini. Data website utama tidak diubah.</div></section>
+<section id="giliran"><div class="section-head"><h2>Giliran & catatan</h2><span>03 / Informasi keluarga</span></div><div class="rotation">
+<article><div class="kicker">Indeks 01</div><h3>Giliran Pipil</h3><p>Bagian informasi giliran keluarga ditata dalam format indeks yang mudah dibaca.</p><ol><li>Putaran pertama</li><li>Daftar nama keluarga</li><li>Informasi giliran berikutnya</li></ol></article>
+<article><div class="kicker">Indeks 02</div><h3>Giliran Bude Cemeng</h3><p>Catatan giliran disusun dalam urutan yang rapi dan ringkas.</p><ol><li>Urutan keluarga</li><li>Catatan giliran</li><li>Informasi pelaksanaan</li></ol></article>
+</div></section>
+<section id="informasi"><div class="section-head"><h2>Indeks informasi</h2><span>04 / Akses cepat</span></div><ul class="index-list"><li><b>01</b><span>Pengumuman terbaru</span></li><li><b>02</b><span>Dokumentasi kegiatan keluarga</span></li><li><b>03</b><span>Informasi anggota keluarga</span></li><li><b>04</b><span>Ringkasan keuangan keluarga</span></li></ul></section>
+</main>
+<footer class="wrap"><span>SANGGAH GEDE PAN RENGEN</span><span>Preview desain Ledger • Tidak mengubah website utama</span></footer>
+<div class="preview-tag">Preview Ledger</div>
+</body></html>
