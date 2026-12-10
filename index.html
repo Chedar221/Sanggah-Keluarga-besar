@@ -1729,7 +1729,18 @@ input::placeholder,textarea::placeholder{color:#888888!important}
   background:linear-gradient(145deg,#70172f,#3b0b19);color:#fff;
   stroke:currentColor!important;box-shadow:0 4px 14px #16030b66;
 }
-.homepage-action-buttons .chat-entry-button span{display:block;max-width:100%;text-align:center}
+.homepage-action-buttons .chat-entry-button span{
+  display:block;max-width:100%;text-align:center;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.homepage-action-buttons .chat-entry-button::before,
+.homepage-action-buttons .chat-entry-button::after,
+.homepage-action-buttons .chat-entry-button span::before,
+.homepage-action-buttons .chat-entry-button span::after{
+  content:none!important;display:none!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
 .homepage-action-buttons .chat-entry-button:active{transform:translateY(2px) scale(.96);background:transparent!important}
 body{padding-bottom:94px!important}
 body:has(#publicPage.hidden) .homepage-action-buttons{display:none!important}
