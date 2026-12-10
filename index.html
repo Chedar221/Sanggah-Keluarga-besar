@@ -1706,24 +1706,26 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .committee-row{background:linear-gradient(145deg,#4b1224,#702039) !important}
 
 
-/* PREVIEW: SIX FLOATING BURGUNDY-GOLD TILE BUTTONS */
+/* PREVIEW: SIX FLOATING BUTTONS — FULL BOTTOM, NO CLIPPING */
 .homepage-action-buttons{
   position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
-  bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;
-  z-index:1100!important;width:min(1050px,calc(100% - 34px))!important;max-width:1050px!important;
+  bottom:calc(env(safe-area-inset-bottom) + 4px)!important;transform:translateX(-50%)!important;
+  z-index:1100!important;width:min(1050px,calc(100% - 24px))!important;max-width:1050px!important;
   display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;
-  gap:clamp(10px,3.2vw,34px)!important;margin:0!important;padding:0!important;
+  gap:clamp(6px,2.5vw,28px)!important;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;backdrop-filter:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;box-sizing:border-box!important;
 }
 .homepage-action-buttons .chat-entry-button{
-  min-width:0!important;height:clamp(76px,7vw,108px)!important;padding:9px 5px 8px!important;
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;
+  height:clamp(76px,7vw,108px)!important;padding:9px 4px 8px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:7px!important;border:1.6px solid #e0b83f!important;border-radius:17px!important;
+  gap:7px!important;border:1.6px solid #e0b83f!important;border-radius:16px!important;
   background:linear-gradient(155deg,#791a37 0%,#4c0c22 100%)!important;
-  color:#fff!important;box-shadow:0 5px 16px #16030b80, inset 0 1px 0 #ffffff18!important;
+  color:#fff!important;box-shadow:0 5px 16px #16030b80,inset 0 1px 0 #ffffff18!important;
   font-size:clamp(9px,1.15vw,13px)!important;font-weight:700!important;
   line-height:1.15!important;letter-spacing:0!important;white-space:normal!important;
+  overflow:visible!important;
 }
 .homepage-action-buttons .chat-entry-button svg{
   box-sizing:content-box;width:clamp(22px,2.2vw,32px)!important;height:clamp(22px,2.2vw,32px)!important;
@@ -1733,26 +1735,30 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .homepage-action-buttons .chat-entry-button span{
   display:block;max-width:100%;text-align:center;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  overflow-wrap:anywhere;
 }
 .homepage-action-buttons .chat-entry-button::before,
 .homepage-action-buttons .chat-entry-button::after,
 .homepage-action-buttons .chat-entry-button span::before,
 .homepage-action-buttons .chat-entry-button span::after{content:none!important;display:none!important}
 .homepage-action-buttons .chat-entry-button:active{transform:translateY(2px) scale(.97)}
-body{padding-bottom:112px!important}
+body{padding-bottom:120px!important}
 body:has(#publicPage.hidden) .homepage-action-buttons{display:none!important}
 @media(max-width:600px){
- .homepage-action-buttons{width:calc(100% - 16px)!important;gap:6px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important}
- .homepage-action-buttons .chat-entry-button{
-   height:76px!important;padding:7px 2px 6px!important;gap:5px!important;
-   border-radius:12px!important;font-size:clamp(7px,2vw,9px)!important;
+ .homepage-action-buttons{
+   width:calc(100% - 10px)!important;gap:4px!important;
+   bottom:calc(env(safe-area-inset-bottom) + 3px)!important;
  }
- .homepage-action-buttons .chat-entry-button svg{width:22px!important;height:22px!important}
+ .homepage-action-buttons .chat-entry-button{
+   height:74px!important;padding:6px 1px 5px!important;gap:5px!important;
+   border-radius:11px!important;font-size:clamp(6.5px,1.9vw,9px)!important;
+ }
+ .homepage-action-buttons .chat-entry-button svg{width:21px!important;height:21px!important}
  body{padding-bottom:92px!important}
 }
 @media(max-width:370px){
- .homepage-action-buttons{width:calc(100% - 10px)!important;gap:4px!important}
- .homepage-action-buttons .chat-entry-button{height:70px!important;font-size:6.8px!important;padding-left:1px!important;padding-right:1px!important}
+ .homepage-action-buttons{width:calc(100% - 6px)!important;gap:3px!important}
+ .homepage-action-buttons .chat-entry-button{height:70px!important;font-size:6.2px!important;padding-left:0!important;padding-right:0!important}
  .homepage-action-buttons .chat-entry-button svg{width:19px!important;height:19px!important}
 }
 @media(prefers-reduced-motion:reduce){.homepage-action-buttons *{transition:none!important}}
