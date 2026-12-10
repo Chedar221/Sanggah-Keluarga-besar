@@ -1068,7 +1068,7 @@ main{max-width:1400px!important;margin:0 auto!important;padding:16px 22px 30px!i
 .family-hero{
  max-width:1440px;min-height:300px;margin:0 auto;position:relative;overflow:hidden;
  display:flex;align-items:center;background-color:#450916;
- background-image:linear-gradient(90deg,#4a0714 0%,#570a1cdd 36%,#4d0a1b18 82%),linear-gradient(180deg,#780d2240,transparent 55%),url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png");
+ background-image:linear-gradient(90deg,#4a0714 0%,#570a1cdd 36%,#4d0a1b18 82%),linear-gradient(180deg,#780d2240,transparent 55%),url("/sanggah-hero-offerings.webp");
  background-position:center,center,50% 40%;background-size:cover;background-repeat:no-repeat;
 }
 .family-hero-copy{position:relative;z-index:1;padding:38px 5.5%;max-width:700px;color:#fff}
@@ -1361,7 +1361,7 @@ main,#app{background:transparent!important}
  background-color:#3a0b18!important;
  background-image:
   linear-gradient(90deg,rgba(42,5,16,.84),rgba(72,13,31,.56) 52%,rgba(42,5,16,.12)),
-  url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+  url("/sanggah-hero-offerings.webp")!important;
  background-repeat:no-repeat!important;
  background-size:cover!important;
  background-position:center 48%!important;
@@ -1799,7 +1799,7 @@ body>header#siteHeritageHeader{
   background-image:
     linear-gradient(to bottom,#3a0b18 0%,rgba(58,11,24,.94) 5%,rgba(58,11,24,.58) 24%,rgba(58,11,24,0) 53%),
     linear-gradient(90deg,rgba(42,5,16,.72),rgba(72,13,31,.38) 52%,rgba(42,5,16,.08)),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+    url("/sanggah-hero-offerings.webp")!important;
   background-repeat:no-repeat!important;
   background-size:cover!important;
   background-position:center 48%!important;
