@@ -1715,6 +1715,21 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .committee-row{background:linear-gradient(145deg,#4b1224,#702039) !important}
 
 
+/* Full-width fixed footer backdrop: reaches the phone's bottom edge */
+body::after{
+  content:"";position:fixed;left:0;right:0;bottom:0;
+  width:100%;height:calc(126px + env(safe-area-inset-bottom));
+  z-index:1099;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(45,7,21,0) 0%,
+    rgba(55,8,25,.72) 24%,
+    rgba(57,9,27,.96) 58%,
+    #39091b 100%);
+  border-top:1px solid rgba(224,184,63,.2);
+  box-shadow:0 -8px 24px rgba(20,2,10,.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+body:has(#publicPage.hidden)::after{display:none}
 /* PREVIEW: SIX FLOATING BUTTONS — FULL BOTTOM, NO CLIPPING */
 .homepage-action-buttons{
   position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
