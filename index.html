@@ -1705,6 +1705,26 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .record-item{border-radius:12px !important}
 .committee-row{background:linear-gradient(145deg,#4b1224,#702039) !important}
 
+
+/* PREVIEW: FLOATING BOTTOM DOCK BURGUNDY-GOLD */
+.homepage-action-buttons{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;z-index:1100!important;width:min(940px,calc(100% - 28px))!important;max-width:940px!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:2px!important;margin:0!important;padding:25px 8px 8px!important;border:1.5px solid #d8b65d!important;border-radius:30px!important;background:linear-gradient(135deg,#3b0b19 0%,#65152c 48%,#3c0b1a 100%)!important;box-shadow:0 9px 30px #17030b66,0 0 0 3px #d5ad4a22!important;backdrop-filter:blur(14px)}
+.homepage-action-buttons .chat-entry-button{min-width:0!important;min-height:48px!important;padding:4px 2px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#fff!important;box-shadow:none!important;font-size:clamp(8px,1.1vw,10px)!important;line-height:1.12!important;letter-spacing:0!important;white-space:normal!important}
+.homepage-action-buttons .chat-entry-button svg{width:21px!important;height:21px!important;flex:none;stroke:currentColor!important}
+.homepage-action-buttons .chat-entry-button span{display:block;max-width:100%;text-align:center}
+.homepage-action-buttons .chat-entry-button:active{background:#ffffff20!important;transform:scale(.96)}
+.dock-menu{position:absolute;left:50%;top:-27px;transform:translateX(-50%);z-index:3}
+.dock-menu>summary{width:58px;height:58px;display:grid;place-items:center;list-style:none;cursor:pointer;border:2px solid #f1d47b;border-radius:50%;background:linear-gradient(145deg,#7b1a35,#450b1e);color:#fff;box-shadow:0 5px 16px #16030b77,0 0 0 4px #6a173022}
+.dock-menu>summary::-webkit-details-marker{display:none}
+.dock-menu>summary svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock-menu[open]>summary{background:linear-gradient(145deg,#9a2848,#5a1027)}
+.dock-extra-menu{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translateX(-50%);width:min(260px,calc(100vw - 36px));display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px;border:1px solid #d8b65d;border-radius:16px;background:#4b1022;box-shadow:0 10px 30px #0006}
+.dock-extra-menu a{padding:10px 7px;border:1px solid #d8b65d66;border-radius:10px;color:#fff;text-align:center;font-size:12px;font-weight:700;background:#ffffff08}
+.dock-extra-menu a:active{background:#ffffff22}
+body{padding-bottom:112px!important}
+body:has(#publicPage.hidden) .homepage-action-buttons{display:none!important}
+@media(max-width:430px){.homepage-action-buttons{width:calc(100% - 12px)!important;padding:24px 3px 6px!important;gap:0!important;border-radius:24px!important}.homepage-action-buttons .chat-entry-button{min-height:45px!important;font-size:8px!important;padding:3px 1px!important;gap:3px!important}.homepage-action-buttons .chat-entry-button svg{width:19px!important;height:19px!important}.dock-menu{top:-25px}.dock-menu>summary{width:54px;height:54px}body{padding-bottom:104px!important}}
+@media(prefers-reduced-motion:reduce){.homepage-action-buttons *{transition:none!important}}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 </head>
@@ -1800,13 +1820,17 @@ input::placeholder,textarea::placeholder{color:#888888!important}
     </section>
   </div>
 
-  <div class="actions homepage-action-buttons">
-    <button class="chat-entry-button" onclick="openPublicChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg> PESAN</button>
-    <button class="chat-entry-button" onclick="openFamilyWhatsApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 4.5l1.2-1.2 2 1c-.2 1.5-1.2 2.2-2.5 2.1-3.8-.5-6.5-3.2-7-7-.1-1.3.6-2.3 2.1-2.5l1 2L9 8.5Z"/></svg> WHATSAPP</button>
-    <button class="chat-entry-button" onclick="showLogin()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> MASUK</button>
-    <button class="chat-entry-button" onclick="showRegister()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20M19 8v6M16 11h6"/></svg> DAFTAR</button>
-    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('members')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20"/></svg> DATA ANGGOTA</button>
-    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('cash')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7 9h10M7 12h10M7 15h10"/></svg> RIWAYAT KAS</button>
+  <div class="actions homepage-action-buttons" aria-label="Menu akses cepat keluarga">
+    <button class="chat-entry-button" onclick="openPublicChat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg><span>PESAN</span></button>
+    <button class="chat-entry-button" onclick="openFamilyWhatsApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.4 2.1 4 4.5 4.5l1.2-1.2 2 1c-.2 1.5-1.2 2.2-2.5 2.1-3.8-.5-6.5-3.2-7-7-.1-1.3.6-2.3 2.1-2.5l1 2L9 8.5Z"/></svg><span>WHATSAPP</span></button>
+    <button class="chat-entry-button" onclick="showLogin()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>MASUK</span></button>
+    <button class="chat-entry-button" onclick="showRegister()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20M19 8v6M16 11h6"/></svg><span>DAFTAR</span></button>
+    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('members')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.5A4.5 4.5 0 0 1 7.5 14h3a4.5 4.5 0 0 1 4.5 4.5V20"/></svg><span>DATA ANGGOTA</span></button>
+    <button class="chat-entry-button" type="button" onclick="openPublicDataModal('cash')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M7 9h10M7 12h10M7 15h10"/></svg><span>RIWAYAT KAS</span></button>
+    <details class="dock-menu">
+      <summary aria-label="Buka navigasi halaman"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></summary>
+      <div class="dock-extra-menu"><a href="#publicPage">Beranda</a><a href="#publicCommitteeCard">Pengurus</a><a href="#pipilPublicContent">Giliran Pipil</a><a href="#publicFinanceCard">Ringkasan Kas</a></div>
+    </details>
   </div>
 
 
