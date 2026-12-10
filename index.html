@@ -3145,30 +3145,6 @@ function printReceiptImage(url,filename) {
 .family-hero-copy{position:relative!important;z-index:3!important}
 </style>
 
-<style id="sanggah-hero-side-gradient">
-/* Soft side fades blend the hero photo into the burgundy page edges */
-.family-hero:before{
-  background:
-    linear-gradient(to right,
-      #3a0b18 0%,
-      rgba(58,11,24,.82) 7%,
-      rgba(58,11,24,.42) 19%,
-      rgba(58,11,24,0) 38%,
-      rgba(58,11,24,0) 62%,
-      rgba(58,11,24,.42) 81%,
-      rgba(58,11,24,.82) 93%,
-      #3a0b18 100%),
-    linear-gradient(to bottom,
-      #541426 0%,
-      rgba(84,20,38,.88) 10%,
-      rgba(84,20,38,.54) 22%,
-      rgba(84,20,38,.10) 42%,
-      rgba(58,11,24,0) 58%,
-      rgba(58,11,24,.20) 76%,
-      rgba(58,11,24,.78) 92%,
-      #3a0b18 100%) !important;
-}
-</style>
 </head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
   win.document.close();
 }
