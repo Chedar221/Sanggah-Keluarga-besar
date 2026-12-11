@@ -2816,19 +2816,19 @@ body>header#siteHeritageHeader{
 }
 
 
-/* PREVIEW 2026-12-11: motif ukiran Patra Punggel Bali untuk latar kartu PENGURUS. */
+/* PREVIEW 2026-12-11: gambar Garuda Bali pilihan pengguna; seluruh komposisi dipertahankan tanpa crop. */
 #publicPage #publicCommitteeCard{
-  background-color:#32131e!important;
+  background-color:#241018!important;
   background-image:
-    linear-gradient(135deg,rgba(39,12,23,.52),rgba(62,16,34,.60)),
-    url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Patra_Punggel-_Bale_Banjar_Ubud_Kelod.jpg/1280px-Patra_Punggel-_Bale_Banjar_Ubud_Kelod.jpg")!important;
-  background-size:cover!important;
-  background-position:center 48%!important;
+    linear-gradient(135deg,rgba(36,16,24,.34),rgba(36,16,24,.48)),
+    url("https://drive.google.com/uc?export=view&id=1hpfhvUrqC7eCrhl-rNbngTIc5PS7p3JH")!important;
+  background-size:100% 100%,auto 100%!important;
+  background-position:center,center!important;
   background-repeat:no-repeat!important;
   border:1px solid #d2ad6c!important;
 }
 #publicPage #publicCommitteeCard .committee-person{
-  background:rgba(50,19,30,.80)!important;
+  background:rgba(50,19,30,.78)!important;
   border:1px solid rgba(210,173,108,.92)!important;
   backdrop-filter:blur(1.5px);
 }
