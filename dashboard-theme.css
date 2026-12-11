@@ -2816,14 +2816,21 @@ body>header#siteHeritageHeader{
 }
 
 
-/* PREVIEW 2026-12-11: gambar Garuda Bali pilihan pengguna; seluruh komposisi dipertahankan tanpa crop. */
+/* PREVIEW 2026-12-11: Garuda utuh di depan; versi cover lembut mengisi sisi kartu. */
 #publicPage #publicCommitteeCard{
   background-color:#241018!important;
   background-image:
-    linear-gradient(135deg,rgba(36,16,24,.34),rgba(36,16,24,.48)),
+    url("https://drive.google.com/thumbnail?id=1hpfhvUrqC7eCrhl-rNbngTIc5PS7p3JH&sz=w2000"),
+    linear-gradient(135deg,rgba(36,16,24,.42),rgba(36,16,24,.58)),
     url("https://drive.google.com/thumbnail?id=1hpfhvUrqC7eCrhl-rNbngTIc5PS7p3JH&sz=w2000")!important;
-  background-size:100% 100%,auto 100%!important;
-  background-position:center,center!important;
+  background-size:
+    contain,
+    100% 100%,
+    cover!important;
+  background-position:
+    center,
+    center,
+    center!important;
   background-repeat:no-repeat!important;
   border:1px solid #d2ad6c!important;
 }
