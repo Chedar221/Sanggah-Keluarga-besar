@@ -2832,3 +2832,330 @@ body>header#siteHeritageHeader{
   border:1px solid rgba(210,173,108,.92)!important;
   backdrop-filter:blur(1.5px);
 }
+
+
+/* =========================================================
+   BLACK GOLD HERITAGE — FULL SITE VISUAL PREVIEW
+   CSS-only presentation layer. No HTML, JS, data, auth or handlers changed.
+========================================================= */
+:root{
+  --sgpr-bg:#090909;
+  --sgpr-surface:#141414;
+  --sgpr-surface-2:#1b1b1b;
+  --sgpr-surface-3:#22211e;
+  --sgpr-gold:#c7a45b;
+  --sgpr-gold-bright:#ead49a;
+  --sgpr-gold-muted:#9d8048;
+  --sgpr-text:#f4f0e6;
+  --sgpr-muted:#b9b2a4;
+  --sgpr-border:rgba(199,164,91,.42);
+}
+html,body{
+  background:#090909!important;
+  background-image:radial-gradient(ellipse at 50% -18%,#282116 0%,#11100e 36%,#090909 76%)!important;
+  background-attachment:fixed!important;
+  color:var(--sgpr-text)!important;
+}
+body,body *{scrollbar-color:#766039 #141414}
+main{background:transparent!important;color:var(--sgpr-text)!important}
+#publicPage{color:var(--sgpr-text)!important}
+#publicPage>.card,#publicPage>details,
+#app .card,#view .card,
+.card,.tile,.record-item,.notification-card,
+.family-info-hub,.family-info-hub-item,.committee-row,
+[class$="-card"],[class*="-card " ]{
+  background:linear-gradient(145deg,#191919 0%,#111 100%)!important;
+  background-color:#141414!important;
+  color:var(--sgpr-text)!important;
+  border:1px solid var(--sgpr-border)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+.card h1,.card h2,.card h3,.card h4,
+#publicPage .card h1,#publicPage .card h2,#publicPage .card h3,
+#app .card h1,#app .card h2,#app .card h3,
+#view h1,#view h2,#view h3,#view h4,
+#view p,#view label,#view small,#view .muted,
+#app .muted,#publicPage .muted,
+.tile b,.record-item strong,.committee-row strong,
+.committee-row span{
+  color:var(--sgpr-text)!important;
+  -webkit-text-fill-color:var(--sgpr-text)!important;
+}
+.muted,.card .muted,.card small,.site-footer span{
+  color:var(--sgpr-muted)!important;
+  -webkit-text-fill-color:var(--sgpr-muted)!important;
+}
+.card h2,#publicPage>.card>h2,#publicPage>details>summary,
+#publicPage .committee-card>h2,
+#publicPage #publicAnnouncementsCard h2,
+#publicPage #pipilRotationPublic h2,
+#publicPage #budaCemengRotationPublic h2,
+#publicPage #publicFinanceCard h2{
+  color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+  letter-spacing:.035em!important;
+}
+header:not(.public-chat-head):not(.public-data-modal-head):not(.admin-page-modal-head),
+#siteHeritageHeader,.site-footer{
+  background:linear-gradient(120deg,#050505 0%,#15130f 48%,#080808 100%)!important;
+  color:var(--sgpr-text)!important;
+  border-color:var(--sgpr-gold)!important;
+}
+#siteHeritageHeader{
+  position:relative!important;
+  border-bottom:1px solid var(--sgpr-gold)!important;
+  box-shadow:0 8px 24px #0008!important;
+}
+#siteHeritageHeader .site-header-banner{
+  filter:brightness(.72) saturate(.72) contrast(1.04)!important;
+}
+#siteHeritageHeader .family-brand-copy h1{
+  color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+#siteHeritageHeader .family-brand-copy p{
+  color:#e7dfcf!important;-webkit-text-fill-color:#e7dfcf!important;
+}
+.family-hero{
+  background-color:#090909!important;
+  background-image:
+    linear-gradient(90deg,rgba(5,5,5,.92) 0%,rgba(10,10,10,.74) 48%,rgba(8,8,8,.28) 100%),
+    url("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Madya_Mandala_Pura_Bukit_Buluh_221.png/1280px-Madya_Mandala_Pura_Bukit_Buluh_221.png")!important;
+  background-blend-mode:normal!important;
+  border-bottom:1px solid var(--sgpr-gold)!important;
+}
+.family-hero-copy,.family-hero-copy p{color:#f4f0e6!important;-webkit-text-fill-color:#f4f0e6!important}
+.family-hero-copy h2,.family-hero-eyebrow{color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important}
+button,.actions button,.homepage-action-buttons .chat-entry-button,
+#view button:not(.secondary):not(.danger),#app button:not(.secondary):not(.danger){
+  background:linear-gradient(145deg,#24211a,#101010)!important;
+  color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+  border:1px solid var(--sgpr-gold-muted)!important;
+  box-shadow:0 3px 10px #0005!important;
+}
+button.secondary,.nav button,.chat-room,.pipil-modal-close,
+#view button.secondary,#app button.secondary{
+  background:#1c1c1c!important;color:#e8e2d5!important;
+  -webkit-text-fill-color:#e8e2d5!important;
+  border:1px solid #51452e!important;box-shadow:none!important;
+}
+button.danger,#view button.danger{
+  background:#211414!important;color:#e6b8a8!important;
+  -webkit-text-fill-color:#e6b8a8!important;border:1px solid #805342!important;
+}
+button:hover:not(:disabled),.nav button:hover:not(:disabled){
+  border-color:var(--sgpr-gold)!important;filter:brightness(1.12);
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--sgpr-gold)!important;outline-offset:2px;
+}
+.nav button.active,.chat-room.active{
+  background:linear-gradient(100deg,#40331d,#1a1814)!important;
+  color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+  border:1px solid var(--sgpr-gold)!important;
+  box-shadow:0 0 0 1px #c7a45b22,0 5px 16px #0006!important;
+}
+.homepage-action-buttons{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#publicPage .homepage-action-buttons .chat-entry-button{
+  background:linear-gradient(155deg,#24211a 0%,#0b0b0b 100%)!important;
+  color:var(--sgpr-gold-bright)!important;
+  border:1px solid var(--sgpr-gold)!important;
+  box-shadow:0 6px 18px #0008,inset 0 1px 0 #ffffff12!important;
+}
+#publicPage .homepage-action-buttons .chat-entry-button svg{color:var(--sgpr-gold-bright)!important;stroke:currentColor!important}
+#publicPage .homepage-action-buttons .chat-entry-button:hover{background:linear-gradient(155deg,#393020,#17130c)!important}
+body::after{
+  background:linear-gradient(180deg,rgba(12,12,12,.9),#090909 32%,#090909)!important;
+  border-top:1px solid rgba(199,164,91,.28)!important;
+  box-shadow:0 -6px 18px #0008!important;
+}
+#publicPage #familyInfoHub.card{
+  background:linear-gradient(145deg,#1c1a15,#101010)!important;
+  border:1px solid var(--sgpr-gold)!important;
+}
+#publicPage #familyInfoHub .family-info-hub-heading h2,
+#publicPage #familyInfoHub .family-info-hub-item strong{color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important}
+#publicPage #familyInfoHub .family-info-hub-heading p,
+#publicPage #familyInfoHub .family-info-hub-footnote,
+#publicPage #familyInfoHub .family-info-hub-item small{color:#d0c8b8!important;-webkit-text-fill-color:#d0c8b8!important}
+#publicPage #familyInfoHub button.family-info-hub-item{
+  background:linear-gradient(145deg,#25221b,#151515)!important;
+  border:1px solid #65512f!important;color:#f4f0e6!important;
+}
+#publicPage #familyInfoHub .family-info-hub-icon{
+  background:#3b301d!important;color:var(--sgpr-gold-bright)!important;
+  border:1px solid #8e713d!important;
+}
+#publicPage #familyInfoHub .family-info-hub-arrow{color:var(--sgpr-gold-bright)!important}
+#publicPage #publicCommitteeCard{
+  background-color:#111!important;
+  background-image:linear-gradient(135deg,rgba(4,4,4,.72),rgba(8,8,8,.78)),url("https://drive.google.com/thumbnail?id=1hpfhvUrqC7eCrhl-rNbngTIc5PS7p3JH&sz=w2000")!important;
+  background-size:cover!important;background-position:center!important;
+  border:1px solid var(--sgpr-gold)!important;
+}
+#publicPage #publicCommitteeCard .committee-person{
+  background:rgba(15,15,15,.84)!important;border:1px solid rgba(199,164,91,.86)!important;
+  backdrop-filter:blur(2px)!important;
+}
+#publicPage #publicCommitteeCard .committee-person .position{
+  background:linear-gradient(90deg,#6d5428,#9a783b,#6d5428)!important;
+  color:#fff4d5!important;-webkit-text-fill-color:#fff4d5!important;
+  border-color:#b18d4e!important;
+}
+#publicPage #publicCommitteeCard .committee-person strong{
+  background:#171614!important;color:#f4e7c7!important;
+  -webkit-text-fill-color:#f4e7c7!important;border-color:#8d713e!important;
+}
+#publicPage #publicAnnouncementsCard,#publicPage #pipilRotationPublic,
+#publicPage #budaCemengRotationPublic,#publicPage #publicFinanceCard{
+  background:linear-gradient(145deg,#191919,#101010)!important;
+  border:1px solid var(--sgpr-border)!important;color:var(--sgpr-text)!important;
+}
+#publicPage #publicAnnouncementsCard *,
+#publicPage #pipilRotationPublic *,
+#publicPage #budaCemengRotationPublic *,
+#publicPage #publicFinanceCard *{
+  color:var(--sgpr-text)!important;-webkit-text-fill-color:var(--sgpr-text)!important;
+}
+#publicPage #publicAnnouncements .listitem,
+#publicPage #pipilPublicContent>div:last-child>div,
+#publicPage #budaCemengRotationPublic .buda-cemeng-next,
+#publicPage #budaCemengRotationPublic .buda-cemeng-row,
+#publicPage #publicFinanceCard .grid>div{
+  background:#202020!important;border:1px solid #57472c!important;
+  color:var(--sgpr-text)!important;border-radius:13px!important;
+}
+#publicPage #publicFinanceCard .stat,
+#publicPage #publicFinanceCard .grid>div:last-child .stat{
+  color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+#publicPage #publicAnnouncementsCard .secondary,
+#publicPage #pipilRotationPublic .pipil-number-button,
+#publicPage #budaCemengRotationPublic button{
+  background:#29251d!important;color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;border:1px solid #8a6d37!important;
+}
+#publicPage #publicMembersCard,#publicPage #publicTransactionsCard{
+  background:linear-gradient(145deg,#191919,#101010)!important;
+}
+#publicPage #publicMembersCard summary,#publicPage #publicTransactionsCard summary{
+  color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+#publicPage #publicMembers .record-item,#publicPage #publicTransactions .record-item,
+#publicPage #publicTransactions .cash-history-item{
+  background:#202020!important;border-color:#57472c!important;color:#f4f0e6!important;
+}
+input,select,textarea,
+#view input,#view select,#view textarea,
+#app input,#app select,#app textarea,
+.public-chat-compose input,.public-chat-compose textarea{
+  background:#101010!important;color:#f4f0e6!important;
+  -webkit-text-fill-color:#f4f0e6!important;border:1px solid #6e5932!important;
+  border-radius:10px!important;
+}
+input::placeholder,textarea::placeholder,
+#view input::placeholder,#view textarea::placeholder,
+.public-chat-compose input::placeholder,.public-chat-compose textarea::placeholder{
+  color:#a9a08e!important;-webkit-text-fill-color:#a9a08e!important;opacity:1!important;
+}
+label{color:#e8d8b5!important;-webkit-text-fill-color:#e8d8b5!important}
+.pill,.pipil-number-button{
+  background:#29251d!important;color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;border:1px solid #7d6334!important;
+}
+.public-chat-card,.public-data-modal-card,.pipil-modal-card,
+.admin-page-modal-card,.family-calendar-modal .family-calendar-card{
+  background:linear-gradient(145deg,#191919,#0d0d0d)!important;
+  color:#f4f0e6!important;border:1px solid var(--sgpr-gold)!important;
+}
+.public-chat-head,.public-data-modal-head,.admin-page-modal-head,
+.family-calendar-modal-head{
+  background:linear-gradient(115deg,#080808,#211d14)!important;
+  color:var(--sgpr-gold-bright)!important;border-bottom:1px solid var(--sgpr-gold)!important;
+}
+.public-chat-head h2,.public-data-modal-head h2,.admin-page-modal-head h2,
+.family-calendar-modal-head h2{
+  color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+.public-chat-head p,.public-data-modal-head p,.family-calendar-modal-head p,
+.public-chat-notice,.public-chat-foot{
+  color:#c9c0ad!important;-webkit-text-fill-color:#c9c0ad!important;
+}
+.public-chat-messages,.public-data-modal-content,.admin-page-modal-body,
+.family-calendar-modal .family-calendar-content{
+  background:#101010!important;color:#f4f0e6!important;
+}
+.public-chat-bubble,.chat-bubble,.public-data-modal-content .record-item,
+.public-data-modal-content .cash-history-item{
+  background:#202020!important;color:#f4f0e6!important;border:1px solid #5b492d!important;
+}
+.public-chat-bubble strong,.public-data-modal-content strong,
+.public-data-modal-content #publicTransactions strong,
+.public-data-modal-content #publicTransactions b{
+  color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+.public-chat-bubble p,.public-chat-bubble time,.public-chat-empty,
+.public-data-modal-content *,.admin-page-modal-body *{
+  color:#eee8dc!important;
+}
+.public-chat-bubble strong,.public-data-modal-content h2,
+.public-data-modal-content h3,.admin-page-modal-body h2,
+.admin-page-modal-body h3{color:var(--sgpr-gold-bright)!important}
+.public-chat-compose{background:#141414!important;border-top:1px solid #57472c!important}
+.public-chat-compose-row button{background:#211d14!important;color:var(--sgpr-gold-bright)!important}
+.committee-photo-viewer{background:rgba(0,0,0,.94)!important}
+.committee-photo-viewer img{border-color:var(--sgpr-gold)!important}
+#app{background:transparent!important}
+#app>.card:first-child{
+  background:linear-gradient(135deg,#1a1813,#0b0b0b)!important;
+  border:1px solid var(--sgpr-gold)!important;border-left:3px solid var(--sgpr-gold)!important;
+}
+#app>.card:first-child .muted,#app>.card:first-child b{color:#f4f0e6!important}
+#app .nav{
+  background:linear-gradient(180deg,#080808,#17140e)!important;
+  border:1px solid #80663a!important;box-shadow:0 12px 35px #0008!important;
+}
+#app .nav:before{color:var(--sgpr-gold-bright)!important;border-color:#69542e!important}
+#app .nav button{
+  color:#d8d1c2!important;-webkit-text-fill-color:#d8d1c2!important;
+  border:1px solid transparent!important;background:transparent!important;
+}
+#app .nav button:hover{background:#29251d!important;border-color:#80663a!important;color:#fff!important}
+#app .nav button.active{
+  background:linear-gradient(100deg,#3b301d,#17130d)!important;
+  border:1px solid var(--sgpr-gold)!important;color:var(--sgpr-gold-bright)!important;
+  -webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+#app .quick-access button{
+  background:linear-gradient(145deg,#24211a,#101010)!important;
+  color:var(--sgpr-gold-bright)!important;border:1px solid #80663a!important;
+}
+#view .card,#app .card{
+  background:linear-gradient(145deg,#191919,#101010)!important;
+  border:1px solid var(--sgpr-border)!important;color:#f4f0e6!important;
+}
+#view .listitem,#view .record-item,#view .cash-history-item{
+  background:#202020!important;border-color:#57472c!important;color:#f4f0e6!important;
+}
+#view .pill{background:#2c261a!important;color:var(--sgpr-gold-bright)!important}
+#view .grid>div{border-color:#57472c!important}
+.site-footer{
+  background:linear-gradient(120deg,#050505,#17140e 52%,#080808)!important;
+  border-top:2px solid var(--sgpr-gold)!important;color:#e8dfcb!important;
+}
+.site-footer strong,.site-footer em,.site-footer .footer-ornament{
+  color:var(--sgpr-gold-bright)!important;-webkit-text-fill-color:var(--sgpr-gold-bright)!important;
+}
+#toast{background:#17140e!important;color:var(--sgpr-gold-bright)!important;border:1px solid var(--sgpr-gold)!important}
+@media(max-width:680px){
+  #app .nav{background:linear-gradient(180deg,#090909,#17140e)!important}
+  #publicPage .homepage-action-buttons .chat-entry-button{border-radius:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* End Black Gold Heritage preview */
