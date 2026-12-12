@@ -215,6 +215,37 @@ footer {text-align:center;color:var(--muted);font-size:11px;padding:18px}
 #publicPage>.card{margin-bottom:10px}
 header{padding:17px 18px 8px}
 header .welcome{margin-top:14px;font-size:21px}
+
+/* POHON SILSILAH KELUARGA — PREVIEW */
+.family-tree-modal{position:fixed;inset:0;z-index:1230;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}
+.family-tree-modal.open{display:flex}
+.family-tree-panel{width:min(100%,980px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(214,177,92,.42);border-radius:20px;background:linear-gradient(155deg,#171717,#090909 72%);color:#f7f0df;box-shadow:0 28px 90px #0009}
+.family-tree-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid rgba(214,177,92,.2)}
+.family-tree-kicker{font-size:10px;letter-spacing:.2em;color:#d5b56b;font-weight:800}
+.family-tree-head h2{margin:5px 0 3px;font-size:19px;letter-spacing:.06em;color:#f5e6bf}
+.family-tree-head p{margin:0;color:#b9b2a3;font-size:12px}
+.family-tree-close{width:36px;height:36px;flex:0 0 36px;border:1px solid #6b5935;border-radius:50%;background:#211c12;color:#f3d58d;font-size:24px;cursor:pointer}
+.family-tree-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid #ffffff14}
+.family-tree-tools span{font-size:11px;color:#bdb5a5}
+.family-tree-tools button{border:1px solid #705b32;border-radius:9px;background:#211c12;color:#f3d58d;padding:7px 11px;font-weight:700}
+.family-tree-viewport{overflow:auto;overscroll-behavior:contain;padding:24px 18px 30px;min-height:320px}
+.family-tree-canvas{min-width:790px;width:max-content;margin:0 auto;transform-origin:top center;transition:transform .18s ease}
+.family-tree-level{display:flex;justify-content:center;gap:24px;position:relative}
+.family-tree-node{width:174px;min-height:76px;padding:12px 10px;border:1px solid #9b7b3d;border-radius:13px;background:linear-gradient(145deg,#292216,#15130f);text-align:center;box-shadow:0 8px 24px #0005}
+.family-tree-node strong{display:block;color:#f1d58f;font-size:12px;letter-spacing:.04em}
+.family-tree-node small{display:block;margin-top:7px;color:#c4bdaf;font-size:10px;line-height:1.45}
+.family-tree-root{width:210px;margin:0 auto 42px;position:relative}
+.family-tree-root:after{content:"";position:absolute;left:50%;top:100%;height:25px;border-left:1px solid #a88748}
+.family-tree-branches{display:flex;justify-content:center;gap:28px;position:relative;padding-top:1px}
+.family-tree-branches:before{content:"";position:absolute;left:calc(16.666% + 87px);right:calc(16.666% + 87px);top:-1px;border-top:1px solid #a88748}
+.family-tree-branch{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.family-tree-branch:before{content:"";position:absolute;top:-1px;height:22px;border-left:1px solid #a88748}
+.family-tree-grandchildren{display:flex;gap:9px;position:relative;padding-top:18px}
+.family-tree-grandchildren:before{content:"";position:absolute;left:50%;top:0;height:18px;border-left:1px solid #a88748}
+.family-tree-grandchildren .family-tree-node{width:112px;min-height:65px;padding:10px 6px}
+.family-tree-note{margin:0 16px 15px;padding:11px 13px;border:1px solid #5c4a2a;border-radius:11px;background:#1d190f;color:#d2c5a7;font-size:11px;line-height:1.55}
+@media(max-width:520px){.family-tree-modal{padding:7px}.family-tree-panel{max-height:calc(100dvh - 14px);border-radius:15px}.family-tree-head{padding:14px}.family-tree-head h2{font-size:16px}.family-tree-viewport{padding:20px 12px 25px;min-height:280px}.family-tree-note{margin:0 10px 10px}}
+
 /* POPUP DATA ANGGOTA DAN RIWAYAT KAS */
 .public-data-modal{position:fixed;inset:0;z-index:1210;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,22,17,.72);backdrop-filter:blur(5px)}
 .public-data-modal.open{display:flex}
@@ -1864,6 +1895,11 @@ body:has(#publicPage.hidden) .homepage-action-buttons{display:none!important}
         <span><strong>Data Anggota</strong><small>Daftar dan kartu anggota digital</small></span>
         <span class="family-info-hub-arrow" aria-hidden="true">›</span>
       </button>
+      <button type="button" class="family-info-hub-item" onclick="openFamilyTreePreview()">
+        <span class="family-info-hub-icon" aria-hidden="true">♧</span>
+        <span><strong>Pohon Silsilah Keluarga</strong><small>Struktur generasi dan hubungan keluarga</small></span>
+        <span class="family-info-hub-arrow" aria-hidden="true">›</span>
+      </button>
       <button type="button" class="family-info-hub-item" onclick="openPublicDataModal('cash')">
         <span class="family-info-hub-icon" aria-hidden="true">▤</span>
         <span><strong>Riwayat Kas</strong><small>Catatan pemasukan dan pengeluaran</small></span>
@@ -2079,6 +2115,27 @@ body:has(#publicPage.hidden) .homepage-action-buttons{display:none!important}
   </section>
 </div>
 
+<div id="familyTreeModal" class="family-tree-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="familyTreeTitle" onclick="if(event.target===this)closeFamilyTreePreview()">
+  <section class="family-tree-panel">
+    <header class="family-tree-head">
+      <div><div class="family-tree-kicker">SANGGAH GEDE PAN RENGEN · DIGITAL HERITAGE</div><h2 id="familyTreeTitle">POHON SILSILAH KELUARGA</h2><p>Jejak generasi, satu garis keluarga.</p></div>
+      <button type="button" class="family-tree-close" aria-label="Tutup" onclick="closeFamilyTreePreview()">×</button>
+    </header>
+    <div class="family-tree-tools"><span>Geser ke samping untuk melihat seluruh bagan.</span><div><button type="button" onclick="changeFamilyTreeZoom(-0.1)">−</button> <button type="button" onclick="resetFamilyTreeZoom()">100%</button> <button type="button" onclick="changeFamilyTreeZoom(0.1)">＋</button></div></div>
+    <div class="family-tree-viewport" id="familyTreeViewport">
+      <div class="family-tree-canvas" id="familyTreeCanvas">
+        <div class="family-tree-root"><div class="family-tree-node"><strong>GENERASI LELUHUR</strong><small>Nama leluhur belum dimasukkan</small></div></div>
+        <div class="family-tree-branches">
+          <div class="family-tree-branch"><div class="family-tree-node"><strong>GENERASI BERIKUTNYA</strong><small>Nama anggota dan pasangan</small></div><div class="family-tree-grandchildren"><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div></div></div>
+          <div class="family-tree-branch"><div class="family-tree-node"><strong>GENERASI BERIKUTNYA</strong><small>Nama anggota dan pasangan</small></div><div class="family-tree-grandchildren"><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div></div></div>
+          <div class="family-tree-branch"><div class="family-tree-node"><strong>GENERASI BERIKUTNYA</strong><small>Nama anggota dan pasangan</small></div><div class="family-tree-grandchildren"><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div><div class="family-tree-node"><strong>GENERASI 3</strong><small>Nama anggota</small></div></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="family-tree-note"><strong>CATATAN PREVIEW:</strong> Ini contoh bentuk bagan, bukan silsilah asli. Nama dan hubungan keluarga belum diisi agar tidak ada hubungan kekerabatan yang keliru. Data anggota yang sudah ada tidak diubah.</p>
+  </section>
+</div>
+
 <div id="publicMemberCardModal" class="public-data-modal" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closePublicMemberCard()">
   <section class="public-data-modal-card">
     <header class="public-data-modal-head">
@@ -2285,6 +2342,37 @@ function mountPublicDataModal() {
   const cashTarget = $('publicCashModalContent');
   if (members && membersTarget && members.parentElement !== membersTarget) membersTarget.appendChild(members);
   if (cash && cashTarget && cash.parentElement !== cashTarget) cashTarget.appendChild(cash);
+}
+
+let familyTreeZoom = 1;
+function openFamilyTreePreview() {
+  const modal = $('familyTreeModal');
+  if (!modal) return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  resetFamilyTreeZoom();
+}
+function closeFamilyTreePreview() {
+  const modal = $('familyTreeModal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+function changeFamilyTreeZoom(delta) {
+  familyTreeZoom = Math.max(.65, Math.min(1.35, familyTreeZoom + delta));
+  const canvas = $('familyTreeCanvas');
+  if (canvas) canvas.style.transform = 'scale(' + familyTreeZoom + ')';
+  const reset = document.querySelector('#familyTreeModal .family-tree-tools button:nth-child(2)');
+  if (reset) reset.textContent = Math.round(familyTreeZoom * 100) + '%';
+}
+function resetFamilyTreeZoom() {
+  familyTreeZoom = 1;
+  const canvas = $('familyTreeCanvas');
+  if (canvas) canvas.style.transform = 'scale(1)';
+  const reset = document.querySelector('#familyTreeModal .family-tree-tools button:nth-child(2)');
+  if (reset) reset.textContent = '100%';
 }
 
 function openPublicDataModal(type) {
