@@ -1766,6 +1766,56 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 @media(max-width:420px){#pipilImageModal .pipil-modal-card{max-width:calc(100vw - 20px)!important;padding:12px!important}#pipilImageModal .pipil-image-stage img{max-width:calc(100vw - 48px);max-height:70vh}}
 #pipilImageModal .pipil-modal-empty{background:linear-gradient(145deg,#4b1429,#70243e)!important;color:#fff!important;border:1px solid #b98c50!important}
 #pipilImageModal .pipil-modal-empty .muted,#pipilImageModal .pipil-modal-note{color:#ead9c8!important}
+
+/* PREVIEW: PANEL SUSUNAN PENGURUS — BURGUNDY & NUANSA PURA */
+#publicPage #publicCommitteeCard{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:22px 18px!important;border:1px solid #d8b65f!important;border-radius:26px!important;
+  background:radial-gradient(ellipse at 50% 8%,#76263d 0%,#541629 48%,#3c101f 100%)!important;
+  color:#fff8ee!important;box-shadow:0 10px 28px #21061155,inset 0 1px 0 #fff2!important;
+}
+#publicPage #publicCommitteeCard:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.15;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 240'%3E%3Cg fill='none' stroke='%23f1d58b' stroke-width='2'%3E%3Cpath d='M180 12l-28 18h56zM158 32h44l-8 12h-28zM148 47h64l-10 13h-44zM136 64h88l-12 14h-64zM124 82h112l-14 15h-84zM112 102h136l-16 16h-104zM98 124h164l-18 17H116zM86 147h188v12H86zM148 159v66h64v-66z'/%3E%3Cpath d='M20 220h320M35 207h290M50 194h260'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center 45%;background-size:min(100%,520px) auto;
+}
+#publicPage #publicCommitteeCard h2{
+  position:relative;margin:0 0 12px!important;text-align:center!important;
+  color:#fff8ed!important;text-shadow:0 2px 8px #23000d!important;
+}
+#publicPage #publicCommitteeCard .committee-title-main{font-size:22px!important;color:#fff!important;letter-spacing:1.2px!important}
+#publicPage #publicCommitteeCard .committee-title-sub{font-size:12px!important;color:#f0d9b5!important}
+#publicPage #publicCommitteeCard .committee-structure{position:relative;z-index:1;max-width:620px!important;gap:12px 10px!important}
+#publicPage #publicCommitteeCard .committee-person,
+#publicPage #publicCommitteeCard .committee-person:first-child{
+  border:1px solid #c9a34f!important;border-radius:15px!important;
+  background:linear-gradient(145deg,#4b1428eF,#681d36eF)!important;
+  box-shadow:inset 0 1px 0 #fff2,0 5px 15px #21061140!important;
+  padding:10px 8px!important;
+}
+#publicPage #publicCommitteeCard .committee-person:first-child{width:min(100%,300px)!important}
+#publicPage #publicCommitteeCard .committee-person:first-child:after{border-color:#d8b65f!important}
+#publicPage #publicCommitteeCard .committee-person img,
+#publicPage #publicCommitteeCard .committee-avatar{
+  border:3px solid #d6b45e!important;background:#8d2330!important;
+  box-shadow:0 0 0 3px #f4df9b22!important;
+}
+#publicPage #publicCommitteeCard .committee-person .position{
+  width:100%;padding:7px 4px!important;border:1px solid #d2ad59!important;
+  border-radius:8px!important;background:#53172b!important;color:#fff8ed!important;
+  font-size:11px!important;letter-spacing:.7px!important;
+}
+#publicPage #publicCommitteeCard .committee-person strong{
+  width:100%;padding:8px 4px!important;border:1px solid #d2ad59!important;
+  border-radius:8px!important;background:#651d36!important;color:#fff!important;
+  font-size:12px!important;text-align:center!important;
+}
+@media(max-width:560px){
+ #publicPage #publicCommitteeCard{padding:18px 12px!important;border-radius:22px!important}
+ #publicPage #publicCommitteeCard .committee-person,
+ #publicPage #publicCommitteeCard .committee-person:first-child{padding:8px 5px!important}
+}
+
 </style>
 </head>
 <body>
