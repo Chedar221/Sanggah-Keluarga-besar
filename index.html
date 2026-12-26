@@ -4118,6 +4118,12 @@ function openPipilImage(number) {
   const body = $('pipilModalBody');
   const title = $('pipilModalTitle');
   if (!modal || !body || !title) return;
+  // Letakkan popup langsung di bawah document.body agar tidak terkurung
+  // stacking context halaman Giliran Pipil atau panel admin.
+  if (modal.parentElement !== document.body) document.body.appendChild(modal);
+  modal.style.position = 'fixed';
+  modal.style.inset = '0';
+  modal.style.zIndex = '2147483647';
   title.textContent = 'PIPIL ' + number;
   const url = PIPIL_IMAGE_LINKS[number];
   if (url) {
