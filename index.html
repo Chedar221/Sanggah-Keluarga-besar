@@ -1284,29 +1284,30 @@ header.heritage-header.image-banner:after{
 .member-card-controls>div{flex:1 1 220px}
 .member-card-controls label{display:block}
 .member-card-controls select{margin-bottom:0}
-.member-id-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);aspect-ratio:1.586/1;margin:14px auto 12px;padding:clamp(16px,3.2vw,28px);border-radius:20px;color:#fff;background:radial-gradient(ellipse at 88% 12%,#e8c46b30 0 4%,transparent 32%),radial-gradient(ellipse at 8% 92%,#8c294c55 0 8%,transparent 42%),linear-gradient(112deg,#210510 0%,#4b1025 52%,#260914 100%);box-shadow:0 18px 42px #1b061066;border:1.5px solid #d5b66c;display:flex;flex-direction:column;justify-content:space-between}
-.member-id-card:before{content:"";position:absolute;inset:7px;border:1px solid #e2c77a88;border-radius:14px;pointer-events:none;z-index:0;box-shadow:inset 0 0 0 1px #d8bb761c}
-.member-id-card:after{content:"";position:absolute;right:2%;top:7%;width:39%;height:86%;opacity:.23;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 320 420%27 fill=%27none%27 stroke=%27%23e8c978%27 stroke-width=%276%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M160 18 116 58h88L160 18Zm-58 48h116l-14 26h-88l-14-26Zm-20 34h156l-18 28H100l-18-28Zm-16 37h188v20H66v-20Zm18 25h152v24H84v-24Zm-25 31h202v24H59v-24Zm24 31h154v22H83v-22Zm-43 30h240v25H40v-25Zm36 34h168v74H76v-74Zm-18 74h204v24H58v-24Zm-18 29h240v22H40v-22Z%27/%3E%3Cpath d=%27M110 355v-83h100v83M135 355v-56h50v56M160 272v-42m-28 0h56m-76-32h96m-114-32h132%27/%3E%3C/svg%3E") }
+.member-id-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);aspect-ratio:1.5/1;margin:14px auto 12px;padding:clamp(16px,3vw,26px);border-radius:24px;color:#fff;background:radial-gradient(ellipse at 15% 55%,#b66a4533 0 12%,transparent 40%),radial-gradient(ellipse at 80% 5%,#8c172a55 0 8%,transparent 35%),linear-gradient(112deg,#3c0610 0%,#650b19 48%,#30050d 100%);box-shadow:0 18px 42px #1b061066;border:2px solid #d8b45e;display:flex;flex-direction:column;justify-content:space-between}
+.member-id-card:before{content:"";position:absolute;inset:7px;border:1px solid #e7c66f99;border-radius:18px;pointer-events:none;z-index:0;background-image:radial-gradient(ellipse at 100% 0%,#e9c46c18 0 16%,transparent 16.5%),linear-gradient(145deg,transparent 0 72%,#e9c46c0d 72.2% 73%,transparent 73.2%);box-shadow:inset 0 0 0 1px #d8bb761c}
+.member-id-card:after{content:"";position:absolute;left:0;bottom:0;width:42%;height:68%;opacity:.58;background-repeat:no-repeat;background-position:left bottom;background-size:100% 100%;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 300' fill='none' stroke='%23d9a85b' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M25 298V180l48-35 48 35v118M155 298V180l48-35 48 35v118M5 180l68-56 68 56M135 180l68-56 68 56M48 298V184h50v114m82 0V184h50v114M0 298h280M25 165h96M155 165h96M73 124V30m130 94V30M50 45l23-26 23 26M180 45l23-26 23 26M35 75h76m89 0h76M45 100h56m89 0h56'/%3E%3Cpath d='M73 30V8m130 22V8M65 10h16m114 0h16'/%3E%3C/svg%3E")}
 .member-card-top,.member-card-main,.member-card-bottom{position:relative;z-index:1}
-.member-card-top{display:flex;align-items:center;gap:10px}
-.member-card-logo{width:clamp(36px,7vw,54px);height:clamp(36px,7vw,54px);object-fit:contain;border-radius:50%;background:transparent;padding:0;filter:drop-shadow(0 2px 5px #0008)}
-.member-card-brand{min-width:0;flex:1}
-.member-card-brand strong{display:block;font:750 clamp(12px,2vw,19px)/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.35px;color:#f2d99b}
-.member-card-brand small{display:block;margin-top:3px;font:600 clamp(7px,1.1vw,10px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:1.1px;color:#d8c8b2}
-.member-card-chip{padding:5px 10px;border:1px solid #c9a85c88;border-radius:7px;color:#f2d99b;font:750 clamp(7px,1vw,9px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:1px;background:#d0aa4510}
-.member-card-main{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:0}
+.member-card-top{display:flex;align-items:center;gap:14px;padding:2px 8px 14px;border-bottom:1px solid #d5ad5b99}
+.member-card-logo{width:clamp(62px,12vw,92px);height:clamp(62px,12vw,92px);object-fit:contain;border-radius:50%;background:transparent;padding:0;filter:drop-shadow(0 2px 5px #0008);flex:0 0 auto}
+.member-card-brand{min-width:0;flex:1;border-left:2px solid #d8b45e;padding-left:15px}
+.member-card-brand strong{display:block;font:700 clamp(16px,3vw,28px)/1.03 Georgia,serif;letter-spacing:1px;color:#f5d889}
+.member-card-brand small{display:block;margin-top:7px;font:700 clamp(8px,1.4vw,12px)/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:4px;color:#f1d48b}
+.member-card-chip{padding:8px 13px;border:1.5px solid #e0bc65;border-radius:18px;color:#f4d783;font:750 clamp(7px,1vw,10px)/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:1.6px;background:#d0aa4510;white-space:nowrap}
+.member-card-main{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:0;padding:8px 8px 6px 22%}
 .member-card-details{min-width:0;flex:1}
-.member-card-kicker{font-size:clamp(7px,1vw,10px);letter-spacing:1.5px;color:#d7b65e;font-weight:800}
-.member-card-details h3{font:750 clamp(18px,3.3vw,29px)/1.12 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.45px;margin:7px 0 4px;color:#fff;overflow-wrap:anywhere;text-shadow:0 2px 8px #0005}
-.member-card-details>p{font-size:clamp(9px,1.5vw,13px);color:#d8d3c5;margin:0 0 12px}
-.member-card-fields{display:flex;gap:18px;flex-wrap:wrap}
-.member-card-fields small{display:block;color:#d7b65e;font-size:clamp(7px,1vw,9px);letter-spacing:1px;margin-bottom:4px}
-.member-card-fields b{font-size:clamp(9px,1.5vw,13px);color:#fff5d9}
-.member-card-qr{flex:0 0 clamp(72px,15vw,116px);width:clamp(72px,15vw,116px);text-align:center;background:#fff;padding:6px;border:1px solid #d7b65e;border-radius:10px;box-shadow:0 4px 14px #0005}
+.member-card-kicker{display:inline-block;font:800 clamp(9px,1.4vw,13px)/1 system-ui,sans-serif;letter-spacing:3px;color:#f4d17a;border:1.5px solid #e0b957;border-radius:20px;padding:7px 22px;margin-bottom:12px;background:#3e0711}
+.member-card-details h3{font:700 clamp(22px,4vw,38px)/1.1 Georgia,serif;letter-spacing:0;margin:4px 0 10px;color:#fff7e9;overflow-wrap:anywhere;text-shadow:0 2px 8px #0008}
+.member-card-details>p{font-size:clamp(9px,1.4vw,12px);color:#f0d9aa;margin:0 0 8px}
+.member-card-fields{display:flex;gap:16px;flex-wrap:wrap}
+.member-card-fields small{display:block;color:#edc66c;font-size:clamp(8px,1vw,10px);letter-spacing:1px;margin-bottom:4px}
+.member-card-fields b{font-size:clamp(11px,1.7vw,16px);color:#fff5d9}
+.member-card-qr{flex:0 0 clamp(78px,17vw,126px);width:clamp(78px,17vw,126px);text-align:center;background:#fff;padding:6px;border:2px solid #e0bc65;border-radius:12px;box-shadow:0 4px 14px #0005}
 .member-card-qr img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
-.member-card-qr small{display:block;color:#171717;font-size:clamp(6px,.9vw,8px);font-weight:900;letter-spacing:.4px;margin-top:4px}
-.member-card-bottom{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #c6a34b99;padding-top:8px;color:#e4c979;font-size:clamp(6px,1vw,9px);font-weight:800;letter-spacing:.7px}
-.member-card-note{max-width:760px;margin:0 auto;color:var(--muted);font-size:11px;line-height:1.5}
+.member-card-qr small{display:block;color:#171010;font-size:clamp(6px,.9vw,9px);font-weight:900;letter-spacing:.4px;margin-top:5px}
+.member-card-bottom{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #c6a34b99;padding-top:7px;color:#e9c875;font:italic 600 clamp(9px,1.4vw,14px) Georgia,serif;letter-spacing:.3px}
+.member-card-bottom span:first-child{margin-right:auto}
+@media(max-width:520px){.member-id-card{aspect-ratio:1.35/1;padding:13px;border-radius:17px}.member-card-top{gap:8px;padding:0 3px 9px}.member-card-logo{width:48px;height:48px}.member-card-brand{padding-left:9px}.member-card-brand strong{font-size:clamp(11px,3.4vw,17px)}.member-card-brand small{font-size:7px;letter-spacing:2px}.member-card-chip{font-size:6px;padding:6px 7px;letter-spacing:.6px}.member-card-main{padding-left:16%;gap:7px}.member-card-kicker{font-size:7px;letter-spacing:1px;padding:6px 12px;margin-bottom:7px}.member-card-details h3{font-size:clamp(16px,4.8vw,23px)}.member-card-details>p{font-size:8px}.member-card-fields{gap:8px}.member-card-fields small{font-size:6px}.member-card-fields b{font-size:9px}.member-card-qr{flex-basis:66px;width:66px;padding:4px}.member-card-qr small{font-size:5px}.member-card-bottom{font-size:7px;padding-top:5px}}
 .member-card-verify-shell{max-width:620px;margin:8vh auto;padding:16px}
 .member-card-verify-panel{background:linear-gradient(145deg,#111311,#050606);border:1px solid #c7a04a;border-radius:22px;padding:24px;color:#f8f1df;box-shadow:0 16px 38px #0004;text-align:center}
 .member-card-verify-mark{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#d1ad4b;color:#111;font-size:28px;margin-bottom:12px}
@@ -5329,13 +5330,13 @@ async function renderMemberCardById(id, targetId = 'memberCardDisplay', allowPub
     <div class="member-card-print-wrap">
       <article class="member-id-card" id="memberCardPrint">
         <div class="member-card-top">
-          <img class="member-card-logo" src="/logo-sanggah.svg" alt="Logo Sanggah Gede Pan Rengen">
-          <div class="member-card-brand"><strong>SANGGAH GEDE PAN RENGEN</strong><small>SATU KELUARGA, SATU TUJUAN</small></div>
-          <span class="member-card-chip">ANGGOTA</span>
+          <img class="member-card-logo" src="/logo-sanggah.svg" alt="Logo asli Sanggah Gede Pan Rengen">
+          <div class="member-card-brand"><strong>SANGGAH GEDE<br>PAN RENGEN</strong><small>KELUARGA BESAR</small></div>
+          <span class="member-card-chip">KARTU ANGGOTA</span>
         </div>
         <div class="member-card-main">
           <div class="member-card-details">
-            <span class="member-card-kicker">IDENTITAS ANGGOTA KELUARGA</span>
+            <span class="member-card-kicker">KARTU ANGGOTA</span>
             <h3>${esc(member.full_name || 'Nama anggota')}</h3>
             <p>${esc(familyLabel)}</p>
             <div class="member-card-fields">
