@@ -1705,6 +1705,13 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 .record-item{border-radius:12px !important}
 .committee-row{background:linear-gradient(145deg,#4b1224,#702039) !important}
 
+
+/* PREVIEW: desain khusus kartu menu PENGURUS — nuansa pura Bali */
+#nav.nav button.menu-pengurus-card{position:relative;isolation:isolate;overflow:hidden;min-height:58px;padding:10px 18px;border:1px solid #e8c66b;border-radius:15px;color:#fff!important;font-weight:800;letter-spacing:.35px;background:linear-gradient(90deg,rgba(65,0,20,.96) 0%,rgba(103,0,30,.88) 48%,rgba(42,0,16,.58) 100%),radial-gradient(ellipse at 78% 48%,#e9a84d 0%,#8e3c24 24%,#390d1b 65%,#26000e 100%)!important;box-shadow:inset 0 1px 0 #fff5,0 4px 12px #26000e30;text-shadow:0 1px 3px #25000d}
+#nav.nav button.menu-pengurus-card:before{content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:58%;opacity:.48;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg fill='%23f4d28a' stroke='%23f4d28a' stroke-width='2'%3E%3Cpath d='M115 8l-22 12h44zM99 22h32l-5 8h-22zM91 33h48l-6 8H97zM83 44h64l-8 9H91zM75 56h80l-10 10H85zM68 69h94l-12 9H80zM60 82h110v8H60z'/%3E%3Cpath d='M105 90V58h30v32z' fill='%235b1722'/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right center;background-size:contain}
+#nav.nav button.menu-pengurus-card.active{border-color:#ffe19a;background:linear-gradient(90deg,rgba(65,0,20,.98),rgba(103,0,30,.9),rgba(42,0,16,.65)),radial-gradient(ellipse at 78% 48%,#e9a84d,#8e3c24 35%,#26000e 100%)!important;box-shadow:inset 0 0 0 1px #ffe19a55,0 0 0 2px #c59a3a33}
+@media(max-width:649px){#nav.nav button.menu-pengurus-card{min-height:54px;padding:9px 5px}}
+
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
 
@@ -3129,32 +3136,7 @@ function closeReceiptPreview() {
 function printReceiptImage(url,filename) {
   const win = window.open('', '_blank');
   if (!win) { toast('Izinkan pop-up browser untuk mencetak nota.'); return; }
-  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}
-/* PREVIEW: kartu menu PENGURUS bernuansa pura Bali */
-.nav button.menu-pengurus-card{
-  position:relative;isolation:isolate;overflow:hidden;
-  min-height:58px;padding:10px 18px;border:1px solid #e8c66b;
-  border-radius:15px;color:#fff!important;font-weight:800;letter-spacing:.35px;
-  background:
-    linear-gradient(90deg,rgba(65,0,20,.96) 0%,rgba(103,0,30,.88) 48%,rgba(42,0,16,.58) 100%),
-    radial-gradient(ellipse at 78% 48%,#e9a84d 0%,#8e3c24 24%,#390d1b 65%,#26000e 100%);
-  box-shadow:inset 0 1px 0 #fff5,0 4px 12px #26000e30;
-  text-shadow:0 1px 3px #25000d;
-}
-.nav button.menu-pengurus-card:before{
-  content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:58%;
-  opacity:.48;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 100'%3E%3Cg fill='%23f4d28a' stroke='%23f4d28a' stroke-width='2'%3E%3Cpath d='M115 8l-22 12h44zM99 22h32l-5 8h-22zM91 33h48l-6 8H97zM83 44h64l-8 9H91zM75 56h80l-10 10H85zM68 69h94l-12 9H80zM60 82h110v8H60z'/%3E%3Cpath d='M105 90V58h30v32z' fill='%235b1722'/%3E%3C/g%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right center;background-size:contain;
-}
-.nav button.menu-pengurus-card.active{
-  background:
-    linear-gradient(90deg,rgba(65,0,20,.98),rgba(103,0,30,.9),rgba(42,0,16,.65)),
-    radial-gradient(ellipse at 78% 48%,#e9a84d,#8e3c24 35%,#26000e 100%);
-  border-color:#ffe19a;box-shadow:inset 0 0 0 1px #ffe19a55,0 0 0 2px #c59a3a33;
-}
-
-</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
+  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
   win.document.close();
 }
 function downloadReceiptImage(url,filename) {
