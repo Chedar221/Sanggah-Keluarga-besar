@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".48" stop-color="#d4ad58"/><stop offset="1" stop-color="#8e6429"/></linearGradient>
+ <linearGradient id="gate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7df9a" stop-opacity=".92"/><stop offset="1" stop-color="#a87836" stop-opacity=".46"/></linearGradient>
+</defs>
+<!-- thin heritage frame -->
+<g fill="none" stroke="url(#gold)" stroke-width="2" opacity=".62">
+ <path d="M18 18H742V462H18Z" stroke-width="1.5"/>
+ <path d="M28 28H732V452H28Z" stroke-width=".8" opacity=".65"/>
+ <path d="M34 68 Q54 34 74 68 Q94 34 114 68" stroke-width="1.2"/>
+ <path d="M646 42q22-25 44 0q-22 25-44 0Z M668 20v44 M646 42h44"/>
+</g>
+<!-- Balinese split gate at left -->
+<g transform="translate(24 122)" fill="none" stroke="url(#gate)" stroke-linejoin="round">
+ <path d="M10 300V122L34 100 50 72 67 100 90 122V300 M98 300V122L122 100 138 72 155 100 178 122V300" stroke-width="8"/>
+ <path d="M1 300H187 M16 282H174 M23 122H84 M106 122H168" stroke-width="5"/>
+ <path d="M18 116L34 80 50 48 67 80 84 116 M106 116L122 80 138 48 155 80 172 116" stroke-width="5"/>
+ <path d="M34 80L50 48 67 80 M122 80L138 48 155 80" stroke-width="2"/>
+ <path d="M34 145V274 M67 145V274 M122 145V274 M155 145V274" stroke-width="2" opacity=".7"/>
+ <path d="M24 150h54 M112 150h54 M24 210h54 M112 210h54" stroke-width="2" opacity=".55"/>
+ <path d="M50 20v-16 M138 20v-16 M40 4h20 M128 4h20" stroke-width="3"/>
+</g>
+<!-- Meru shrine at lower right -->
+<g transform="translate(590 288)" fill="none" stroke="url(#gold)" stroke-linejoin="round" opacity=".7">
+ <path d="M-8 154H158 M2 145H148 M16 136H134" stroke-width="4"/>
+ <path d="M28 136V72H122V136 M20 72H130 M28 72L75 42 122 72" stroke-width="3"/>
+ <path d="M34 72L75 28 116 72 M40 49L75 8 110 49 M48 29L75 -2 102 29" stroke-width="3"/>
+ <path d="M75 -2V-22 M66 -22H84 M75 -30V-22" stroke-width="3"/>
+ <path d="M40 86h70 M40 102h70 M40 118h70" stroke-width="2" opacity=".7"/>
+ <path d="M75 82v54 M58 82v54 M92 82v54" stroke-width="1.5" opacity=".55"/>
+</g>
+<!-- ornamental floral medallion top right -->
+<g transform="translate(690 94)" fill="none" stroke="url(#gold)" stroke-width="1.7" opacity=".72">
+ <circle r="30"/><circle r="22"/><path d="M0-38Q9-18 0 0Q-9-18 0-38ZM38 0Q18 9 0 0Q18-9 38 0ZM0 38Q-9 18 0 0Q9 18 0 38ZM-38 0Q-18-9 0 0Q-18 9-38 0Z"/>
+ <circle r="6" fill="#e2bd70" fill-opacity=".25"/>
+</g>
+</svg>
