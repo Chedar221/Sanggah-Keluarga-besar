@@ -1716,6 +1716,8 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 #pipilImageModal #pipilModalTitle{color:#f1d58e!important}
 #pipilImageModal .pipil-modal-close{background:#7b2943!important;color:#fff!important;border:1px solid #c6a15b!important}
 #pipilImageModal .pipil-modal-frame{background:#641d35!important;border:1px solid #b98c50!important}
+#pipilImageModal .pipil-image-stage{width:100%;height:min(62vh,520px);display:flex;align-items:center;justify-content:center;overflow:auto;background:linear-gradient(145deg,#3b1021,#70243e)!important;border:1px solid #b98c50;border-radius:14px;padding:8px;box-sizing:border-box}
+#pipilImageModal .pipil-image-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;background:transparent}
 #pipilImageModal .pipil-modal-empty{background:linear-gradient(145deg,#4b1429,#70243e)!important;color:#fff!important;border:1px solid #b98c50!important}
 #pipilImageModal .pipil-modal-empty .muted,#pipilImageModal .pipil-modal-note{color:#ead9c8!important}
 </style>
@@ -4114,7 +4116,9 @@ function openPipilImage(number) {
   title.textContent = 'PIPIL ' + number;
   const url = PIPIL_IMAGE_LINKS[number];
   if (url) {
-    body.innerHTML = '<iframe class="pipil-modal-frame" src="' + url + '" title="Gambar Pipil ' + number + '" allow="autoplay" loading="lazy"></iframe><p class="pipil-modal-note">Jika gambar tidak tampil, pastikan akses Google Drive diatur ke “Siapa saja yang memiliki link”.</p>';
+    const fileId = (url.match(/\/d\/([^/]+)/) || [])[1];
+    const imageUrl = fileId ? 'https://drive.google.com/uc?export=view&id=' + fileId : url;
+    body.innerHTML = '<div class="pipil-image-stage"><img src="' + imageUrl + '" alt="Gambar Pipil ' + number + '" loading="lazy" onerror="this.parentElement.innerHTML=\'Gambar tidak dapat dimuat. Pastikan akses Google Drive diatur ke “Siapa saja yang memiliki link”.\'"></div><p class="pipil-modal-note">Jika gambar tidak tampil, pastikan akses Google Drive diatur ke “Siapa saja yang memiliki link”.</p>';
   } else {
     body.innerHTML = '<div class="pipil-modal-empty"><div><div style="font-size:42px;margin-bottom:8px">🖼️</div><b>Gambar Pipil ' + number + ' belum terhubung</b><p class="muted">Nomor Pipil bisa dibuka. Gambar akan ditampilkan setelah file untuk nomor ini dipasang.</p></div></div>';
   }
