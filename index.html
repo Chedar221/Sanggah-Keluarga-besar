@@ -1284,7 +1284,7 @@ header.heritage-header.image-banner:after{
 .member-card-controls>div{flex:1 1 220px}
 .member-card-controls label{display:block}
 .member-card-controls select{margin-bottom:0}
-.member-id-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);aspect-ratio:1.586/1;margin:14px auto 12px;padding:clamp(16px,3.2vw,28px);border-radius:22px;color:#fff8ed;background:radial-gradient(ellipse at 78% 18%,#e0bd6b26 0 8%,transparent 34%),radial-gradient(ellipse at 12% 92%,#d7ad5b20 0 13%,transparent 38%),linear-gradient(135deg,#3b0718 0%,#64152c 48%,#260512 100%);box-shadow:0 16px 38px #0005;border:1px solid #d7b65c;display:flex;flex-direction:column;justify-content:space-between}
+.member-id-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);aspect-ratio:1.586/1;margin:14px auto 12px;padding:clamp(16px,3.2vw,28px);border-radius:22px;color:#f8f1df;background:radial-gradient(ellipse at 82% 12%,#c9a24a26 0 9%,transparent 32%),radial-gradient(ellipse at 8% 100%,#a77c2c20 0 14%,transparent 38%),linear-gradient(132deg,#080909 0%,#171817 48%,#050606 100%);box-shadow:0 16px 38px #0005;border:1px solid #c7a04a;display:flex;flex-direction:column;justify-content:space-between}
 .member-id-card:before{content:"";position:absolute;inset:8px;border:1px solid #d7b65c99;border-radius:16px;pointer-events:none;z-index:-1}
 .member-id-card:after{content:"";position:absolute;right:-70px;top:-105px;width:260px;height:260px;border:1px solid #d6b45b30;border-radius:50%;box-shadow:0 0 0 16px #d6b45b0b,0 0 0 34px #d6b45b08;pointer-events:none;z-index:-1}
 .member-card-top,.member-card-main,.member-card-bottom{position:relative;z-index:1}
@@ -3110,21 +3110,7 @@ function closeReceiptPreview() {
 function printReceiptImage(url,filename) {
   const win = window.open('', '_blank');
   if (!win) { toast('Izinkan pop-up browser untuk mencetak nota.'); return; }
-  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}
-/* PENYEMPURNAAN KARTU ANGGOTA — preview */
-#publicMemberCardModal{background:rgba(20,2,10,.84);backdrop-filter:blur(7px)}
-#publicMemberCardModal .public-data-modal-card{background:linear-gradient(155deg,#3a0819 0%,#25040f 100%);border:1px solid #c9a34e;border-radius:20px;box-shadow:0 24px 80px #0009}
-#publicMemberCardModal .public-data-modal-head{background:linear-gradient(110deg,#5b1029 0%,#310817 100%);border-bottom:1px solid #c9a34e;color:#fff8e8}
-#publicMemberCardModal .public-data-modal-head p{color:#e8d8b6}
-#publicMemberCardModal .public-chat-kicker{color:#e4c36d}
-#publicMemberCardModal .public-chat-close{border-color:#d7b65c88;background:#ffffff0d;color:#f6df9c}
-#publicMemberCardModal .public-data-modal-content{background:radial-gradient(ellipse at 50% 0%,#7d29401f,transparent 58%),linear-gradient(160deg,#310817,#1f040d);color:#fff5e5}
-#publicMemberCardModal .public-data-modal-content .member-id-card{background:radial-gradient(ellipse at 50% 8%,#e5c16c1c,transparent 45%),linear-gradient(135deg,#3b0718 0%,#64152c 48%,#260512 100%);border-color:#d7b65c}
-#publicMemberCardModal .member-id-card:after{right:12%;top:8%;width:150px;height:150px;border:1px solid #e1c16c44;border-radius:0;clip-path:polygon(50% 0,94% 28%,94% 100%,6% 100%,6% 28%);box-shadow:0 0 0 1px #e1c16c18;opacity:.55}
-#publicMemberCardModal .member-id-card:before{border-color:#d7b65caa}
-@media(max-width:480px){#publicMemberCardModal .public-data-modal-card{background:#290612}}
-
-</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
+  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
   win.document.close();
 }
 function downloadReceiptImage(url,filename) {
