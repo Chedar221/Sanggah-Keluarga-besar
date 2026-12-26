@@ -3160,7 +3160,67 @@ function closeReceiptPreview() {
 function printReceiptImage(url,filename) {
   const win = window.open('', '_blank');
   if (!win) { toast('Izinkan pop-up browser untuk mencetak nota.'); return; }
-  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
+  win.document.write('<!doctype html><html><head><title>'+filename+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:16px;text-align:center;font-family:Arial}img{max-width:100%;height:auto}button{padding:10px 18px;margin:10px}@media print{button{display:none}body{padding:0}}
+/* DESAIN FINAL PREVIEW - ACUAN PURA BALI */
+#publicMemberCardModal{background:rgba(18,0,6,.94)!important;backdrop-filter:blur(9px)!important}
+#publicMemberCardModal .public-data-modal-card{width:min(100%,760px)!important;max-height:calc(100dvh - 22px)!important;background:linear-gradient(160deg,#4b0614,#710e25 54%,#3c000d)!important;border:2px solid #d9b568!important;border-radius:26px!important;box-shadow:0 24px 80px #000b!important}
+#publicMemberCardModal .public-data-modal-head{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:154px!important;padding:26px 68px 20px 26px!important;display:block!important;background:linear-gradient(90deg,#4b0714 0%,#6b1023 52%,#35000b 100%)!important;border-bottom:3px solid #d9b568!important}
+#publicMemberCardModal .public-data-modal-head:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.8;background:linear-gradient(90deg,#4b0714 0%,#5b0b1caa 52%,#3a0008aa 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 210'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23f1a05d' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%2334000b' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 110Q120 20 250 105T500 70T700 90V210H0Z'/%3E%3Cg fill='%2323000a' opacity='.85'%3E%3Cpath d='M430 180V95h18V75h12V58h14V38h9V18h8v20h9v20h14v17h13v20h17v85zM410 180h155v9H410zM580 180V125h12v-15h8V95h7V80h7V65h6v15h7v15h8v15h10v70z'/%3E%3Cpath d='M0 175q30-45 65-20 35-45 75-10 35-35 80 5v60H0z'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+#publicMemberCardModal .public-data-modal-head h2{position:relative;margin:3px 0 5px!important;color:#fff2d6!important;font:700 clamp(21px,4vw,34px)/1.1 system-ui,sans-serif!important;letter-spacing:.02em!important}
+#publicMemberCardModal .public-data-modal-head p{position:relative;color:#fff0d5!important;font-size:clamp(10px,1.8vw,16px)!important;letter-spacing:3px!important}
+#publicMemberCardModal .public-chat-kicker{position:relative;color:#f2d28a!important;font-size:11px!important;letter-spacing:2px!important}
+#publicMemberCardModal .public-chat-close{position:relative!important;background:#700e27!important;border:2px solid #e0bd70!important;color:#fff!important;border-radius:50%!important;width:52px!important;height:52px!important}
+#publicMemberCardModal .public-data-modal-content{background:linear-gradient(160deg,#56091a 0%,#6d142b 58%,#3b000d 100%)!important;padding:18px!important}
+#publicMemberCardModal .member-card-note{display:none!important}
+#publicMemberCardModal .member-card-print-wrap{padding:0!important;margin:0 auto!important;background:transparent!important;max-width:100%!important}
+.member-id-card{position:relative!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:900px!important;aspect-ratio:1.5/1!important;margin:4px auto 14px!important;padding:clamp(13px,2.6vw,26px)!important;border:2px solid #e6c477!important;border-radius:25px!important;color:#fff!important;background:radial-gradient(ellipse at 0% 62%,#e9a56b66 0%,#ad543e25 20%,transparent 42%),radial-gradient(ellipse at 100% 0%,#f5d17a27 0%,transparent 34%),linear-gradient(115deg,#43000d 0%,#690e22 52%,#3b000b 100%)!important;box-shadow:0 16px 35px #1a000888!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.member-id-card:before{content:"";position:absolute!important;inset:8px!important;z-index:0!important;border:1px solid #edce83!important;border-radius:18px!important;pointer-events:none!important;background:radial-gradient(ellipse at 100% 0%,#f7d88b20 0 20%,transparent 20.5%),linear-gradient(145deg,transparent 0 72%,#e7c36b13 72.3% 73%,transparent 73.3%)!important;box-shadow:inset 0 0 0 1px #e9c87925!important}
+.member-id-card:after{content:"";position:absolute!important;left:0!important;bottom:0!important;width:31%!important;height:76%!important;z-index:0!important;opacity:.95!important;pointer-events:none!important;background:no-repeat left bottom/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 420' fill='none' stroke='%23eac477' stroke-width='4' stroke-linejoin='round'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ffe5a0'/%3E%3Cstop offset='1' stop-color='%23b77936'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g)'%3E%3Cpath d='M8 410V205l62-58 62 58v205M168 410V205l62-58 62 58v205M0 205l70-72 70 72m18 0 62-72 62 72M28 410V218h84v192m72 0V218h84v192M0 410h300'/%3E%3Cpath d='M18 192h104m36 0h104M70 132V30m160 102V30M42 48 70 12l28 36m104 0 28-36 28 36M28 78h84m76 0h84M38 105h64m96 0h64M60 30h20m140 0h20M46 245h48m-48 26h48m-48 26h48m112-52h48m-48 26h48m-48 26h48'/%3E%3Cpath d='M20 410V180l50-42 50 42m60 0 50-42 50 42M70 12V2m160 10V2' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E")!important}
+.member-card-top,.member-card-main,.member-card-bottom{position:relative!important;z-index:1!important}
+.member-card-top{display:flex!important;align-items:center!important;gap:clamp(9px,2vw,18px)!important;padding:0 8px clamp(8px,1.5vw,15px)!important;border-bottom:1px solid #e8c777aa!important}
+.member-card-logo{width:clamp(54px,10vw,100px)!important;height:clamp(54px,10vw,100px)!important;object-fit:contain!important;border-radius:50%!important;flex:0 0 auto!important}
+.member-card-brand{min-width:0!important;flex:1!important;border-left:2px solid #e7c16c!important;padding-left:clamp(10px,2vw,18px)!important}
+.member-card-brand strong{display:block!important;color:#f9dfa0!important;font:700 clamp(17px,3.7vw,38px)/1.02 Georgia,serif!important;letter-spacing:.5px!important}
+.member-card-brand small{display:block!important;margin-top:7px!important;color:#f4d48d!important;font:700 clamp(7px,1.3vw,12px)/1.2 system-ui,sans-serif!important;letter-spacing:clamp(2px,.7vw,5px)!important}
+.member-card-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1.5vw,16px)!important;min-height:0!important;flex:1!important;padding:clamp(10px,2vw,20px) clamp(8px,1.4vw,14px) clamp(8px,1.3vw,14px) 27%!important}
+.member-card-details{position:relative!important;z-index:2!important;min-width:0!important;flex:1!important;text-align:left!important}
+.member-card-kicker{display:block!important;width:max-content!important;max-width:100%!important;margin:0 0 clamp(8px,1.5vw,15px)!important;padding:clamp(5px,.8vw,9px) clamp(12px,2vw,24px)!important;border:2px solid #e9c879!important;border-radius:28px!important;background:#4c0615!important;color:#f8dc94!important;font:800 clamp(8px,1.3vw,13px)/1 system-ui,sans-serif!important;letter-spacing:clamp(1px,.35vw,3px)!important;text-align:center!important}
+.member-card-details h3{margin:0 0 clamp(8px,1.3vw,14px)!important;color:#fff7e8!important;font:700 clamp(20px,4.1vw,42px)/1.05 Georgia,serif!important;letter-spacing:0!important;text-shadow:0 2px 8px #0008!important;overflow-wrap:anywhere!important}
+.member-card-fields{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
+.member-card-fields>div:nth-child(2){display:none!important}
+.member-card-fields small{display:inline!important;margin-right:6px!important;color:#f3cd79!important;font-size:clamp(8px,1.3vw,14px)!important;letter-spacing:.2px!important}
+.member-card-fields b{color:#fff3dc!important;font-size:clamp(10px,1.7vw,17px)!important}
+.member-card-qr{position:relative!important;z-index:3!important;flex:0 0 clamp(74px,16%,140px)!important;width:clamp(74px,16%,140px)!important;padding:clamp(4px,.8vw,8px)!important;text-align:center!important;background:#fff!important;border:3px solid #e7c06c!important;border-radius:15px!important;box-shadow:0 5px 16px #0008!important}
+.member-card-qr img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important}
+.member-card-qr small{display:block!important;margin-top:3px!important;color:#5d3514!important;font-size:clamp(5px,.7vw,8px)!important;line-height:1.1!important}
+#publicMemberCardModal .actions{display:flex!important;justify-content:center!important;gap:12px!important;flex-wrap:wrap!important;margin:16px auto 0!important}
+#publicMemberCardModal .actions button{flex:1 1 200px!important;min-height:54px!important;border:2px solid #e3bd6c!important;border-radius:22px!important;background:linear-gradient(120deg,#6c0b24,#39000e)!important;color:#fff!important;font-weight:700!important;box-shadow:0 5px 14px #1b000766!important}
+#publicMemberCardModal .actions button.secondary{background:linear-gradient(120deg,#5d0a20,#32000c)!important}
+@media(max-width:520px){
+#publicMemberCardModal .public-data-modal-card{width:100%!important;max-height:calc(100dvh - 14px)!important;border-radius:20px!important}
+#publicMemberCardModal .public-data-modal-head{min-height:126px!important;padding:19px 58px 16px 18px!important}
+#publicMemberCardModal .public-data-modal-content{padding:10px!important}
+.member-id-card{aspect-ratio:1.16/1!important;padding:11px!important;border-radius:17px!important}
+.member-id-card:before{inset:5px!important;border-radius:12px!important}
+.member-id-card:after{width:29%!important;height:66%!important}
+.member-card-top{gap:8px!important;padding:0 3px 8px!important}
+.member-card-logo{width:49px!important;height:49px!important}
+.member-card-brand{padding-left:8px!important}
+.member-card-brand strong{font-size:clamp(13px,4vw,19px)!important;line-height:1.02!important}
+.member-card-brand small{font-size:7px!important;letter-spacing:2px!important;margin-top:4px!important}
+.member-card-main{padding:7px 3px 6px 26%!important;gap:5px!important}
+.member-card-kicker{font-size:7px!important;letter-spacing:1px!important;padding:5px 8px!important;margin-bottom:7px!important;border-width:1.5px!important}
+.member-card-details h3{font-size:clamp(15px,4.7vw,23px)!important;margin:0 0 8px!important;line-height:1.03!important}
+.member-card-fields{gap:3px!important}
+.member-card-fields small{font-size:7px!important;margin-right:2px!important}
+.member-card-fields b{font-size:9px!important}
+.member-card-qr{flex-basis:66px!important;width:66px!important;padding:4px!important;border-width:2px!important;border-radius:10px!important}
+.member-card-qr small{font-size:5px!important}
+#publicMemberCardModal .actions{gap:8px!important;margin-top:10px!important}
+#publicMemberCardModal .actions button{flex:1 1 145px!important;min-height:48px!important;padding:9px 7px!important;font-size:12px!important;border-radius:16px!important}
+}
+
+</style></head><body><img src="'+url+'" onload="document.querySelector(&quot;#printBtn&quot;).disabled=false"><br><button id="printBtn" disabled onclick="window.print()">Cetak / Simpan PDF</button></body></html>');
   win.document.close();
 }
 function downloadReceiptImage(url,filename) {
