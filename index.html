@@ -1279,19 +1279,54 @@ header.heritage-header.image-banner:after{
 
 
 
-/* PENYESUAIAN POPUP KARTU ANGGOTA: BURGUNDY, TANPA PANEL PUTIH */
-#publicMemberCardModal{background:rgba(18,0,7,.86)!important;backdrop-filter:blur(7px)!important}
-#publicMemberCardModal .public-data-modal-card{background:linear-gradient(155deg,#31000c,#4b0718 55%,#26000a)!important;border:1px solid #d8b45e!important;box-shadow:0 24px 80px #0009!important}
-#publicMemberCardModal .public-data-modal-head{background:linear-gradient(110deg,#39000d,#650d22)!important;border-bottom:1px solid #d8b45e!important}
-#publicMemberCardModal .public-data-modal-head h2{color:#f7dfa0!important}
-#publicMemberCardModal .public-data-modal-head p{color:#e9c98a!important}
-#publicMemberCardModal .public-data-modal-content{background:linear-gradient(145deg,#3b0716,#6b2940 52%,#3b0716)!important;padding:14px!important}
+
+/* REFERENCE DESIGN 2 - MODERN BALINESE BURGUNDY */
+#publicMemberCardModal{background:rgba(15,0,5,.92)!important;backdrop-filter:blur(8px)!important}
+#publicMemberCardModal .public-data-modal-card{background:linear-gradient(155deg,#33000b,#590b1d 55%,#270009)!important;border:2px solid #d9b45f!important;border-radius:24px!important;overflow:hidden;box-shadow:0 25px 85px #000b!important}
+#publicMemberCardModal .public-data-modal-head{background:linear-gradient(110deg,#35000b,#650d22)!important;border-bottom:2px solid #d9b45f!important;padding:18px 64px 16px 20px!important}
+#publicMemberCardModal .public-data-modal-head h2{color:#f7dfa0!important;font-family:Georgia,serif!important;letter-spacing:1px!important}
+#publicMemberCardModal .public-data-modal-head p,#publicMemberCardModal .public-chat-kicker{color:#f2d7a0!important;letter-spacing:2px!important}
+#publicMemberCardModal .public-chat-close{background:#680d25!important;border:2px solid #d9b45f!important;color:white!important}
+#publicMemberCardModal .public-data-modal-content{background:radial-gradient(ellipse at 50% 100%,#8e3040 0%,transparent 58%),linear-gradient(145deg,#3b0614,#570d24 52%,#30000c)!important;padding:14px!important}
 #publicMemberCardModal .member-card-note{display:none!important}
-#publicMemberCardModal .member-card-print-wrap{background:transparent!important;padding:0!important;margin:0!important}
-#publicMemberCardModal .member-id-card{margin:0 auto!important;width:100%!important}
-#publicMemberCardModal .actions{margin:12px auto 0!important;gap:8px!important;flex-wrap:wrap!important}
-#publicMemberCardModal .actions button{flex:1 1 145px!important;min-width:0!important}
-@media(max-width:480px){#publicMemberCardModal .public-data-modal-content{padding:10px!important}#publicMemberCardModal .member-id-card{width:100%!important}#publicMemberCardModal .actions button{font-size:12px!important;padding:10px 8px!important}}
+#publicMemberCardModal .member-card-print-wrap{background:transparent!important;padding:0!important;margin:0 auto!important}
+#publicMemberCardModal .actions{margin:14px auto 0!important;gap:10px!important;flex-wrap:wrap!important;justify-content:center!important}
+#publicMemberCardModal .actions button{flex:1 1 180px!important;min-width:0!important;border:1.5px solid #d9b45f!important;border-radius:15px!important;background:linear-gradient(110deg,#690d27,#39000e)!important;color:#fff!important}
+.member-id-card{aspect-ratio:1.5/1!important;border-radius:23px!important;background:radial-gradient(ellipse at 0% 60%,#e6a76b88 0%,#b96c4430 18%,transparent 36%),radial-gradient(ellipse at 100% 0%,#d6a24d22 0%,transparent 36%),linear-gradient(115deg,#39000b,#650015 50%,#37000b)!important;border:2px solid #e2bd69!important}
+.member-id-card:before{inset:8px!important;border:1px solid #f0d18a!important;border-radius:17px!important;background:radial-gradient(ellipse at 100% 0%,#f2d27a30 0 16%,transparent 16.5%)!important}
+.member-id-card:after{left:0!important;bottom:0!important;width:34%!important;height:72%!important;opacity:.95!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 330' fill='none' stroke='%23e8bd68' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M12 325V185l64-58 64 58v140M154 325V185l64-58 64 58v140M0 185l76-72 76 72m-2 0 64-72 64 72M34 325V192h84v133m50 0V192h84v133M0 325h300M42 175h68m72 0h68M76 112V28m142 84V28M48 42l28-32 28 32m86 0 28-32 28 32M40 72h72m70 0h72M48 94h56m102 0h56M20 230h112m22 0h112M20 258h112m22 0h112'/%3E%3C/svg%3E")!important}
+.member-card-main{position:relative!important;padding-left:24%!important;padding-bottom:18px!important}
+.member-card-main:after{content:"";position:absolute;right:0;bottom:-8px;width:32%;height:38%;opacity:.85;pointer-events:none;z-index:0;background-repeat:no-repeat;background-position:right bottom;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 190' fill='none' stroke='%23e9bd65' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M150 185V48m-42 137h84m-96-18h108m-90-18h72m-82-18h92m-74-18h56m-66-18h76m-56-18h36m-46-10 28-25 28 25m-36-25h16M40 185V98m-22 87h44m-50-12h56m-44-13h32m-38-14h44m-36-15h28m-36-15 22-20 22 20'/%3E%3C/svg%3E")}
+.member-card-top,.member-card-main,.member-card-bottom{z-index:1!important}
+.member-card-top{gap:16px!important;padding:2px 12px 15px!important;border-bottom:1px solid #e1bd6d99!important}
+.member-card-logo{width:clamp(72px,12vw,112px)!important;height:clamp(72px,12vw,112px)!important}
+.member-card-brand{border-left:2px solid #e2bd69!important;padding-left:18px!important}
+.member-card-brand strong{font-family:Georgia,serif!important;color:#f8df9c!important}
+.member-card-brand small{letter-spacing:5px!important;color:#f1d48b!important}
+.member-card-kicker{margin:0 auto 16px!important;border:2px solid #e8c269!important;background:#47000f!important;color:#f8d77d!important}
+.member-card-details h3{font-family:Georgia,serif!important;color:#fff8eb!important}
+.member-card-fields small{color:#f0c86f!important}.member-card-fields b{color:#fff5df!important}
+.member-card-qr{position:relative;z-index:2!important;border:3px solid #e4bd66!important;border-radius:16px!important}
+@media(max-width:520px){
+#publicMemberCardModal .public-data-modal-card{border-radius:18px!important}
+#publicMemberCardModal .public-data-modal-head{padding:14px 52px 12px 14px!important}
+#publicMemberCardModal .public-data-modal-content{padding:10px!important}
+#publicMemberCardModal .actions button{flex:1 1 135px!important;font-size:12px!important;padding:10px 8px!important}
+.member-id-card{aspect-ratio:1.32/1!important;padding:11px!important;border-radius:16px!important}
+.member-card-top{gap:7px!important;padding:0 2px 8px!important}
+.member-card-logo{width:48px!important;height:48px!important}
+.member-card-brand{padding-left:9px!important}
+.member-card-brand strong{font-size:clamp(12px,3.7vw,19px)!important}
+.member-card-brand small{font-size:7px!important;letter-spacing:2px!important}
+.member-card-main{padding:7px 2px 7px 12%!important;gap:6px!important}
+.member-card-kicker{font-size:7px!important;letter-spacing:1.4px!important;padding:6px 11px!important;margin-bottom:8px!important}
+.member-card-details h3{font-size:clamp(16px,4.8vw,24px)!important;margin:8px 0 11px!important}
+.member-card-fields{gap:3px!important}.member-card-fields small{font-size:7px!important}.member-card-fields b{font-size:9px!important}
+.member-card-qr{flex-basis:68px!important;width:68px!important;padding:4px!important;border-width:2px!important}
+.member-card-qr small{font-size:5px!important}
+.member-id-card:after{width:35%!important;height:62%!important}
+.member-card-main:after{width:28%!important;height:30%!important}
+}
 /* KARTU ANGGOTA DIGITAL */
 .member-card-page-intro{margin:5px 0 14px}
 .member-card-controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap}
