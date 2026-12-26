@@ -4117,8 +4117,12 @@ function openPipilImage(number) {
   const url = PIPIL_IMAGE_LINKS[number];
   if (url) {
     const fileId = (url.match(/\/d\/([^/]+)/) || [])[1];
-    const imageUrl = fileId ? 'https://drive.google.com/uc?export=view&id=' + fileId : url;
-    body.innerHTML = '<div class="pipil-image-stage"><img src="' + imageUrl + '" alt="Gambar Pipil ' + number + '" loading="lazy" onerror="this.parentElement.innerHTML=\'Gambar tidak dapat dimuat. Pastikan akses Google Drive diatur ke “Siapa saja yang memiliki link”.\'"></div><p class="pipil-modal-note">Jika gambar tidak tampil, pastikan akses Google Drive diatur ke “Siapa saja yang memiliki link”.</p>';
+    const sources = fileId
+      ? ['https://drive.google.com/thumbnail?id=' + fileId + '&sz=w2000',
+         'https://drive.google.com/uc?export=view&id=' + fileId,
+         'https://lh3.googleusercontent.com/d/' + fileId]
+      : [url];
+    body.innerHTML = '<div class="pipil-image-stage"><img src="' + sources[0] + '" data-sources="' + esc(JSON.stringify(sources)) + '" data-source-index="0" alt="Gambar Pipil ' + number + '" loading="eager" onerror="const a=JSON.parse(this.dataset.sources||\'[]\');const n=Number(this.dataset.sourceIndex||0)+1;if(n<a.length){this.dataset.sourceIndex=String(n);this.src=a[n];}else{this.parentElement.innerHTML=\'Gambar belum dapat diakses dari Google Drive. Periksa izin berbagi file.\';}"></div><p class="pipil-modal-note">Gambar ditampilkan langsung dengan latar burgundy.</p>';
   } else {
     body.innerHTML = '<div class="pipil-modal-empty"><div><div style="font-size:42px;margin-bottom:8px">🖼️</div><b>Gambar Pipil ' + number + ' belum terhubung</b><p class="muted">Nomor Pipil bisa dibuka. Gambar akan ditampilkan setelah file untuk nomor ini dipasang.</p></div></div>';
   }
