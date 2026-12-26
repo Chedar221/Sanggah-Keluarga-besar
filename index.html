@@ -1707,6 +1707,73 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 
 </style>
   <link rel="stylesheet" href="dashboard-theme.css?v=30">
+<style id="balinese-temple-popup-headers">
+
+/* HEADER SELURUH POPUP — SILUET PURA BALI, BURGUNDY */
+.family-calendar-modal-head,
+.admin-page-modal-head,
+.public-chat-head,
+.public-data-modal-head,
+.pipil-modal-head{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+  background:linear-gradient(115deg,#260815 0%,#4b1028 54%,#210711 100%)!important;
+  color:#fff!important;
+  border-bottom:1px solid #b9944e!important;
+}
+.family-calendar-modal-head::after,
+.admin-page-modal-head::after,
+.public-chat-head::after,
+.public-data-modal-head::after,
+.pipil-modal-head::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:0;bottom:0;
+  width:66%;height:100%;
+  opacity:.24;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 190'%3E%3Cg fill='%23d8b66a'%3E%3Cpath d='M0 190V164h22v-17h18v17h20v-29h18v29h17v-43h17v43h22v-59h19v59h20v-76h19v76h22v-96h18v96h22v-68h18v68h20v-51h18v51h23v-35h18v35h22v-24h18v24h25v-15h18v15h22v-10h18v10h28v-54h-18v-14h-18v14h-17v-25h-18v25h-20v-40h-18v40h-20v-54h-18v54h-18v-67h-19v67h-19v-48h-18v48h-20v-33h-18v33h-22v-20h-18v20h-20v-13h-18v13h-25v-8h-18v8z'/%3E%3Cpath d='M175 94 260 12l85 82h-28l-57-54-57 54zM205 94l55-53 55 53h-22l-33-32-33 32z'/%3E%3C/g%3E%3Cpath d='M0 165H520M175 94H345M205 94H315' stroke='%23f0d58e' stroke-width='3' fill='none' opacity='.65'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right bottom;
+  background-size:auto 145%;
+}
+.family-calendar-modal-head>*,
+.admin-page-modal-head>*,
+.public-chat-head>*,
+.public-data-modal-head>*,
+.pipil-modal-head>*{position:relative;z-index:1}
+.family-calendar-modal-head h2,
+.admin-page-modal-head h2,
+.public-chat-head h2,
+.public-data-modal-head h2,
+.pipil-modal-head h2{color:#f5dfaa!important}
+.family-calendar-modal-head p,
+.public-chat-head p,
+.public-data-modal-head p{color:#f3e8d8!important}
+.family-calendar-modal-kicker,
+.admin-page-modal-kicker,
+.public-chat-kicker{color:#d9b86c!important}
+.family-calendar-close,
+.admin-page-modal-close,
+.public-chat-close,
+.pipil-modal-close{
+  position:relative;z-index:2;
+  border-color:#d9b86c66!important;
+  background:#ffffff16!important;
+  color:#fff!important;
+}
+.pipil-modal-head{
+  margin:-16px -16px 14px!important;
+  padding:17px 18px 15px!important;
+  border-radius:18px 18px 0 0;
+}
+@media(max-width:420px){
+  .pipil-modal-head{margin:-13px -13px 12px!important;padding:15px 15px 13px!important}
+}
+
+</style>
 </head>
 <body>
 
