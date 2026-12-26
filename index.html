@@ -1716,8 +1716,13 @@ input::placeholder,textarea::placeholder{color:#888888!important}
 #pipilImageModal #pipilModalTitle{color:#f1d58e!important}
 #pipilImageModal .pipil-modal-close{background:#7b2943!important;color:#fff!important;border:1px solid #c6a15b!important}
 #pipilImageModal .pipil-modal-frame{background:#641d35!important;border:1px solid #b98c50!important}
-#pipilImageModal .pipil-image-stage{width:100%;height:min(62vh,520px);display:flex;align-items:center;justify-content:center;overflow:auto;background:linear-gradient(145deg,#3b1021,#70243e)!important;border:1px solid #b98c50;border-radius:14px;padding:8px;box-sizing:border-box}
-#pipilImageModal .pipil-image-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:6px;background:transparent}
+/* Ukuran popup mengikuti rasio asli gambar Pipil */
+#pipilImageModal .pipil-modal-card{width:fit-content!important;max-width:calc(100vw - 24px)!important;max-height:88vh!important;overflow:auto}
+#pipilImageModal #pipilModalBody{width:fit-content;max-width:100%;margin:0 auto}
+#pipilImageModal .pipil-image-stage{width:fit-content;max-width:100%;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:visible;background:linear-gradient(145deg,#3b1021,#70243e)!important;border:1px solid #b98c50;border-radius:14px;padding:7px;box-sizing:border-box}
+#pipilImageModal .pipil-image-stage img{display:block;max-width:min( calc(100vw - 54px), 680px );max-height:68vh;width:auto;height:auto;object-fit:contain;border-radius:6px;background:transparent}
+#pipilImageModal .pipil-modal-note{max-width:100%;text-align:center}
+@media(max-width:420px){#pipilImageModal .pipil-modal-card{max-width:calc(100vw - 20px)!important;padding:12px!important}#pipilImageModal .pipil-image-stage img{max-width:calc(100vw - 48px);max-height:70vh}}
 #pipilImageModal .pipil-modal-empty{background:linear-gradient(145deg,#4b1429,#70243e)!important;color:#fff!important;border:1px solid #b98c50!important}
 #pipilImageModal .pipil-modal-empty .muted,#pipilImageModal .pipil-modal-note{color:#ead9c8!important}
 </style>
